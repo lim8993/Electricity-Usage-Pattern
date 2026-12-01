@@ -56,7 +56,7 @@
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html" hidden="" id="files"><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
 <main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">판매량 대조 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button></div><div class="meta" role="status"><span id="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
-<div class="row box"><label>전력량 표시 단위 <select id="displayUnit"><option value="kWh" selected="">kWh</option><option value="MWh">MWh</option><option value="GWh">GWh</option><option value="TWh">TWh</option></select></label><span class="hint">세 탭에 공통 적용 · 원자료로 계산 후 정수로 반올림합니다. 작은 값은 0으로 보일 수 있고, 자료가 없으면 —로 표시합니다.</span></div>
+<div class="row box"><label>전력량 표시 단위 <select id="displayUnit"><option value="kWh" selected="">kWh</option><option value="MWh">MWh</option><option value="GWh">GWh</option><option value="TWh">TWh</option></select></label><span class="hint">세 탭에 공통 적용 · 군집별 특징의 비중과 차이는 소수점 첫째 자리까지, 나머지 수치는 정수로 표시합니다. 작은 값은 0으로 보일 수 있고, 자료가 없으면 —로 표시합니다.</span></div>
 <div id="salesPanel" class="auditPanel" role="tabpanel" aria-labelledby="salesTab"><section class="box"><h2>비교 자료</h2><p class="caption" id="salesSource">판매 기준: 2016–2025년 · 전 계약종 영배 데이터.xlsx / 계약종별별 판매실적 / 판매량</p><p class="hint">판매량과 AMI 사용량의 원자료 단위는 kWh입니다. ‘사용량 파일 추가’에서 CSV 또는 기존 누적본 HTML을 불러오면 자동으로 갱신됩니다.</p><div id="salesNote" class="notice" role="status">현재 사용량은 2025년 경기북부본부의 주택용 샘플입니다. 전체 판매량과의 차이는 오류를 뜻하지 않습니다.</div><p class="caption" id="tempCheck">현재 샘플의 계약종명에서 확인된 임시전력: 없음.</p></section><section class="box" aria-labelledby="auditVizTitle"><div class="row vhead"><h2 id="auditVizTitle">계약종별 판매량·사용량 비교 그래프</h2><label>그래프 연도 <select id="auditYear"><option value="2025" selected="">2025년</option><option value="2024">2024년</option><option value="2023">2023년</option><option value="2022">2022년</option><option value="2021">2021년</option><option value="2020">2020년</option><option value="2019">2019년</option><option value="2018">2018년</option><option value="2017">2017년</option><option value="2016">2016년</option></select></label></div>
 <p class="caption">파란 막대는 판매량, 주황 막대는 시간대별 사용량입니다. 임시전력은 비교에서 제외합니다.</p>
 <div class="vkey"><span><i class="sold" aria-hidden="true"></i>판매량</span><span><i class="used" aria-hidden="true"></i>시간대별 사용량 합계</span><span id="vizScope">2025년 · 단위 kWh · 대조 가능 1/7개 · 샘플 사용량</span></div>
@@ -2352,7 +2352,7 @@ function renderPatternClusters(ys,sums,matched){
   const ref=others.length?g.mu.map((_,h)=>others.reduce((s,r)=>s+r.p[h],0)/others.length):null;
   const p=el('p'),name=el('strong',names[i]),shares=clusterBlockShares(g.mu);
   p.style.setProperty('--cluster',lineColor(i));p.append(name,document.createTextNode(describeAnnualShape(shares)));
-  p.append(el('span',clusterBlocks.map((label,j)=>label+' '+fmt(shares[j])+'%').join(' · '),'clusterDetail'));
+  p.append(el('span',clusterBlocks.map((label,j)=>label+' '+clusterDecimal.format(shares[j])+'%').join(' · '),'clusterDetail'));
   const contrast=ref&&clusterContrast(g.mu,ref);if(contrast)p.append(el('span',contrast,'clusterDetail'));
   $('clusterDescriptions').append(p)
  });
@@ -2363,10 +2363,11 @@ const clusterBlocks=['새벽','오전','낮','저녁'];
 function clusterBlockShares(mu){return clusterBlocks.map((_,i)=>mu.slice(i*6,i*6+6).reduce((s,x)=>s+x,0))}
 // Stabilize floating arithmetic only; never classify from the rounded display percentages.
 const gapSize=x=>Math.round(Math.abs(x)*1e9)/1e9;
+const clusterDecimal=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
 function clusterGap(v){
- if(v<1)return '1%p 미만';
- if(v<2&&Math.round(v)===2)return '2%p 미만';
- return (Math.abs(v-Math.round(v))<1e-9?'':'약 ')+fmt(v)+'%p'
+ const s=clusterDecimal.format(v);
+ if(v>0&&s==='0.0')return '0.1%p 미만';
+ return (Math.abs(v-Number(s))<1e-9?'':'약 ')+s+'%p'
 }
 function describeAnnualShape(p){
  const max=Math.max(...p),min=Math.min(...p),spread=gapSize(max-min),top=clusterBlocks.filter((_,i)=>!gapSize(max-p[i]));
