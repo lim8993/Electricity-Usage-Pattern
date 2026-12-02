@@ -55,10 +55,11 @@
 @media print{.page-heading h2{background:white;color:#203e2c;border-color:currentColor}}
 #factorPanel .scroll{max-height:29rem;margin-top:.7rem}#factorPanel thead{position:sticky;top:0;background:white}#factorPanel .row{align-items:baseline}#factorPanel label{min-width:10rem}#factorPanel .check{display:flex;gap:.5rem;align-items:center;margin-top:10px}#factorPanel .check input{accent-color:#286747}#factorPanel .insight{margin:10px 0;border-left:4px solid #408364;padding:9px 12px;background:#edf7ef}#factorPanel table td:nth-child(2){text-align:left}#factorPanel .filters{margin-top:12px}#factorPanel .up{color:#924016;font-weight:700}#factorPanel .down{color:#135c80;font-weight:700}
 .fxRef .fxKicker{font-size:.78rem;letter-spacing:.08em;font-weight:750;color:#386b53;margin:0 0 .2rem}.fxRef h3{margin:0;color:#244c36;font-size:1.06rem}.fxRef .fxSub{margin-top:1.25rem;padding-top:1rem;border-top:1px solid #cfe0d4}.fxRef .fxDates{display:flex;flex-wrap:wrap;gap:.45rem}.fxDates button{padding:.35rem .7rem}.fxRef .fxGrid{overflow:auto}#factorPanel .fxGrid table{width:100%;min-width:max-content;font-variant-numeric:tabular-nums}#factorPanel .fxGrid td,#factorPanel .fxGrid th{text-align:center;white-space:nowrap;padding:.4rem .35rem}#factorPanel .fxGrid thead{z-index:2}#factorPanel .fxGrid tr>:first-child{position:sticky;left:0;background:#f2f8f3;color:#244b36;text-align:left;z-index:1;font-weight:700;padding-left:.6rem}#factorPanel .fxGrid button{border:1px solid transparent;background:#f3f6f4;color:#53625a;border-radius:6px;padding:.33rem .48rem;font-size:.86rem;min-width:3.4rem;font-weight:600}#factorPanel .fxGrid .rise{background:#fbebde;color:#853a17}#factorPanel .fxGrid .fall{background:#e5f1fa;color:#1b527c}#factorPanel .fxGrid .special{background:#ede8f5;color:#63478a}#factorPanel .fxGrid button[aria-pressed=true]{outline:2px solid #276845;outline-offset:1px}#factorPanel .fxGrid button:focus-visible,#factorPanel .fxDates button:focus-visible{outline:3px solid #244fb8;outline-offset:2px}#factorPanel .fxNumbers tr>.activeYear{background:#e2f1e6;color:#1c5036}#factorPanel .fxRef .filters label{min-width:9rem;max-width:100%}#factorPanel .fxRef .row{align-items:center;justify-content:space-between}#factorPanel .fxRef .row label{flex:0 1 auto}
+#seasonPanel .scEyebrow{margin:0 0 .25rem;color:#386b53;font-size:.83rem;font-weight:700}#seasonPanel .scCheck{display:block;margin-top:1rem}#seasonPanel .scBadge{display:inline-block;padding:.35rem .5rem;border-radius:6px;border:2px solid transparent;white-space:nowrap;font-size:.88rem;font-weight:600}#seasonPanel .scC0{background:#fae8d8;color:#813d15}#seasonPanel .scC1{background:#dceee4;color:#205b43}#seasonPanel .scC2{background:#e1edfb;color:#225389}#seasonPanel .scGray{background:#edefee;color:#3f4c49}#seasonPanel .scDiff{border-color:currentColor}#scGrid{margin:.8rem 0 1.2rem}#scGrid table{width:100%;min-width:max-content}#scGrid td,#scGrid th{padding:.35rem;text-align:center}#scGrid tr>:first-child{position:sticky;left:0;background:#f1f7f3;z-index:1}#scGrid .scBase{border-bottom:2px solid #a1b5a6}#scGrid button[aria-pressed=true]{border:2px solid #276845}#scLegend{display:flex;gap:.5rem;flex-wrap:wrap}.scChange{padding:.55rem .75rem;margin:.35rem 0;background:#f3f7f4;border-radius:5px}.scChange b{margin-right:.7rem}#scPlot svg{max-height:300px}
 </style></head><body><header><div class="bar"><div class="page-heading"><h1 id="pageTitle">계약종별 사용량 패턴 분석</h1><h2 id="currentTabTitle">판매량 대조 검증</h2></div>
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html,.gz" hidden="" id="files"><button id="savegz" disabled="" title="전체 누적 집계 데이터만 압축합니다">압축 데이터 저장</button><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
-<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">판매량 대조 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="meta" role="status"><span id="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
+<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">판매량 대조 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="seasonPanel" id="seasonTab">계절별 패턴변화 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="meta" role="status"><span id="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
 <div class="row box"><label>전력량 표시 단위 <select id="displayUnit"><option value="kWh" selected="">kWh</option><option value="MWh">MWh</option><option value="GWh">GWh</option><option value="TWh">TWh</option></select></label><span class="hint">사용량 표·그래프에 공통 적용합니다. 요인 분석의 요금단가는 원래 단위를 유지합니다. 군집 특징과 요인 분석은 소수점 첫째 자리까지, 그 외 수치는 정수로 표시합니다. 자료가 없으면 —로 표시합니다.</span></div>
 <div id="salesPanel" class="auditPanel" role="tabpanel" aria-labelledby="salesTab"><section class="box"><h2>비교 자료</h2><p class="caption" id="salesSource">판매 기준: 2016–2025년 · 전 계약종 영배 데이터.xlsx / 계약종별별 판매실적 / 판매량</p><p class="hint">판매량과 AMI 사용량의 원자료 단위는 kWh입니다. ‘사용량 파일 추가’에서 CSV 또는 기존 누적본 HTML을 불러오면 자동으로 갱신됩니다.</p><div id="salesNote" class="notice" role="status">현재 사용량은 2025년 경기북부본부의 주택용 샘플입니다. 전체 판매량과의 차이는 오류를 뜻하지 않습니다.</div><p class="caption" id="tempCheck">현재 샘플의 계약종명에서 확인된 임시전력: 없음.</p></section><section class="box" aria-labelledby="auditVizTitle"><div class="row vhead"><h2 id="auditVizTitle">계약종별 판매량·사용량 비교 그래프</h2><label>그래프 연도 <select id="auditYear"><option value="2025" selected="">2025년</option><option value="2024">2024년</option><option value="2023">2023년</option><option value="2022">2022년</option><option value="2021">2021년</option><option value="2020">2020년</option><option value="2019">2019년</option><option value="2018">2018년</option><option value="2017">2017년</option><option value="2016">2016년</option></select></label></div>
 <p class="caption">파란 막대는 판매량, 주황 막대는 시간대별 사용량입니다. 임시전력은 비교에서 제외합니다.</p>
@@ -88,6 +89,11 @@
 <p class="vread" id="clusterStatus" role="status"></p><div id="clusterTimeline" aria-label="연도순 군집 배정"></div><div class="yearList" id="clusterLegend"></div><div class="chart" id="clusterChart"></div><p class="hint" id="clusterQuality"></p>
 <div id="clusterNotes" hidden=""><h3>군집별 특징</h3><div id="clusterDescriptions"></div><details><summary>시간대와 비교 기준</summary><div class="caption">하루를 새벽(H01~H06), 오전(H07~H12), 낮(H13~H18), 저녁(H19~H24)으로 나눕니다. 각 비중은 군집에 속한 연도들의 시간대별 사용 비중을 평균한 값입니다. 새벽과 낮의 차이가 2%p 미만이면 ‘비슷하다’, 5%p 이상이면 ‘뚜렷하다’고 표현합니다. 그 사이는 차이만 표시합니다. 이는 설명을 위한 기준이지 통계적 유의성 기준은 아닙니다. 비중과 차이는 각각 원값에서 반올림하므로 표시된 비중의 뺄셈과 다를 수 있습니다.</div></details></div>
 </section></div>
+<div id="seasonPanel" role="tabpanel" aria-labelledby="seasonTab" hidden>
+<section class="box"><h2>비교 대상</h2><div class="filters"><label>계약종<select id="scContract"></select></label><label>본부<select id="scRegion"></select></label><label>산업종<select id="scIndustry"></select></label></div><label class="scCheck"><input type="checkbox" id="scCommon"> 모든 대상 연도에 공통인 분류 조합만 비교</label><p class="caption">기본값은 각 해 안에서 12개월 모두 충분히 관측된 조합입니다. AMI 보급이나 업종 구성이 달라졌다면 공통 조합 결과도 확인하세요.</p></section>
+<section class="box"><p class="scEyebrow">월별 군집 지도</p><h2>같은 달은 해마다 같은 계절형일까?</h2><p class="caption">같은 열을 세로로 읽으면 한 달의 변화를 볼 수 있습니다. 테두리는 그해 패턴이 현행 계절 구분과 다른 달입니다.</p><p id="scCount" class="vread" role="status"></p><div id="scGrid" class="scroll" tabindex="0" aria-label="현행 구분과 연도별 월 군집"></div><h3>직전 연도와 유형이 달라진 달</h3><div id="scChanges"></div></section>
+<section class="box"><div class="row"><h2>계절형별 24시간 사용패턴</h2><label>상세 연도<select id="scDetailYear"></select></label></div><p class="caption" id="scInfo"></p><div id="scLegend"></div><div id="scPlot" class="chart"></div><p class="caption">각 선은 해당 군집에 속한 달들의 시간대별 사용 비중을 평균한 값입니다. 세로축은 패턴 차이가 보이도록 확대합니다.</p></section>
+<section class="box"><details><summary>군집을 나누고 계절 이름을 붙이는 방법</summary><p>계약종·본부·산업종 조합별로 매월 각 시간대의 유효 검침일이 달력 일수의 80% 이상인 경우만 사용합니다. 12개월 내내 이 조건을 충족한 조합에서 시간대별 일평균 사용량을 구해 합산하고, 월별 24시간 합을 100%로 환산합니다. 0이거나 음수 때문에 비중을 정의할 수 없는 달이 있으면 해당 연도는 분류하지 않습니다.</p><p>각 연도의 12개 월 패턴을 24개 시간대 비중의 유클리드 거리와 Ward 계층적 군집분석으로 세 그룹으로 나눕니다. 월 번호나 달력상의 계절은 이때 사용하지 않습니다. 세 그룹은 비교를 위한 설정이며, 자연적으로 세 계절이 존재한다는 검정은 아닙니다.</p><p>분류 후, 분석 가능한 전체 연도의 현행 여름(6~8월), 봄가을(3~5월·9~10월), 겨울(11~2월) 월 패턴 평균을 공통 기준으로 삼습니다. 각 연도의 세 군집 중심과 세 기준 패턴의 제곱거리 합이 가장 작은 일대일 대응으로 이름을 붙입니다. 대응이 동률이면 계절 이름과 전년 비교를 보류합니다. 연도나 대상을 추가하면 이 기준도 달라질 수 있습니다.</p><p>‘현행과 다름’은 요금계절과 사용패턴의 차이이지 개편 필요성의 검정 결과는 아닙니다. 기온, 조업·휴일, AMI 고객 구성의 변화도 함께 살펴보세요.</p></details></section></div>
 <div id="factorPanel" role="tabpanel" aria-labelledby="factorTab" hidden="">
 <section class="box"><div class="row"><h2>요금표 개정 이력</h2><button id="fxExport">전체 단가 이력 CSV 저장</button></div>
 <div class="filters"><label>계약종<select id="fxCat"></select></label><label>요금표 시행일<select id="fxDate"></select></label></div>
@@ -2287,7 +2293,63 @@ function mergeDatasets(active,addition){
 const yearFields=['yc','yr','yi'];
 const yearScales=['overlayScale','profileScale','clusterScale'];
 let excludedYears=new Set(),activeTab='sales';
-const analysisTabs=['sales','group','year','factor'];
+const scNames=['여름형','봄가을형','겨울형'],scColors=['#ad4b12','#087763','#135fc1'],scIds=['scContract','scRegion','scIndustry'],scPerm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const scSeason=m=>m>=6&&m<=8?0:(m>=3&&m<=5||m>=9&&m<=10)?1:2;
+const scDist=(a,b)=>a.reduce((n,v,i)=>n+(v-b[i])**2,0);
+function scMean(p){return p[0].map((_,h)=>p.reduce((a,v)=>a+v[h],0)/p.length)}
+function scWard(p){
+ let gs=p.map((mu,i)=>({mu,ix:[i]}));
+ while(gs.length>3){let cost=Infinity,A,B;for(let i=0;i<gs.length;i++)for(let j=i+1;j<gs.length;j++){let a=gs[i],b=gs[j],v=scDist(a.mu,b.mu)*a.ix.length*b.ix.length/(a.ix.length+b.ix.length);if(v<cost){cost=v;A=i;B=j}}
+ const ix=gs[A].ix.concat(gs[B].ix);gs=gs.filter((_,i)=>i!==A&&i!==B).concat({ix,mu:scMean(ix.map(i=>p[i]))})}
+ if(gs.some((g,i)=>gs.slice(i+1).some(b=>scDist(g.mu,b.mu)<1e-16)))return null;
+ let score=0;for(const g of gs)for(const i of g.ix){if(g.ix.length===1)continue;const avg=t=>t.ix.reduce((v,j)=>v+Math.sqrt(scDist(p[i],p[j])),0)/t.ix.length,a=avg(g)*g.ix.length/(g.ix.length-1),b=Math.min(...gs.filter(t=>t!==g).map(avg));score+=(b-a)/(Math.max(a,b)||1)}
+ return {gs,score:score/p.length}
+}
+function scModel(groups,common){
+ const map=new Map();for(const g of groups){if(!map.has(g.y))map.set(g.y,[]);map.get(g.y).push(g)}
+ const years=[...map.keys()].sort((a,b)=>a-b),valid=new Map(),key=g=>JSON.stringify(g.k),seen=new Map();
+ for(const y of years){const full=map.get(y).filter(g=>ms.every(m=>{const a=g.m[m];return a&&a.n.every(n=>n>=0.8*days(y,m))}));valid.set(y,full);if(common)for(const g of full){const k=key(g);seen.set(k,(seen.get(k)||0)+1)}}
+ const rows=years.map(y=>{const all=map.get(y),list=valid.get(y).filter(g=>!common||seen.get(key(g))===years.length),r={y,n:list.length,total:all.length};
+ if(!list.length)return {...r,msg:'12개월 관측 기준을 충족한 '+(common?'공통 ':'')+'조합 없음'};
+ const p=ms.map(m=>{const h=nums();for(const g of list){const a=g.m[m];for(let j=0;j<24;j++)h[j]+=a.h[j]/a.n[j]}const sum=h.reduce((a,b)=>a+b,0);return sum>0&&h.every(v=>v>=0)?h.map(v=>100*v/sum):null});
+ if(p.some(a=>!a))return {...r,msg:'월 패턴 산출 불가 (0 또는 음수 사용량)'};
+ const w=scWard(p);return w?{...r,...w,p}:{...r,msg:'구분 가능한 패턴이 3개 미만'}
+ });
+ const usable=rows.filter(r=>r.gs);if(!usable.length)return rows;
+ const refs=scNames.map((_,s)=>scMean(usable.flatMap(r=>r.p.filter((_,i)=>scSeason(i+1)===s))));
+ for(const r of usable){const ranked=scPerm.map(perm=>({perm,c:perm.reduce((sum,k,i)=>sum+scDist(r.gs[i].mu,refs[k]),0)})).sort((a,b)=>a.c-b.c);
+ const best=ranked[0];r.amb=ranked[1].c-best.c<=1e-10*Math.max(1,best.c);r.labels=Array(12);r.series=Array(3);
+ r.gs.forEach((g,i)=>{const k=r.amb?i:best.perm[i];for(const m of g.ix)r.labels[m]=k;r.series[k]=g.mu});
+ }
+ return rows
+}
+let scRows=[],scActive=null,scData=null,scSaved=null;
+function scFilters(preset){let pool=dataset.groups;scIds.forEach((id,i)=>{const s=$(id),old=preset?preset[i]:s.value,values=sorted(pool.map(g=>g.k[i]));s.replaceChildren();option(s,'','전체');for(const v of values)option(s,v,v);s.value=values.includes(old)?old:'';if(s.value)pool=pool.filter(g=>g.k[i]===s.value)});return pool}
+function scState(){return {k:scIds.map(id=>$(id).value),common:$('scCommon').checked,y:scActive}}
+function scSetup(s){scSaved=s||null;scActive=s?.y||null;$('scCommon').checked=!!s?.common;for(const id of [...scIds,'scCommon'])$(id).onchange=()=>{scRows=scModel(scFilters(),$('scCommon').checked);scView()};$('scDetailYear').onchange=()=>{scActive=+$('scDetailYear').value;scView()}}
+function scRender(){if(scData!==dataset){scRows=scModel(scFilters(scSaved?.k),$('scCommon').checked);scSaved=null;scData=dataset}scView()}
+function scBadge(text,k,tie=false){const e=el('span',text,'scBadge '+(tie?'scGray':'scC'+k));return e}
+function scView(){
+ const root=$('scGrid'),t=el('table'),head=el('thead'),body=el('tbody'),h=el('tr');['연도',...ms.map(m=>m+'월'),'현행과 다름'].forEach(v=>h.append(el('th',v)));head.append(h);t.append(head,body);root.replaceChildren(t);
+ const base=el('tr');base.className='scBase';base.append(el('th','현행 구분'));for(const m of ms){let c=el('td'),k=scSeason(m);c.append(scBadge(scNames[k].replace('형',''),k));base.append(c)}base.append(el('td','기준'));body.append(base);
+ const available=scRows.filter(r=>r.labels);if(!scRows.some(r=>r.y===scActive))scActive=(available.at(-1)||scRows.at(-1))?.y??null;
+ const select=$('scDetailYear');select.replaceChildren();
+ for(const r of scRows){option(select,r.y,r.y+'년');let tr=el('tr'),lead=el('th'),btn=el('button',r.y+'년');btn.type='button';btn.setAttribute('aria-pressed',String(scActive===r.y));btn.onclick=()=>{scActive=r.y;scView();$('scDetailYear').focus()};lead.append(btn);tr.append(lead);
+ if(!r.labels){const c=el('td','분류 보류 · '+r.msg);c.colSpan=12;tr.append(c,el('td','—'))}
+ else{let diff=0;for(let j=0;j<12;j++){const k=r.labels[j],mismatch=!r.amb&&k!==scSeason(j+1),c=el('td'),tag=scBadge(r.amb?'군집 '+'ABC'[k]:scNames[k],k,r.amb);if(mismatch){tag.classList.add('scDiff');diff++}tag.title=r.y+'년 '+(j+1)+'월 · '+tag.textContent+(mismatch?' · 현행 구분과 다름':'');c.append(tag);tr.append(c)}tr.append(el('td',r.amb?'대응 보류':diff+'/12'))}body.append(tr)}
+ select.value=String(scActive);select.disabled=!scRows.length;
+ const cmp=scRows.filter(r=>r.labels&&!r.amb),pairs=cmp.slice(1).map((r,i)=>[cmp[i],r]).filter(([a,b])=>a.y+1===b.y);
+ $('scCount').textContent='분류 '+available.length+'개년 / 대상 '+scRows.length+'개년'+(sample?' · 현재 샘플 자료':'')+' · 비교 가능한 연속 연도 '+pairs.length+'쌍';
+ const changes=$('scChanges');changes.replaceChildren();if(!pairs.length)changes.append(el('p','전년 대비 변화는 연속된 두 해가 모두 분류되고 계절 이름을 대응할 수 있을 때 표시합니다.','caption'));
+ else for(const [a,b] of pairs){const changeset=ms.filter(m=>a.labels[m-1]!==b.labels[m-1]);let line=el('p',undefined,'scChange');line.append(el('b',a.y+' → '+b.y+'  '),el('span',changeset.length?changeset.map(m=>m+'월 '+scNames[a.labels[m-1]]+' → '+scNames[b.labels[m-1]]).join('  ·  '):'바뀐 달 없음'));changes.append(line)}
+ const r=scRows.find(x=>x.y===scActive),leg=$('scLegend');leg.replaceChildren();$('scPlot').replaceChildren();
+ $('scInfo').textContent=!r?'해당 자료가 없습니다.':r.y+'년 · 사용한 분류 조합 '+r.n+' / '+r.total+'개 · '+(!r.labels?r.msg:(r.amb?'계절 이름 대응 동률 · A/B/C는 이 해 안에서만 비교합니다.':'실루엣 '+r.score.toFixed(2)+' (1에 가까울수록 군집 간 구분이 뚜렷함).'));
+ if(r?.labels){const names=r.amb?['군집 A','군집 B','군집 C']:scNames;names.forEach((n,k)=>{const tag=scBadge(n+'  |  '+ms.filter(m=>r.labels[m-1]===k).join('·')+'월',k,r.amb);leg.append(tag)});
+ chart('scPlot',hours,r.series,'%','계절 군집별 24시간 평균 비중',names,null,true);
+ const svg=$('scPlot').querySelector('svg');if(svg){const colors=r.amb?['#38444a','#707878','#909899']:scColors;Array.from(svg.querySelectorAll('path')).forEach((p,k)=>p.setAttribute('stroke',colors[k]));Array.from(svg.querySelectorAll('circle')).forEach((c,j)=>{let k=Math.floor(j/24);c.setAttribute('stroke',colors[k]);if(k===0)c.setAttribute('fill',colors[k])})}}
+}
+
+const analysisTabs=['sales','group','year','season','factor'];
 const lineColor=i=>['#135fc1','#ad4b12','#087763','#884298','#596927','#a22d53','#365364','#6959af','#896111','#007995'][i%10];
 function switchAnalysis(next){
  activeTab=next;for(const key of analysisTabs){const tab=key+'Tab',panel=key+'Panel',active=key===next;
@@ -2296,7 +2358,7 @@ function switchAnalysis(next){
  const tabName=$(next+'Tab').textContent;
  $('currentTabTitle').textContent=tabName;
  document.title=$('pageTitle').textContent+' · '+tabName;
- if(next==='year')renderYears();if(next==='factor')renderFactors()
+ if(next==='season')scRender();if(next==='year')renderYears();if(next==='factor')renderFactors()
 }
 function yearFilters(reset=false,preset=null){
  let pool=dataset.groups;
@@ -2925,7 +2987,7 @@ function render(){const ids=activeSides(),sels=ids.map(selection),wanted=ids.map
 function usageStatus(){return sample?'샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.':'내 사용량만 분석 중 (기본 샘플 제외) · 누적 파일 '+dataset.meta.files+'개 · 집계 '+fmt(dataset.meta.rows)+'행';}
 function init(data,isSample,keep=false){dataset=data;sample=isSample;if(isSample&&!keep)$('groupCount').value='2';syncSides(!keep,true);if(!keep){auditPreferred=null;detailPreferred=null;historyPreferred='';auditCategory='';$('month').value='0';$('common').checked=false;$('mode').value='pct'}
  $('pick').textContent=isSample?'사용량 파일 추가':'사용량 파일 누적 추가';
- $('savegz').disabled=$('saveset').disabled=isSample;yearSync(!keep);usageAudit=usageRollup(dataset);renderValidation();$('status').textContent=usageStatus();render();if(activeTab==='factor')renderFactors()}
+ $('savegz').disabled=$('saveset').disabled=isSample;yearSync(!keep);usageAudit=usageRollup(dataset);renderValidation();$('status').textContent=usageStatus();render();if(activeTab==='season')scRender();if(activeTab==='factor')renderFactors()}
 function acceptImportedUsage(imported){
  // The built-in demo is never a merge input. Commit only a successfully parsed batch.
  const append=!sample;
@@ -2957,7 +3019,7 @@ $('savegz').onclick=async()=>{
 };
 $('saveset').onclick=()=>{if(sample||worker)return;const sel={displayUnit:unitName(),groupCount:activeSides().length};for(const side of activeSides())sel[side]=[0,1,2,3].map(i=>signature(side,i));
  sel.periods=Object.fromEntries(activeSides().map(id=>[id,[$(monthId(id)).value,$(id+'Season').value]]));sel.trend=yearState();sel.month=$('month').value;sel.mode=$('mode').value;sel.common=$('common').checked;sel.audit={year:auditPreferred,category:auditCategory,detailYear:Number($('detailYear').value),historyTariff:$('historyTariff').value};
- sel.factors=fxState();const out=cleanPage.cloneNode(true);bakeAudit(out);out.querySelector('#saved').textContent=JSON.stringify({data:dataset,sel}).replace(/</g,'\\u003c');
+ sel.seasonStudy=scState();sel.factors=fxState();const out=cleanPage.cloneNode(true);bakeAudit(out);out.querySelector('#saved').textContent=JSON.stringify({data:dataset,sel}).replace(/</g,'\\u003c');
  const u=URL.createObjectURL(new Blob(['<!doctype html>\n',out.outerHTML],{type:'text/html;charset=utf-8'})),a=el('a');a.href=u;a.download='전력사용패턴_누적_'+dataset.meta.files+'개파일_'+dataset.meta.rows+'행.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 $('cancel').onclick=()=>{terminate();$('status').textContent='취소했습니다. 이전 자료가 표시됩니다.'};
 $('files').onchange=()=>{const files=[...$('files').files];$('files').value='';if(!files.length)return;terminate();
@@ -2971,6 +3033,7 @@ $('files').onchange=()=>{const files=[...$('files').files];$('files').value='';i
 function syncUnitLabels(){for(const id of ['mode','yearMode'])$(id).querySelector('option[value="sum"]').textContent='시간대별 합계 ('+unitName()+')';$('yearProfileUnit').textContent=unitName()}
 $('displayUnit').value=Object.hasOwn(unitFactors,resumed?.sel?.displayUnit)?resumed.sel.displayUnit:'kWh';
 syncUnitLabels();$('displayUnit').onchange=()=>{syncUnitLabels();renderValidation();render();renderYears()};
+scSetup(resumed?.sel?.seasonStudy);
 setupFactors(resumed?.sel?.factors);setupYearTabs();
 if(resumed){init(resumed.data,false);const s=resumed.sel;$('groupCount').value=String(groupIds[s.groupCount-1]?s.groupCount:2);syncSides();for(const side of activeSides()){for(let i=0;i<4;i++){$(side+i).value=s[side]?.[i]??'';options(side)}const [m,k]=s.periods?.[side]||[s.month,''];restorePeriod($(monthId(side)),$(side+'Season'),m,k)}$('mode').value=s.mode;$('common').checked=s.common;restoreYear(s.trend);auditPreferred=s.audit?.year??null;auditCategory=s.audit?.category||'';detailPreferred=s.audit?.detailYear??null;historyPreferred=s.audit?.historyTariff||'';resumed=null;render();renderValidation()}else init(seed,true);
 </script>
