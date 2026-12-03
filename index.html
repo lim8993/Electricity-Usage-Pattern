@@ -61,11 +61,42 @@
 #rnPane .rnPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,3vw,3rem);margin-top:1rem}#rnPane .rnPair>section{min-width:0}#rnPane .rnTableHead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;min-height:2.5rem}#rnPane .rnTableHead label{display:flex;align-items:center;gap:.4rem}#rnY{width:auto;min-width:6rem}#rnPane .rnPair .scroll{max-height:none}#rnPane .rnPair table{table-layout:fixed}#rnPane .rnPair :is(th,td){padding:.42rem clamp(.35rem,1vw,.85rem)}#rnPane .rnPair table tr>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}#rnPane .rnPair table tr>:first-child{text-align:left}#rnPane .rnPair th{white-space:normal;word-break:keep-all}#rnPane .rnPair tbody tr:last-child td{border-bottom:0}@media(max-width:800px){#rnPane .rnPair{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
 #scGrid section+section{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #d5e4d9}#scGrid h3{margin-bottom:.5rem}#scGrid th{white-space:nowrap}#scReport p{margin-top:0}#scLevels{margin-top:1rem}#scLegend{margin:.75rem 0}#scBasis{width:auto}#scLevelTable{margin-top:.5rem}
 .fileStatusRow{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;margin:0 0 1rem}.fileStatusRow .meta{flex:1 1 16rem;min-width:0;margin:0;overflow-wrap:anywhere}.fileStatusRow .unitPicker{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}.unitPicker select{width:auto;min-width:5rem}
+.overviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);margin-bottom:1rem}
+.overviewCard,.overviewSlot{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.overviewCard{position:relative;padding:clamp(1.15rem,2.4vw,2rem);color:#193e2c;word-break:keep-all;overflow-wrap:anywhere}
+.overviewCard h2{font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.3}
+.overviewCard p{margin:.65rem 0 0;line-height:1.6;color:#365645}
+.overviewReasons{list-style:none;margin:1.1rem 0 0;padding:0;border-top:1px solid #dae8de}
+.overviewReasons li{display:grid;grid-template-columns:1.45rem 1fr;gap:.45rem;padding:.7rem 0;border-bottom:1px solid #dae8de;line-height:1.5}
+.overviewReasons b{font-weight:700}.overviewReasons .num{color:#216346;font-weight:700}.overviewReasons .detail{color:#40594b}
+.overviewFoot{margin-top:1rem}.overviewFoot p{margin:0 0 .75rem}
+.overviewJump{border:1px solid #276747;border-radius:8px;background:#276747;color:white;padding:.45rem .85rem;font-size:1rem}
+.overviewJump::after{content:"";position:absolute;inset:0;border-radius:14px}
+.overviewCard:hover,.overviewCard:focus-within{border-color:#4a805e;box-shadow:0 2px 10px #23573819}.overviewCard:hover .overviewJump,.overviewJump:focus-visible{background:#1b5137;color:white}
+.overviewSlot{border:1px dashed #aec7b6;background:#f7fbf8;min-height:7rem}
+@media(max-width:680px){.overviewGrid{grid-template-columns:1fr}}
 </style></head><body><header><div class="bar"><div class="page-heading"><h1 id="pageTitle">계약종별 사용량 패턴 분석</h1><h2 id="currentTabTitle">데이터 검증</h2></div>
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html,.gz" hidden="" id="files"><button id="savegz" disabled="" title="전체 누적 집계 데이터만 압축합니다">압축 데이터 저장</button><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
-<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">데이터 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="seasonPanel" id="seasonTab">계절별 패턴변화 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="fileStatusRow"><div class="meta"><span id="status" role="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
+<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="false" tabindex="-1" aria-controls="overviewPanel" id="overviewTab">분석 개요</button><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">데이터 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="seasonPanel" id="seasonTab">계절별 패턴변화 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="fileStatusRow"><div class="meta"><span id="status" role="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
 <label class="unitPicker">전력량 표시 단위 <select id="displayUnit"><option value="kWh" selected="">kWh</option><option value="MWh">MWh</option><option value="GWh">GWh</option><option value="TWh">TWh</option></select></label></div>
+<div id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" hidden>
+  <div class="overviewGrid">
+    <article class="overviewCard" aria-labelledby="amiOverviewTitle">
+      <h2 id="amiOverviewTitle">1. AMI 데이터</h2>
+      <p>AMI 사용량 합계는 다음 세 가지 이유로 영업통계 판매량과 다를 수 있습니다.</p>
+      <ol class="overviewReasons" role="list">
+        <li><span class="num" aria-hidden="true">①</span><div><b>시간대별 결측</b><br><span class="detail">계량기 통신 장애나 이상치 제거로 일부 시간대의 사용량이 빠질 수 있습니다.</span></div></li>
+        <li><span class="num" aria-hidden="true">②</span><div><b>모고객·자고객 중복 집계</b><br><span class="detail">모고객 집계에 포함된 자고객 사용량을 다시 더하면 같은 사용량이 두 번 집계됩니다.</span></div></li>
+        <li><span class="num" aria-hidden="true">③</span><div><b>초기의 낮은 AMI 보급률</b><br><span class="detail">보급 초기에는 AMI로 검침한 고객이 적어 전체 고객의 사용량 중 일부만 AMI 자료에 반영됩니다.</span></div></li>
+      </ol>
+      <div class="overviewFoot"><p>패턴을 해석하기 전에 연도별·계약종별로 두 합계를 대조해 차이를 확인하세요.</p>
+        <button type="button" id="amiOverviewJump" class="overviewJump" aria-controls="salesPanel">데이터 검증 열기</button>
+      </div>
+    </article>
+    <div class="overviewSlot" aria-hidden="true"></div>
+  </div>
+</div>
 <div id="salesPanel" class="auditPanel" role="tabpanel" aria-labelledby="salesTab"><section class="box" aria-labelledby="auditVizTitle"><div class="row vhead"><h2 id="auditVizTitle">연간 영업통계 판매량 vs AMI 사용량 비교</h2><label>그래프 연도 <select id="auditYear"><option value="2025" selected="">2025년</option><option value="2024">2024년</option><option value="2023">2023년</option><option value="2022">2022년</option><option value="2021">2021년</option><option value="2020">2020년</option><option value="2019">2019년</option><option value="2018">2018년</option><option value="2017">2017년</option><option value="2016">2016년</option></select></label></div>
 <p class="caption">파란 막대는 영업통계 판매량, 주황 막대는 AMI 사용량입니다. 임시전력은 비교에서 제외합니다.</p>
 <div class="vkey"><span><i class="sold" aria-hidden="true"></i>판매량</span><span><i class="used" aria-hidden="true"></i>AMI 사용량</span><span id="vizScope">2025년 · 단위 kWh · 대조 가능 1/7개 · 샘플 사용량</span></div>
@@ -2378,13 +2409,14 @@ function scView(){
  table('scLevelTable',['월','하루 평균 ('+unitName()+'/일)','사용량 지수','비중만','비중 + 사용량'],ms.map((m,i)=>[m+'월',energy(r.daily[i]),fmt(r.index[i]),label(r.shape,i),label(r.mixed,i)]));
 }
 
-const analysisTabs=['sales','group','year','season','factor'];
+const analysisTabs=['overview','sales','group','year','season','factor'];
 const lineColor=i=>['#135fc1','#ad4b12','#087763','#884298','#596927','#a22d53','#365364','#6959af','#896111','#007995'][i%10];
 function switchAnalysis(next){
  activeTab=next;for(const key of analysisTabs){const tab=key+'Tab',panel=key+'Panel',active=key===next;
   $(tab).setAttribute('aria-selected',String(active));$(tab).tabIndex=active?0:-1;$(panel).hidden=!active;
  }
  const tabName=$(next+'Tab').textContent;
+ $('audit').closest('section').hidden=next==='overview';
  $('currentTabTitle').textContent=tabName;
  document.title=$('pageTitle').textContent+' · '+tabName;
  if(next==='season')scRender();if(next==='year')renderYears();if(next==='factor')renderFactors()
@@ -2405,6 +2437,7 @@ function yearSync(reset){if(reset){excludedYears=new Set();restorePeriod($('ym')
 function yearState(){return {tab:activeTab,open:activeTab==='year',k:yearFields.map(id=>$(id).value),excluded:[...excludedYears],month:$('ym').value,season:$('ysn').value,mode:$('yearMode').value,fair:$('fairYears').checked,scales:Object.fromEntries(yearScales.map(id=>[id,$(id).value]))}}
 function restoreYear(s){if(!s)return;excludedYears=new Set(s.excluded||[]);yearSync(false);yearFilters(false,s.k);restorePeriod($('ym'),$('ysn'),s.month,s.season);$('yearMode').value=s.mode;$('fairYears').checked=s.fair;for(const id of yearScales){const value=s.scales?.[id];$(id).value=[...$(id).options].some(o=>o.value===value)?value:'zero'}switchAnalysis(analysisTabs.includes(s.tab)?s.tab:s.open?'year':'sales')}
 function setupYearTabs(){
+ $('amiOverviewJump').onclick=()=>{switchAnalysis('sales');$('salesTab').focus()};
  for(const [idx,key] of analysisTabs.entries()){const t=$(key+'Tab');t.onclick=()=>switchAnalysis(key);t.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const n=analysisTabs.length,next=analysisTabs[e.key==='Home'?0:e.key==='End'?n-1:(idx+(e.key==='ArrowRight'?1:n-1))%n];switchAnalysis(next);$(next+'Tab').focus()}}
  bindPeriod($('ym'),$('ysn'),renderYears);for(const id of yearFields)$(id).onchange=()=>{yearFilters();renderYears()};
  for(const id of ['fairYears','yearMode',...yearScales])$(id).onchange=renderYears
@@ -3078,6 +3111,7 @@ syncUnitLabels();$('displayUnit').onchange=()=>{syncUnitLabels();renderValidatio
 scSetup(resumed?.sel?.seasonStudy);
 setupFactors(resumed?.sel?.factors);setupYearTabs();
 rnSetup(resumed?.sel?.factors);
+if(!resumed)switchAnalysis('overview');
 if(resumed){init(resumed.data,false);const s=resumed.sel;$('groupCount').value=String(groupIds[s.groupCount-1]?s.groupCount:2);syncSides();for(const side of activeSides()){for(let i=0;i<4;i++){$(side+i).value=s[side]?.[i]??'';options(side)}const [m,k]=s.periods?.[side]||[s.month,''];restorePeriod($(monthId(side)),$(side+'Season'),m,k)}$('mode').value=s.mode;$('common').checked=s.common;restoreYear(s.trend);auditPreferred=s.audit?.year??null;auditCategory=s.audit?.category||'';detailPreferred=s.audit?.detailYear??null;historyPreferred=s.audit?.historyTariff||'';resumed=null;render();renderValidation()}else init(seed,true);
 </script>
 </body></html>
