@@ -66,10 +66,11 @@
 .overviewCard{position:relative;padding:clamp(1.15rem,2.4vw,2rem);color:#193e2c;word-break:keep-all;overflow-wrap:anywhere}
 .overviewCard h2{font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.3}
 .overviewCard p{margin:.65rem 0 0;line-height:1.6;color:#365645}
+.overviewCard p+p{margin-top:.25rem}.amiHighlight{padding:.06em .3em;background:#d7efdf;color:#164d32;border-radius:.25em;font-weight:750;white-space:nowrap}
 .overviewReasons{list-style:none;margin:1.1rem 0 0;padding:0;border-top:1px solid #dae8de}
 .overviewReasons li{display:grid;grid-template-columns:1.45rem 1fr;gap:.45rem;padding:.7rem 0;border-bottom:1px solid #dae8de;line-height:1.5}
 .overviewReasons b{font-weight:700}.overviewReasons .num{color:#216346;font-weight:700}.overviewReasons .detail{color:#40594b}
-.overviewFoot{margin-top:1rem}.overviewFoot p{margin:0 0 .75rem}
+.overviewFoot{margin-top:1rem}
 .overviewJump{border:1px solid #276747;border-radius:8px;background:#276747;color:white;padding:.45rem .85rem;font-size:1rem}
 .overviewJump::after{content:"";position:absolute;inset:0;border-radius:14px}
 .overviewCard:hover,.overviewCard:focus-within{border-color:#4a805e;box-shadow:0 2px 10px #23573819}.overviewCard:hover .overviewJump,.overviewJump:focus-visible{background:#1b5137;color:white}
@@ -83,14 +84,15 @@
 <div id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" hidden>
   <div class="overviewGrid">
     <article class="overviewCard" aria-labelledby="amiOverviewTitle">
-      <h2 id="amiOverviewTitle">1. AMI 데이터</h2>
-      <p>AMI 사용량 합계는 다음 세 가지 이유로 영업통계 판매량과 다를 수 있습니다.</p>
+      <h2 id="amiOverviewTitle">1. 데이터 설명</h2>
+      <p>시간대별 사용량 패턴 분석을 위해 <strong class="amiHighlight">AMI 데이터</strong>를 활용</p>
+      <p>AMI 사용량 데이터 합계는 영업통계 판매량 수치와 차이 존재</p>
       <ol class="overviewReasons" role="list">
-        <li><span class="num" aria-hidden="true">①</span><div><b>시간대별 결측</b><br><span class="detail">계량기 통신 장애나 이상치 제거로 일부 시간대의 사용량이 빠질 수 있습니다.</span></div></li>
-        <li><span class="num" aria-hidden="true">②</span><div><b>모고객·자고객 중복 집계</b><br><span class="detail">모고객 집계에 포함된 자고객 사용량을 다시 더하면 같은 사용량이 두 번 집계됩니다.</span></div></li>
-        <li><span class="num" aria-hidden="true">③</span><div><b>초기의 낮은 AMI 보급률</b><br><span class="detail">보급 초기에는 AMI로 검침한 고객이 적어 전체 고객의 사용량 중 일부만 AMI 자료에 반영됩니다.</span></div></li>
+        <li><span class="num" aria-hidden="true">①</span><div><b>시간대별 결측</b><br><span class="detail">계량기 통신 장애나 이상치 제거로 일부 시간대의 사용량이 누락될 수 있음</span></div></li>
+        <li><span class="num" aria-hidden="true">②</span><div><b>모고객·자고객 중복 집계</b><br><span class="detail">모고객 사용량에 포함된 자고객 사용량을 별도로 더하면 같은 사용량을 두 번 집계</span></div></li>
+        <li><span class="num" aria-hidden="true">③</span><div><b>초기의 낮은 AMI 보급률</b><br><span class="detail">보급 초기에는 AMI 검침 고객이 적어 전체 고객의 사용량 중 일부만 반영</span></div></li>
       </ol>
-      <div class="overviewFoot"><p>패턴을 해석하기 전에 연도별·계약종별로 두 합계를 대조해 차이를 확인하세요.</p>
+      <div class="overviewFoot">
         <button type="button" id="amiOverviewJump" class="overviewJump" aria-controls="salesPanel">데이터 검증 열기</button>
       </div>
     </article>
