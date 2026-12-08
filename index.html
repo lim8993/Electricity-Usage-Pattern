@@ -16,8 +16,10 @@
 #sides .side h3{margin:0 0 8px}
 #sides .fields{grid-template-columns:repeat(6,minmax(0,1fr))}#sides .fields label{min-width:0;grid-column:span 2}#sides .fields label:nth-last-child(-n+2){grid-column:span 3}
 #sides select:disabled,#yearPanel select:disabled,#seasonPanel select:disabled{background:#edf1ed;color:#637064}
-#sides .periodFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;margin-top:8px}
-#sides .periodFields label:last-child{grid-column:1/-1}
+#sides .periodFields{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,1.25fr);gap:8px;margin-top:8px}
+#sides .periodFields label{min-width:0}
+@container(max-width:285px){#sides .periodFields{grid-template-columns:1fr 1.5fr}#sides .periodFields label:last-child{grid-column:1/-1}}
+.industryUnknown{margin:8px 0;color:var(--sub);font-size:.88rem}.industryUnknown summary{color:var(--navy)}.industryUnknown p{margin:5px 0;padding:6px 10px;border-left:2px solid #8bb89a;overflow-wrap:anywhere;max-height:10rem;overflow:auto}
 @media(max-width:1080px){#sides{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#sides{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:410px){#sides .fields{grid-template-columns:repeat(2,minmax(0,1fr))}#sides .fields label,#sides .fields label:nth-last-child(-n+2){grid-column:auto}#sides .fields label:first-child{grid-column:1/-1}}
@@ -2526,9 +2528,18 @@ const majorMemo=new Map();
 function majorOf(s){if(!majorMemo.has(s))majorMemo.set(s,industryMajor(s));return majorMemo.get(s)}
 function majorLabel(k){return k==='?'?'대분류 미확인':k+' · '+industrySections[k]}
 function fillMajor(id,mid,pool,wanted){
- const select=$(id),middle=$(mid),old=wanted??select.value,codes=new Set(pool.map(g=>majorOf(g.k[2])));
- select.replaceChildren();option(select,'','전체');for(const k of Object.keys(industrySections))if(codes.has(k))option(select,k,majorLabel(k));
+ const select=$(id),middle=$(mid),old=wanted??select.value,codes=new Set(),unknown=[];
+ for(const name of new Set(pool.map(g=>g.k[2]))){const code=majorOf(name);codes.add(code);if(code==='?')unknown.push(name)}
+ select.replaceChildren();option(select,'','전체');for(const k of Object.keys(industrySections))if(codes.has(k))option(select,k,k==='?'?majorLabel(k)+' ('+unknown.length+'개)':majorLabel(k));
  select.value=codes.has(old)?old:'';middle.disabled=!!select.value;if(middle.disabled)middle.value='';
+ let note=$(id+'Unmapped');
+ if(unknown.length){
+  if(!note){note=el('details',undefined,'industryUnknown');note.id=id+'Unmapped';note.append(el('summary'),el('p'));select.closest('label').parentElement.after(note)}
+  note.firstElementChild.textContent='대분류 미확인 중분류 '+unknown.length+'개 · 항목 보기';
+  note.lastElementChild.textContent=sorted(unknown).map(x=>String(x??'').trim()?x:'(빈 값)').join(' · ');
+  if(note.dataset.major!==select.value)note.open=select.value==='?';
+  note.dataset.major=select.value
+ }else if(note)note.remove();
  middle.title=select.value?'선택한 대분류의 중분류를 모두 합산합니다.':'중분류 하나를 선택할 수 있습니다.';return select.value
 }
 function auditIndustries(data){const panel=$('industryAudit');panel.replaceChildren();const labels=sorted(data.groups.map(g=>g.k[2]));
@@ -3311,9 +3322,8 @@ function signature(side,ix){return $(side+ix).value}
 function options(side,init=false){
  let pool=dataset.groups;
  for(let i=0;i<4;i++){if(i===3)fillMajor(side+'Major',side+i,pool,init?'':undefined);const s=$(side+i),old=s.value,ls=sorted(pool.map(g=>i?g.k[i-1]:g.y));s.replaceChildren();if(i)option(s,'','전체');for(const v of (i?ls:ls.slice().reverse()))option(s,String(v),v);
-  if(s.disabled)s.value='';else if(!init&&[...s.options].some(o=>o.value===old))s.value=old;
+  if(s.disabled||(init&&i===3))s.value='';else if(!init&&[...s.options].some(o=>o.value===old))s.value=old;
   else if(init&&i&&ls.length===1)s.value=ls[0];
-  else if(init&&i===3&&ls.length)s.value=ls[groupIds.indexOf(side)%ls.length];
   if(s.value!=='')pool=pool.filter(g=>String(i?g.k[i-1]:g.y)===s.value)
  }
 }
