@@ -86,7 +86,7 @@
 </style></head><body><header><div class="bar"><div class="page-heading"><h1 id="pageTitle">계약종별 사용량 패턴 분석</h1><h2 id="currentTabTitle">데이터 검증</h2></div>
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html,.gz" hidden="" id="files"><button id="savegz" disabled="" title="불러온 집계값을 그대로 저장합니다">압축 데이터 저장</button><button id="sharegz" disabled="" title="모든 자료에서 월별 판매량에 맞춰 보정할 수 있는 값만 .json.gz로 저장합니다">보정 데이터 압축 저장</button><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
-<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="false" tabindex="-1" aria-controls="overviewPanel" id="overviewTab">분석 개요</button><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">데이터 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="adjustPanel" id="adjustTab">데이터 보정</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="seasonPanel" id="seasonTab">계절별 패턴변화 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="fileStatusRow"><div class="meta"><span id="status" role="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
+<main><div class="tabbar" role="tablist" aria-label="분석 화면"><button role="tab" aria-selected="false" tabindex="-1" aria-controls="overviewPanel" id="overviewTab">분석 개요</button><button role="tab" aria-selected="true" aria-controls="salesPanel" id="salesTab">데이터 검증</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="adjustPanel" id="adjustTab">데이터 보정</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="groupPanel" id="groupTab">전력사용 패턴 비교</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="yearPanel" id="yearTab">연도별 패턴 변화</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="seasonPanel" id="seasonTab">계절별 패턴변화 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="impactPanel" id="impactTab">요금영향 분석</button><button role="tab" aria-selected="false" tabindex="-1" aria-controls="factorPanel" id="factorTab">패턴변화 요인 분석</button></div><div class="fileStatusRow"><div class="meta"><span id="status" role="status">샘플 미리보기 · 첫 사용량 파일을 불러오면 모든 탭에서 샘플을 빼고 내 자료만 분석합니다.</span> <button hidden="" id="cancel">불러오기 취소</button></div>
 <label class="unitPicker">전력량 표시 단위 <select id="displayUnit"><option value="kWh" selected="">kWh</option><option value="MWh">MWh</option><option value="GWh">GWh</option><option value="TWh">TWh</option></select></label><label class="calPicker">분석 기준 <select id="calMode"><option value="raw">미보정 · AMI 원자료</option><option value="sales">보정 · 영업통계 판매량</option></select></label></div>
 <p class="caption" id="shareInputNote" hidden>현재 입력에는 영업통계 판매량으로 보정해 공유한 값이 들어 있습니다. ‘입력값 그대로’에서도 이 값은 원본 실측량이 아닌 보정 추정치입니다.</p>
 <p id="calNotice" class="notice" hidden></p>
@@ -167,6 +167,21 @@
 <section class="box"><div class="row"><h2>선택 연도 비교</h2><div class="filters"><label>상세 연도<select id="scDetailYear"></select></label><label>그래프·연도 간 비교 기준<select id="scBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label></div></div><p id="scCompare" class="vread" role="status"></p><div id="scReport"></div><h3>군집별 24시간 사용패턴</h3><p class="caption" id="scInfo"></p><div id="scLegend"></div><div id="scPlot" class="chart"></div><p class="caption">그래프는 선택한 방식으로 묶인 달들의 평균 시간대별 비중을 보여줍니다. 사용량 수준은 아래 지수로 확인하세요.</p><details id="scLevels"><summary>월별 하루 평균 사용량과 사용량 지수</summary><p class="caption">그해 하루 평균 = 100. 지수가 120이면 해당 월에는 하루에 그해 평균보다 20% 더 쓴 것입니다. 월별 평균은 관측된 시간대별 일평균을 합산해 구합니다.</p><div id="scLevelTable" class="scroll"></div></details></section>
 <section class="box"><h2>직전 연도와 달라진 월 조합</h2><p id="scChangeBasis" class="caption"></p><div id="scChanges"></div></section>
 <section class="box"><details><summary>두 방식의 계산과 군집 선정 기준</summary><p><b>같은 자료로 비교합니다.</b> 각 연도에서 12개월 모두, 각 시간대의 유효 검침일이 해당 월 달력 일수의 80% 이상인 계약종·본부·산업종 조합만 사용합니다. 각 조합의 시간대별 일평균을 합산해 24시간 비중과 월별 하루 평균 사용량을 구합니다. 비중을 정의할 수 없으면 두 방식 모두 분류를 보류합니다.</p><p><b>사용량 지수:</b> 월별 하루 평균 사용량 ÷ 그해 하루 평균 사용량 × 100. 연평균은 월별 하루 평균을 달력 일수로 가중합니다. 연도 전체의 검침 규모가 일정 비율로 달라져도 결과는 변하지 않지만, 같은 해 안에서 검침 고객 수나 구성이 바뀐 영향까지 없애지는 못합니다.</p><p><b>거리와 가중치:</b> ‘비중만’은 기존의 24시간 비중 차이를 사용합니다. ‘비중 + 사용량’에서는 비중 차이의 제곱평균제곱근(RMS) 0.20%p와 사용량 지수 10점 차이를 같은 크기로 둡니다. 결합 거리는 두 차이를 각각 이 기준으로 나눈 후 제곱합의 제곱근입니다. 10점은 탐색용 비교 기준으로, 보편적인 통계 기준은 아닙니다.</p><p><b>Ward 계층적 군집분석:</b> 매년 12개월에서 2~5개 군집 후보를 비교합니다. 평균 실루엣 0.50 이상인 후보 중 모든 군집 중심 간 거리가 ‘비중만’에서 RMS 0.20%p 이상, 결합 방식에서 결합 거리 1 이상인 경우만 인정합니다. 실루엣이 가장 큰 후보를 택하며, 동점이면 더 적은 군집을 택합니다. 단독 월의 실루엣은 0입니다. 후보가 없으면 단일 패턴입니다. 이는 유의성 검정이 아니며, 현행 요금계절은 비교 기준일 뿐 군집 입력값이 아닙니다.</p></details></section></div>
+<div id="impactPanel" role="tabpanel" aria-labelledby="impactTab" hidden>
+<div class="fnSwitch" role="tablist" aria-label="요금영향 분석 대상"><button type="button" id="ipIndustrialTab" role="tab" aria-selected="true" aria-pressed="true" aria-controls="ipIndustrial">1. 산업용</button></div>
+<div id="ipIndustrial" role="tabpanel" aria-labelledby="ipIndustrialTab">
+<section class="box"><p class="fxKicker">요금 개정 전후 비교</p><h2>같은 전력을 썼다면, 부담은 얼마나 달라졌을까?</h2>
+<p class="caption">선택한 산업용 개정표와 직전 요금표를 같은 사용량에 적용합니다. 고객의 전력량요금 차액은 같은 물량에서 한전의 추정 판매수입 차액과 같습니다.</p>
+<div class="yearFields"><label>요금 개정 시행일<select id="ipEvent"></select></label><label>사용량 자료<select id="ipSource"><option value="sales">월별 영업통계 판매량</option><option value="ami">불러온 산업용 AMI</option></select></label><label>사용량 연도<select id="ipYear"></select></label><label>사용량 적용 기간<select id="ipWindow"><option value="after">개정 후 온전한 달만</option><option value="year">선택 연도 전체 · 가정</option></select></label><label>산업용 계약종<select id="ipContract"></select></label></div>
+<p id="ipContext" class="caption"></p><details><summary>계산 범위와 제외 항목</summary><p class="caption">대상은 2016~2025년 분석기간 중 산업용 전력량 단가가 바뀐 개정입니다. ‘개정 후 온전한 달만’은 시행월이 온전하면 포함하고, 월 중간 시행이면 다음 달부터 셉니다. 다음 산업용 단가 개정이 걸친 달도 제외합니다. ‘선택 연도 전체’는 시행 전 물량에도 같은 차이를 적용하는 가정이지 해당 연도 실적이 아닙니다.</p>
+<p class="caption">계산식: 월별 사용량(kWh) × 같은 계약·전압·선택요금·계절·부하 구간의 단가차(원/kWh). 가능한 구간들의 단가차가 같으면 선택요금이나 시간대 비중을 몰라도 하나의 증감액이 나옵니다. 단가차가 다르면 임의 평균 대신 가능한 최소~최대 범위를 표시합니다. 2026년 시간대 개편은 이 계산에서 제외합니다.</p>
+<p class="caption">기본요금·기후환경요금·연료비조정액·세금·기금·할인, 요금 인상에 따른 소비 변화는 미반영입니다. 따라서 실제 청구액, 확정 매출이나 이익이 아닙니다. AMI는 불러온 집단 범위만 반영합니다. 상단 ‘보정’을 켜면 월별 보정 가능 자료만 포함하며, 산업종별 보정값은 추정치입니다. 영업통계에는 산업종 구분이 없습니다.</p></details></section>
+<div id="ipKpis" class="kpis" aria-live="polite"></div>
+<section class="box"><p class="fxKicker">부담 비교</p><div class="row"><h2>어느 집단의 부담이 더 달라졌나?</h2><div class="filters"><label>비교 집단<select id="ipLevel"><option value="contract">계약종별</option><option value="major">산업종(대)별</option><option value="middle">산업종(중)별</option></select></label><label>정렬 기준<select id="ipSort"><option value="unit">kWh당 증감 큰 순</option><option value="unitAsc">kWh당 증감 작은 순</option><option value="amount">총부담 증감 큰 순</option><option value="amountAsc">총부담 증감 작은 순</option></select></label></div></div>
+<p id="ipInsight" class="insight"></p><div id="ipRanking" class="scroll"></div><p class="caption" id="ipRankNote"></p></section>
+<section class="box"><h2>월별 추정 판매수입 증감</h2><p class="caption" id="ipChartNote"></p><div id="ipChart" class="chart"></div><details><summary>월별 금액 표로 보기</summary><div id="ipMonths" class="scroll"></div></details></section>
+<section class="box"><details><summary>무엇이 계산에 포함됐나? · 단가와 자료 확인</summary><p class="caption" id="ipCoverage"></p><div id="ipSkipped" class="scroll"></div><h3>선택 개정의 계약·전압별 단가차</h3><p class="caption">수록된 선택요금·계절·부하 구간 전체의 최솟값과 최댓값입니다. 원자료에 대응하는 계약 조건이 없는 물량은 추정에 넣지 않습니다.</p><div id="ipRates" class="scroll"></div></details></section>
+</div></div>
 <div id="factorPanel" role="tabpanel" aria-labelledby="factorTab" hidden="">
 <div role="group" aria-label="참고자료 선택" class="fnSwitch"><button id="rnOpen" type="button" aria-controls="rnPane" aria-pressed="true">1. 재생에너지 발전량</button><button id="rateOpen" type="button" aria-controls="ratePane" aria-pressed="false">2. 전기요금 개정 이력</button></div>
 <div id="rnPane"><section class="box"><p class="fxKicker">공급 측 참고자료 · 전력거래소 CSV</p><p class="caption">태양광과 풍력이 함께 수록된 파일의 지역별 발전량을 합산했습니다. 두 표의 단위는 GWh입니다.</p><div class="rnPair"><section aria-labelledby="rnAnnualTitle"><div class="rnTableHead"><h2 id="rnAnnualTitle">태양광·풍력 연도별 발전량</h2></div><div id="rnAnnual" class="scroll"></div></section><section aria-labelledby="rnMonthlyTitle"><div class="rnTableHead"><h2 id="rnMonthlyTitle">월별 발전량</h2><label>조회 연도<select id="rnY"></select></label></div><div id="rnMonthTable" class="scroll"></div></section></div></section>
@@ -2626,7 +2641,7 @@ function scView(){
  table('scLevelTable',['월','하루 평균 ('+unitName()+'/일)','사용량 지수','비중만','비중 + 사용량'],ms.map((m,i)=>[m+'월',energy(r.daily[i]),fmt(r.index[i]),label(r.shape,i),label(r.mixed,i)]));
 }
 
-const analysisTabs=['overview','sales','adjust','group','year','season','factor'];
+const analysisTabs=['overview','sales','adjust','group','year','season','impact','factor'];
 const lineColor=i=>['#135fc1','#ad4b12','#087763','#884298','#596927','#a22d53','#365364','#6959af','#896111','#007995'][i%10];
 function switchAnalysis(next){
  activeTab=next;for(const key of analysisTabs){const tab=key+'Tab',panel=key+'Panel',active=key===next;
@@ -2636,7 +2651,7 @@ function switchAnalysis(next){
  $('audit').closest('section').hidden=next==='overview';
  $('currentTabTitle').textContent=tabName;
  document.title=$('pageTitle').textContent+' · '+tabName;
- if(next==='season')scRender();if(next==='year')renderYears();if(next==='factor')renderFactors()
+ if(next==='season')scRender();if(next==='year')renderYears();if(next==='impact')renderImpact();if(next==='factor')renderFactors()
 }
 function yearFilters(reset=false,preset=null,major=null){
  let pool=dataset.groups;
@@ -3136,6 +3151,112 @@ function rnRender(){const y=$('rnY').value,msel=$('rnM').value,months=rnData.yea
  table('rnGapTable',['월','태양광 빈칸 (개)','풍력 빈칸 (개)'],mm.map(m=>[m+'월',fmt(months[m][0][2]),fmt(months[m][1][2])]));
  const list=msel==='all'?mm:[Number(msel)],count=kk.map(k=>hours.map((_,h)=>rnSum(list.map(m=>months[m][k][1][h])))),avg=kk.map(k=>hours.map((_,h)=>count[k][h]?rnSum(list.map(m=>months[m][k][0][h]))/count[k][h]:null));
  $('rnHoursNote').textContent=y+'년 '+(msel==='all'?'전체':msel+'월')+' · 각 거래시간에 기록된 지역 소계의 일평균 (MWh). 1~24시는 원파일의 거래시간입니다.';chart('rnHourChart',hours,avg,'MWh',y+'년 시간대별 평균 태양광·풍력 발전량',fuel);table('rnHourTable',['거래시간','태양광 (MWh)','풍력 (MWh)','태양광 관측일','풍력 관측일'],hours.map((h,i)=>[h,fmt(avg[0][i]),fmt(avg[1][i]),count[0][i],count[1][i]]))}
+// Industrial energy-charge impact. Prices come only from the existing tariff-history snapshots.
+const ipTariffs=fxByCat.get('산업용');
+const ipEvents=revDates.map((_,i)=>i).filter(i=>i>0&&ipTariffs.some(t=>Number.isFinite(snapshots[i-1][t.id])&&Number.isFinite(snapshots[i][t.id])&&snapshots[i-1][t.id]!==snapshots[i][t.id]));
+const ipEligible=ipEvents.filter(i=>revDates[i]>='2016'&&revDates[i]<'2026');
+const ipIsIndustrial=v=>/^(구)?산업용/.test(calKey(v));
+const ipRange=(a,b,format)=>a==null||b==null?'—':Math.abs(a-b)<1e-7?format(a):format(a)+' ~ '+format(b);
+const ipRate=x=>new Intl.NumberFormat('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:2,signDisplay:'exceptZero'}).format(x||0);
+const ipWon=x=>auditNumber(x,true);
+const ipNew=()=>({q:0,lo:0,hi:0,count:0});
+const ipAdd=(r,q,lo,hi)=>{r.q+=q;r.lo+=lo;r.hi+=hi;r.count++};
+const ipMoney=r=>r.count?ipRange(r.lo,r.hi,ipWon):'—';
+const ipUnit=r=>r.q>0?ipRange(r.lo/r.q,r.hi/r.q,ipRate):'—';
+const ipSeason=m=>m>=6&&m<=8?0:m>=3&&m<=10?1:2;
+function ipMonthsFor(year,idx,mode){
+ const next=revDates[ipEvents.find(i=>i>idx)]||'9999-12-31';
+ return ms.filter(m=>{if(mode==='year')return true;const stem=year+'-'+String(m).padStart(2,'0');
+ return stem+'-01'>=revDates[idx]&&stem+'-'+days(year,m)<next})
+}
+function ipMatch(raw){
+ // Match named contracts only. Unknown choices and an unspecified 갑 I/II form a set, not a guessed share.
+ const s=calKey(raw).replace(/[()]/g,'');
+ const m=/^산업용(갑|을)(II|I|2|1)?(저압|고압[ABC])(?:선택(III|II|I|[123]))?$/.exec(s);if(!m)return [];
+ const cv=v=>({I:1,II:2,III:3})[v]||Number(v);
+ return ipTariffs.filter(t=>{const p=planMeta.get(t.id);
+ return p&&p.vol===m[3]&&(m[1]==='을'?(!m[2]&&p.kind==='을'):(p.kind==='갑Ⅰ'||p.kind==='갑Ⅱ')&&(!m[2]||p.kind===(cv(m[2])===1?'갑Ⅰ':'갑Ⅱ')))&&(!m[4]||p.choice===cv(m[4]))});
+}
+function ipBounds(items,event,month){
+ const candidates=items.filter(t=>t.label.split(' · ')[0]===rateSeasons[ipSeason(month)]);if(!candidates.length)return null;
+ const a=snapshots[event-1],b=snapshots[event],vals=[];
+ for(const t of candidates){if(!Number.isFinite(a[t.id])||!Number.isFinite(b[t.id]))return null;vals.push(Math.round((b[t.id]-a[t.id])*10)/10)}
+ return [Math.min(...vals),Math.max(...vals)]
+}
+let ipAuto=true,ipLoaded=null,ipPref={};
+function ipSelect(id,entries,wanted,backup){
+ const s=$(id);s.replaceChildren();for(const [v,name] of entries)option(s,String(v),name);
+ const valid=v=>v!=null&&entries.some(e=>String(e[0])===String(v));
+ if(valid(wanted))s.value=String(wanted);else if(valid(backup))s.value=String(backup)
+}
+function ipSetup(state){
+ ipPref=state||{};ipAuto=!state||state.auto!==false;
+ ipSelect('ipEvent',ipEligible.slice().reverse().map(i=>[i,revDates[i]]),ipPref.event,ipEligible.at(-1));
+ for(const [id,k] of [['ipSource','source'],['ipWindow','window'],['ipSort','sort'],['ipLevel','level']])if(ipPref[k]&&Array.from($(id).options).some(o=>o.value===ipPref[k]))$(id).value=ipPref[k];
+ for(const id of ['ipSource','ipEvent','ipYear','ipContract','ipWindow','ipLevel','ipSort'])$(id).onchange=()=>{
+  if(id==='ipSource')ipAuto=false;
+  if(id==='ipEvent')ipPref.year=revDates[+$('ipEvent').value].slice(0,4);
+  if(id==='ipSource'||id==='ipYear')ipPref.contract='';
+  renderImpact()
+ }
+}
+function ipState(){return {auto:ipAuto,source:$('ipSource').value,event:$('ipEvent').value,year:$('ipYear').value||ipPref.year,contract:$('ipContract').value||'',window:$('ipWindow').value,level:$('ipLevel').value,sort:$('ipSort').value}}
+function renderImpact(){
+ const event=+$('ipEvent').value;if(!ipEligible.includes(event))return;
+ const changed=ipLoaded!==dataset,ami=dataset.groups.filter(g=>ipIsIndustrial(g.k[0])&&g.y>=2016&&g.y<=2025);
+ if(changed&&ipAuto)$('ipSource').value=ami.length?'ami':'sales';ipLoaded=dataset;
+ const sales=$('ipSource').value==='sales',years=sales?sorted(Object.keys(calRef.periods).map(p=>+p.slice(0,4))):sorted(ami.map(g=>g.y));
+ const dateYear=+revDates[event].slice(0,4);
+ ipSelect('ipYear',years.slice().reverse().map(y=>[y,y+'년']),ipPref.year??($('ipYear').value||null),years.includes(dateYear)?dateYear:years.at(-1));
+ const y=+$('ipYear').value,gs=ami.filter(g=>+g.y===y),contracts=sales?calRef.labels.filter(ipIsIndustrial):sorted(gs.map(g=>g.k[0]));
+ ipSelect('ipContract',[['','전체 산업용'],...contracts.map(c=>[c,c])],ipPref.contract??$('ipContract').value,'');ipPref={};
+ const contract=$('ipContract').value,selected=y?ipMonthsFor(y,event,$('ipWindow').value):[],chosen=new Set(selected);
+ for(const o of $('ipLevel').options)o.disabled=sales&&o.value!=='contract';
+ if(sales)$('ipLevel').value='contract';const level=$('ipLevel').value,method=$('ipWindow').value==='after'?'개정 후 온전한 달':'선택 연도 전체 가정';
+ const all=ipNew(),byGroup=new Map(),byMonth=ms.map(ipNew),skipped=new Map(),bounds=new Map();let partial=0;
+ function omit(c,why,q){const key=c+' / '+why,r=skipped.get(key)||{n:0,q:0,known:0};r.n++;if(Number.isFinite(q)){r.q+=q;r.known++}skipped.set(key,r)}
+ function add(c,ind,m,q,why,part,original){
+  if(why){omit(c,why,original);return}
+  if(!Number.isFinite(q)||q<0){omit(c,'사용량 미수록 또는 음수',null);return}
+  if(!bounds.has(c)){const items=ipMatch(c);bounds.set(c,ms.map(month=>ipBounds(items,event,month)))}
+  const b=bounds.get(c)[m-1];if(!b){omit(c,'요금표와 정확히 대응되지 않음',q);return}
+  const key=level==='contract'?c:level==='major'?majorLabel(majorOf(ind)):ind;
+  if(!byGroup.has(key))byGroup.set(key,ipNew());
+  for(const r of [all,byMonth[m-1],byGroup.get(key)])ipAdd(r,q,q*b[0],q*b[1]);if(part)partial++
+ }
+ if(sales){for(const [i,c] of calRef.labels.entries())if(ipIsIndustrial(c)&&(!contract||contract===c))for(const m of selected){
+  const q=calRef.periods[calStamp(y,m)]?.[i];add(c,null,m,q,Number.isFinite(q)?'':'판매량 미수록',false,null)
+ }}else for(const g of gs){const [c,,ind]=g.k;if(contract&&c!==contract)continue;for(const m of selected){
+  const x=g.m[m];if(!x){omit(c,'AMI 관측 월 없음',null);continue}
+  const valid=x.h.filter((v,h)=>x.n[h]>0&&Number.isFinite(v)),q=valid.reduce((a,v)=>a+v,0),factor=calFactor(g,m);
+  add(c,ind,m,q*factor,!valid.length?'AMI 관측 없음':valid.some(v=>v<0)?'음수 사용량 포함':factor==null?'판매량 보정 불가':'',x.n.some(n=>n<days(y,m)),valid.length?q:null)
+ }}
+ const src=sales?'영업통계 판매량':calOn?'영업통계 보정 AMI':dataset.meta.sheets.includes(sharedSheetLabel)?'입력 AMI (보정본 포함)':'미보정 AMI';
+ $('ipContext').textContent='단가 비교: '+revDates[event-1]+' → '+revDates[event]+'  |  사용량: '+src+(y?' · '+y+'년':'')+'  |  '+method+' · '+(selected.length?selected.join('·')+'월':'해당 월 없음')+(sales?'  |  상단 AMI 보정 설정과 무관합니다.':'');
+ const empty=!y?'산업용 AMI가 없습니다. 상단에서 산업용 사용량 파일을 추가하거나 자료를 ‘월별 영업통계 판매량’으로 바꿔 주세요.':!selected.length?'선택 연도에는 이 개정이 온전히 적용되는 달이 없습니다. 사용량 연도 또는 적용 기간을 바꿔 주세요.':'계산할 수 있는 물량이 없습니다. 아래에서 제외 사유를 확인하세요.';
+ const big=Math.max(Math.abs(all.lo),Math.abs(all.hi))>=1e8;
+ $('ipKpis').replaceChildren(card('계산에 포함된 사용량',all.count?energy(all.q)+' '+unitName():'—',byMonth.filter(r=>r.count).length+'개월 포함',''),card('한전 추정 판매수입 증감',all.count?(big?ipRange(all.lo,all.hi,x=>ipRate(x/1e8))+'억 원':ipMoney(all)+'원'):'—','동일 물량 기준 · 전력량요금만',''),card('kWh당 고객부담 증감',all.q?ipUnit(all)+'원':'—','사용량으로 가중한 평균 단가차',''));
+ const rows=[...byGroup.entries()],sort=$('ipSort').value,per=sort.startsWith('unit'),asc=sort.endsWith('Asc');
+ const val=r=>per?(r.q>0?r.lo/r.q:null):r.lo;
+ rows.sort((a,b)=>{const x=val(a[1]),z=val(b[1]);return (x==null)-(z==null)||(asc?1:-1)*(x-z)||a[0].localeCompare(b[0],'ko')});
+ const first=rows.find(([,r])=>r.q>0),hasRange=rows.some(([,r])=>Math.abs(r.hi-r.lo)>1e-6);
+ let insight=empty;
+ if(first){const value=val(first[1]),ties=rows.filter(([,r])=>r.q>0&&Math.abs(val(r)-value)<=Math.max(1e-8,Math.abs(value)*1e-12));
+  insight=(per?'같은 1kWh 기준':'전체 사용량 기준')+' · '+(rows.length===1?'선택 집단':(asc?'증감이 가장 작은 집단':'증감이 가장 큰 집단'))+(hasRange?' (범위 하한 기준)':'')+': '+first[0]+(ties.length>1?' 외 '+(ties.length-1)+'개 동률':'')+' / '+(per?ipUnit(first[1])+'원/kWh':ipMoney(first[1])+'원')+'.'
+ }else if(all.count)insight='관측된 사용량은 0입니다. kWh당 부담은 계산하지 않습니다.';
+ $('ipInsight').textContent=insight;
+ table('ipRanking',[sales||level==='contract'?'산업용 계약종':level==='major'?'산업종(대)':'산업종(중)','사용량 ('+unitName()+')','고객 총부담 증감 (원)','kWh당 증감 (원)'],rows.map(([k,r])=>[k,energy(r.q),ipMoney(r),ipUnit(r)]));
+ $('ipRankNote').textContent=(sales?'산업종별로 보려면 ‘사용량 자료’에서 산업용 AMI를 선택하세요. ':'산업종별 차이는 집단의 계약종 구성과 사용량을 반영합니다. ')+(hasRange?'범위는 선택요금·부하 구간을 모를 때의 상·하한입니다. 범위가 겹치면 순위를 단정할 수 없습니다.':'총액이 크더라도 kWh당 인상폭이 크다는 뜻은 아닙니다.');
+ table('ipMonths',['월','포함 사용량 ('+unitName()+')','판매수입 증감 (원)','kWh당 증감 (원)'],selected.map(m=>{const r=byMonth[m-1];return [m+'월',r.count?energy(r.q):'—',ipMoney(r),ipUnit(r)]}));
+ const mx=Math.max(...byMonth.map(r=>Math.max(Math.abs(r.lo),Math.abs(r.hi)))),scale=mx>=1e8?1e8:mx>=1e6?1e6:1,mUnit=scale===1e8?'억원':scale===1e6?'백만원':'원';
+ const ranged=byMonth.some(r=>Math.abs(r.hi-r.lo)>1e-6),lines=ranged?['lo','hi']:['lo'];
+ chart('ipChart',ms.map(m=>m+'월'),lines.map(k=>byMonth.map((r,i)=>chosen.has(i+1)&&r.count?r[k]/scale:null)),mUnit,'월별 추정 전력량요금 판매수입 증감',ranged?['하한','상한']:['판매수입 증감']);
+ $('ipChartNote').textContent=(ranged?'파란 실선은 하한, 주황 점선은 상한입니다. ':'')+'금액 단위: '+mUnit+'. 적용 기간 밖이거나 계산할 수 없는 달은 비워 둡니다.';
+ $('ipCoverage').textContent='포함 '+all.count+'개 집단·월 / 제외 '+[...skipped.values()].reduce((n,r)=>n+r.n,0)+'개 집단·월'+(!sales?' · 포함분 중 일부 날짜·시간 결측 '+partial+'개 (관측분만 사용)':'')+'. 제외 물량은 0으로 처리하지 않습니다.';
+ if(skipped.size)table('ipSkipped',['계약종 / 제외 사유','집단·월 수','확인 가능한 제외 사용량 ('+unitName()+')'],[...skipped].map(([k,r])=>[k,r.n,r.known?energy(r.q):'—']));else $('ipSkipped').replaceChildren();
+ const families=new Map();for(const t of ipTariffs){const k=fxFamily(t);if(!families.has(k))families.set(k,[]);const a=snapshots[event-1][t.id],b=snapshots[event][t.id];if(Number.isFinite(a)&&Number.isFinite(b))families.get(k).push(Math.round(10*(b-a))/10)}
+ table('ipRates',['계약·전압','단가 증감 (원/kWh)'],[...families].map(([k,v])=>[k,v.length?ipRange(Math.min(...v),Math.max(...v),ipRate):'—']));
+}
 function renderFactors(){if(!$('rnPane').hidden)rnRender();else{renderFxRates();renderFxReference()}}
 function fxExport(){
  const rows=[['시행일','적용종료일(빈칸=다음개정 미확인)','계약종','요금제','구간','단위','직전단가','개정단가','증감','변동률(%)','구분','출처']];
@@ -3457,7 +3578,7 @@ function usageStatus(){return sample?'샘플 미리보기 · 첫 사용량 파�
 function init(data,isSample,keep=false){dataset=data;sample=isSample;majorMemo.clear();auditIndustries(data);calInit(data);scData=null;if(isSample&&!keep)$('groupCount').value='2';syncSides(!keep,true);if(!keep){auditPreferred=null;detailPreferred=null;historyPreferred='';auditCategory='';$('month').value='0';$('common').checked=false;$('mode').value='pct'}
  $('pick').textContent=isSample?'사용량 파일 추가':'사용량 파일 누적 추가';
  const shared=data.meta.sheets.includes(sharedSheetLabel);$('shareInputNote').hidden=!shared;$('calMode').querySelector('[value="raw"]').textContent=shared?'입력값 그대로 · 보정본 포함':'미보정 · AMI 원자료';
- $('savegz').disabled=$('sharegz').disabled=$('saveset').disabled=isSample;yearSync(!keep);usageAudit=usageRollup(dataset);renderValidation();$('status').textContent=usageStatus();render();if(activeTab==='season')scRender();if(activeTab==='factor')renderFactors()}
+ $('savegz').disabled=$('sharegz').disabled=$('saveset').disabled=isSample;yearSync(!keep);usageAudit=usageRollup(dataset);renderValidation();$('status').textContent=usageStatus();render();if(activeTab==='season')scRender();if(activeTab==='impact')renderImpact();if(activeTab==='factor')renderFactors()}
 function acceptImportedUsage(imported){
  // The built-in demo is never a merge input. Commit only a successfully parsed batch.
  const append=!sample;
@@ -3501,7 +3622,7 @@ $('savegz').onclick=()=>saveArchive(false);$('sharegz').onclick=()=>saveArchive(
 $('saveset').onclick=()=>{if(sample||worker)return;const sel={calMode:$('calMode').value,displayUnit:unitName(),groupCount:activeSides().length};for(const side of activeSides())sel[side]=[0,1,2,3].map(i=>signature(side,i));
  sel.majors=Object.fromEntries(activeSides().map(side=>[side,$(side+'Major').value]));sel.rawMonth=rawMonth;
  sel.periods=Object.fromEntries(activeSides().map(id=>[id,[$(monthId(id)).value,$(id+'Season').value,$(id+'Day').value]]));sel.trend=yearState();sel.month=$('month').value;sel.mode=$('mode').value;sel.common=$('common').checked;sel.audit={year:auditPreferred,category:auditCategory,detailYear:Number($('detailYear').value),historyTariff:$('historyTariff').value};
- sel.seasonStudy=scState();sel.factors=fxState();const out=cleanPage.cloneNode(true);bakeAudit(out);out.querySelector('#saved').textContent=JSON.stringify({data:dataset,sel}).replace(/</g,'\\u003c');
+ sel.seasonStudy=scState();sel.factors=fxState();sel.impact=ipState();const out=cleanPage.cloneNode(true);bakeAudit(out);out.querySelector('#saved').textContent=JSON.stringify({data:dataset,sel}).replace(/</g,'\\u003c');
  const u=URL.createObjectURL(new Blob(['<!doctype html>\n',out.outerHTML],{type:'text/html;charset=utf-8'})),a=el('a');a.href=u;a.download='전력사용패턴_누적_'+dataset.meta.files+'개파일_'+dataset.meta.rows+'행.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 $('cancel').onclick=()=>{terminate();$('status').textContent='취소했습니다. 이전 자료가 표시됩니다.'};
 $('files').onchange=()=>{const files=[...$('files').files];$('files').value='';if(!files.length)return;terminate();
@@ -3516,9 +3637,9 @@ function syncUnitLabels(){for(const id of ['mode','yearMode'])$(id).querySelecto
 $('displayUnit').value=Object.hasOwn(unitFactors,resumed?.sel?.displayUnit)?resumed.sel.displayUnit:'kWh';
 $('calPeriod').onchange=calTable;
 $('calMode').value=resumed?.sel?.calMode==='sales'?'sales':'raw';calOn=$('calMode').value==='sales';
-$('calMode').onchange=()=>{calOn=$('calMode').value==='sales';scData=null;calNotice();render();if(activeTab==='year')renderYears();if(activeTab==='season')scRender()};
-syncUnitLabels();$('displayUnit').onchange=()=>{syncUnitLabels();calTable();adjRender();rawAuditRender();renderValidation();render();renderYears();if(activeTab==='season')scRender()};
-scSetup(resumed?.sel?.seasonStudy);
+$('calMode').onchange=()=>{calOn=$('calMode').value==='sales';scData=null;calNotice();render();if(activeTab==='impact')renderImpact();if(activeTab==='year')renderYears();if(activeTab==='season')scRender()};
+syncUnitLabels();$('displayUnit').onchange=()=>{syncUnitLabels();calTable();adjRender();rawAuditRender();renderValidation();render();renderYears();if(activeTab==='impact')renderImpact();if(activeTab==='season')scRender()};
+ipSetup(resumed?.sel?.impact);scSetup(resumed?.sel?.seasonStudy);
 setupFactors(resumed?.sel?.factors);setupYearTabs();
 rnSetup(resumed?.sel?.factors);
 if(!resumed)switchAnalysis('overview');
