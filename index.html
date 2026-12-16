@@ -373,7 +373,44 @@
 #b47StrengthLabel{margin-left:.55rem}
 #b47StrengthLabel input{width:clamp(6rem,15vw,13rem);accent-color:#327654}
 #b47StrengthText{font-variant-numeric:tabular-nums;min-width:3rem}
-#impactPanel #b47Plan input{width:7.3rem;text-align:right;height:2rem}
+#b51Optimization{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .8rem;margin:.86rem 0 .36rem;background:#f2f7f3;padding:.68rem .85rem;border-radius:.6rem;color:#215038}
+#b51Optimization label{font-size:.9rem;font-weight:700}
+#impactPanel #b51Objective{max-width:100%;min-width:0;width:auto;font:inherit;font-weight:640;font-size:.92rem;border:1px solid #94bda1;border-radius:7px;color:#16492e;background-color:#fff;padding:.44rem .6rem}
+#b51Why{flex:1 1 17rem;font-size:.86rem;line-height:1.5}
+#b51Stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem;margin-top:.6rem;font-size:.86rem}
+#b51Stats>div{padding:.6rem .76rem;border-radius:.5rem;border:1px solid #d8e7dd;display:flex;flex-wrap:wrap;gap:.16rem .72rem;align-items:baseline;justify-content:space-between;color:#315544}
+#b51Stats strong{font-size:1rem;color:#194c35;font-variant-numeric:tabular-nums}
+#b51Stats>div.b51Chosen{background:#e8f5ec;border-color:#69a27b}
+#b51Stats>div.b51Chosen span:before{content:'✓ ';font-weight:700}
+@media(max-width:720px){#b51Stats{grid-template-columns:1fr}#impactPanel #b51Objective{width:100%}#b51Optimization{padding:.6rem .68rem}}
+#b47PlanSection{margin-top:1.1rem}
+#b47PlanSection .b51Title,#b47PlanSection .b51Actions,#b51Summary{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#b47PlanSection h3{margin:0}
+#impactPanel #b47PlanSection .b51Actions button{font-size:.84rem;padding:.4rem .66rem;border-radius:.5rem;white-space:normal;line-height:1.38}
+#impactPanel #b51Auto,#impactPanel #b51FromEqual{background:#226045;color:white;border-color:#226045}
+#b51Kind{color:#18543b;font-size:.8rem;font-weight:700;padding:.2rem .56rem;border-radius:.44rem;background:#e2f1e6}
+#b47PlanNote,#b47Advice{font-size:.86rem;line-height:1.55;margin:.45rem 0 0}
+#impactPanel #b47Plan input{width:6.75rem;max-width:100%;padding:.25rem .4rem;text-align:right;height:2.2rem;color:#254534;font-variant-numeric:tabular-nums;background:white;border:1px solid #adc8b4}
+#impactPanel #b47Plan input.b51Active{background:#ecf8f0;border-color:#55906c;color:#16492e;font-weight:700}
+#impactPanel #b47Plan input:focus{outline:2px solid #257050;outline-offset:1px;background:white}
+#impactPanel #b47Plan input[aria-invalid=true]{outline:2px solid #be5125;background:#fff1e8}
+#impactPanel #b47Plan td.b51Cell{padding:.38rem .53rem;min-width:7.6rem;text-align:right}
+#impactPanel #b47Plan th:first-child{min-width:9.1rem}
+.b51Label{display:inline-block;vertical-align:middle;margin:.14rem 0 .14rem .46rem;padding:.12rem .37rem;font-size:.73rem;font-weight:680;white-space:nowrap;line-height:1.35;border-radius:.28rem;background:#e6f1e9;color:#21593c}
+.b51Label.won{background:#e4f0f8;color:#205675}
+#impactPanel #b51Summary{margin-top:.64rem;padding:.62rem .85rem;border-radius:.48rem;background:#eef7f0;gap:.32rem 1.35rem;font-size:.88rem;line-height:1.5;color:#28543a;font-variant-numeric:tabular-nums}
+#b51Summary span{white-space:normal;overflow-wrap:anywhere}
+#b51Summary b{margin-left:.36rem;color:#15452e}
+#impactPanel #b51Summary.b51Bad{background:#fff3e8;color:#8b3e13}
+#impactPanel #b51Summary .b51Gap b{color:#954216}
+@media(max-width:680px){
+ #impactPanel #b47Plan th:first-child{min-width:6.2rem;max-width:7.2rem}
+ #impactPanel #b47Plan .b51Cell{min-width:6.4rem;padding:.32rem}
+ #impactPanel #b47Plan input{width:5.5rem;height:2.35rem;padding:.2rem .24rem;font-size:1rem}
+ #impactPanel #b47PlanSection .b51Actions button{font-size:.78rem;padding:.36rem .46rem}
+ #b47PlanSection .b51Actions{gap:.34rem}
+ .b51Label{margin-left:.2rem}
+}
 #impactPanel .b47Methods{font-size:.9rem;line-height:1.65}
 #impactPanel .b47Methods details{margin:.7rem 0 0}
 #impactPanel .b47Methods p{color:var(--sub)}
@@ -712,7 +749,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="season-patterns-panel" role="tabpanel" aria-labelledby="season-patterns-tab">
 <section class="box" id="srPanel" aria-labelledby="srTitle">
  <div class="srHeading">
-  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v50</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
+  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v51</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
   <div class="srControls">
    <label>군집 기준<select id="srBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label>
    <label>변화 지표<select id="srMetric"><option value="pairs">월 쌍 변화율 (1 − RI)</option><option value="adj">우연 일치 보정 (1 − ARI)</option></select></label>
@@ -1038,6 +1075,11 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
     <label>구간별 인상 상한 (%)<input id="b47Cap" type="number" min="0" max="100" step="any" value="20"></label>
     <label><span id="b50AxisLabel">요금 조정 단위</span><select id="b47Axis"><option value="contract">계약종·전압별</option><option value="band" selected>부하시간대별</option><option value="season">계절별</option><option value="cross">계약종·전압 × 부하시간대</option><option value="time">계절 × 부하시간대</option></select></label>
    </div>
+   <div id="b51Optimization">
+    <label for="b51Objective">자동 설계 기준</label>
+    <select id="b51Objective" aria-describedby="b51Why"><option value="total">추가 부담액 합계 최소화</option><option value="mean">업종별 인상률 평균 최소화</option><option value="max">업종별 최대 인상률 최소화</option></select>
+    <span id="b51Why"></span>
+   </div>
    <div id="b47Quick">
     <div class="b47Head"><h3>한 시간대만 올린다면?</h3><label>시간대별 인상 방식<select id="b47OneType"><option value="pct">같은 비율로 인상 (%)</option><option value="won">같은 금액으로 인상 (원/kWh)</option></select></label></div>
     <p class="caption" id="b47OneNote"></p>
@@ -1052,7 +1094,6 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
     <div class="b47Mode" role="group" aria-label="인상안 결정 방법"><button id="b47Auto" aria-pressed="true">자동 설계</button><button id="b47Manual" aria-pressed="false">직접 조정</button></div>
     <label id="b47StrengthLabel">부담 완화 강도 <input id="b47Strength" type="range" min="0" max="100" step="5" value="100"><output for="b47Strength" id="b47StrengthText">100%</output></label>
     <button id="b47Only" aria-pressed="false" hidden>한 시간대만 인상</button>
-    <button id="b47Uniform" hidden>일괄 인상률로 채우기</button>
    </div>
    <p id="b47Changed" class="caption b47Over" role="status" hidden></p>
    <div id="b47Error" class="notice" hidden role="alert"></div>
@@ -1060,12 +1101,23 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
    <div id="b47Outcome" aria-live="polite"></div>
    <div id="b50Results" hidden>
     <div class="b47Head"><h3>선택 업종별 인상안 결과</h3><span id="b50Balance"></span></div>
+    <div id="b51Stats"></div>
     <div class="b47Scroll" id="b47SelectedRows"></div>
     <p id="b50RateNote" class="caption">합산 인상률은 선택 업종의 추가 부담액 합계를 인상 전 전력량요금 합계로 나눈 값입니다.</p>
    </div>
    <div id="b47PlanSection">
-    <div class="b47Head"><h3>구간별 인상안</h3><span class="caption" id="b47PlanNote"></span></div>
+    <div class="b47Head">
+     <div class="b51Title"><h3>구간별 인상안</h3><span id="b51Kind"></span></div>
+     <div class="b51Actions">
+      <button type="button" id="b51FromEqual" hidden>이 안을 직접 조정</button>
+      <button type="button" id="b47Uniform">목표 인상률로 채우기</button>
+      <button type="button" id="b51Zero">모두 0으로</button>
+      <button type="button" id="b51Auto">자동 설계로 돌아가기</button>
+     </div>
+    </div>
+    <p class="caption" id="b47PlanNote"></p>
     <div class="b47Scroll" id="b47Plan"></div>
+    <div id="b51Summary" role="status" aria-live="polite" aria-atomic="true"></div>
     <p class="caption" id="b47Advice"></p>
    </div>
   </section>
@@ -1087,7 +1139,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
    <p>토요일 최대부하는 중간부하, 일요일과 공휴일은 경부하로 계산합니다. 임시공휴일은 원래 요일을 따릅니다. 2026년 표의 산업용(을) 봄·가을 토·일·공휴일 11~14시에는 50% 할인을 적용합니다. 별도 구분이 없는 과거 누적본은 휴일 사용량을 검침일 수 비율로 나누며, 휴일 합계도 없으면 월간 시간별 합계를 검침일 수 비율로 배분합니다.</p>
    <p>한 시간대만 인상할 때는 그 시간대의 전력량요금 또는 할인 반영 사용량으로 전체 추가 요금 목표액을 나눕니다. 정액 인상 시 할인은 인상 후 단가에도 적용하며, 상한은 해당 시간대에서 사용량이 관측된 개별 단가 인상률 중 최댓값에 적용합니다. 시간대 구분이 없는 계약은 단일 시간대 인상 시 동결합니다.</p>
    <p>전체 업종 동일 인상률은 계약종 범위 안의 모든 전력량요금 단가를 같은 비율로 올립니다. 기존 할인율과 사용량이 유지되므로 업종별 전력량요금 인상률은 같고 원/kWh 인상폭과 총 추가 부담액은 다를 수 있습니다. 계산 중 단가를 반올림하지 않습니다.</p>
-   <p>자동 설계는 각 구간에서 선택한 업종들의 전력량요금 합계가 해당 구간 전체 요금에서 차지하는 비중이 낮은 순서대로 상한까지 인상해 전체 목표를 맞춥니다. 비중이 같으면 같은 비율로 올립니다. 완화 강도 100%는 이 조건에서 선택 업종의 추가 부담액 합계가 가장 작은 안이며, 0%는 일괄 인상입니다. 중간값은 두 안을 비례 혼합합니다. 직접 조정은 입력값을 그대로 적용합니다.</p>
+   <p>자동 설계는 전체 목표 인상률과 구간별 인상 상한을 지키며 세 기준 중 하나를 적용합니다. 합계 기준은 선택 업종의 추가 부담액을 합한 값, 평균 기준은 선택 업종별 인상률의 산술평균, 최대 기준은 선택 업종 중 가장 높은 인상률을 최소화합니다. 최대 기준은 모든 선택 업종의 인상률에 공통 상한을 놓고 이 상한을 최소화하는 선형계획법을 사용합니다. 선택 업종이 하나면 세 기준은 같습니다. 완화 강도는 100%일 때 최적안, 0%일 때 일괄 인상입니다. 중간값은 두 안을 비례 혼합합니다. </p><p>직접 조정에서는 구간별로 마지막에 수정한 항목을 적용합니다. 인상률을 입력하면 해당 구간의 각 단가를 같은 비율로 올리고, 인상폭을 입력하면 각 단가에 같은 금액을 더한 뒤 기존 할인율을 적용합니다. 다른 칸은 구간 전체의 환산값입니다. 인상률은 추가 부담액을 기준 요금으로 나눈 비율이고, 인상폭은 추가 부담액을 할인 반영 사용량으로 나눈 값입니다. 정액 인상 시 사용량이 있는 개별 단가 중 가장 낮은 단가를 기준으로 구간별 인상 상한을 확인합니다. 직접 조정 시 전체 목표는 비교 기준이며 다른 구간을 자동으로 바꾸지 않습니다.</p>
    <p>인상안은 분석 대상의 전력량요금만을 기준으로 한 비교입니다. 실제 제도 적용 전에는 원가, 구간별 가격 순서와 다른 업종의 부담도 검토해야 합니다. 표시값은 반올림하며 계산과 CSV에는 반올림 전 값을 사용합니다.</p>
   </details>
  </section>
@@ -1111,7 +1163,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div class="fxSub"><div class="row"><h3 id="fxYearTitle"></h3></div><p class="caption" id="fxYearHint"></p><div id="fxYearDates" class="fxDates"></div></div></section>
 <section class="box fxRef" id="fxAtlas" aria-labelledby="fxAnnualTitle">
  <div class="row">
-  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v50</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
+  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v51</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
   <label>계약종<select id="fxRefCat" aria-label="연도별 요금 비교 계약종"></select></label>
  </div>
  <div id="fxSnapshot">
@@ -1129,7 +1181,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="gapPane" hidden>
 <section class="box fxRef" aria-labelledby="gapTitle">
  <div class="row">
-  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v50</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
+  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v51</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
   <button type="button" id="gapExport" class="noprint">차등률 CSV 저장</button>
  </div>
  <p class="caption" id="gapFormula"></p>
@@ -6459,7 +6511,7 @@ const burden47=(()=>{
  const get=k=>$('b47'+k),value=k=>get(k).value,word=(k,s)=>get(k).textContent=s,show=(k,v)=>get(k).hidden=!v;
  const cats={industrial:'산업용',general:'일반용',school:'교육용',farm:'농사용'};
  const defaults={Scope:'industrial',Year:'',Choice:'1',Kind:'1',Metric:'pct',Event:'13',Range:'hikes',Base:'16',Sector:'',Goal:'5',Cap:'20',Axis:'band',Strength:'100',OneType:'pct'};
- const initial=()=>({...defaults,view:'past',mode:'auto',manual:{},one:-1,expandC:true,targets:null,equal:false});
+ const initial=()=>({...defaults,view:'past',mode:'auto',manual:{},fixed:{},one:-1,expandC:true,targets:null,equal:false,objective:'total'});
  let st=initial(),pending=null,loaded=null,demo=null,cacheKey='',hist=new Map(),sim=null,events=[],modelByYear=new Map();
  const read=()=>({hist,sim});
  const planNames=['선택Ⅰ','선택Ⅱ','선택Ⅲ'];
@@ -7005,12 +7057,88 @@ const burden47=(()=>{
  }
  // Linear objective with a single budget and independent box constraints.
  // An additional won in a bucket costs the target sector exactly its share.
+ // Primal simplex with slack basis. z[j] is the fraction of the allowed
+ // uplift that is left unused. Maximize t subject to t <= sum(w[i,j]z[j])
+ // for each industry, with total unused revenue <= 1-goal/cap and z<=1.
+ function minimax51(base,rows,goal,cap){
+  const n=base.length,m=rows.length,uniform=base.map(()=>goal);
+  if(!goal||goal>=cap||n===1)return uniform;
+  const sum=a=>a.reduce((v,x)=>v+x,0),total=sum(base);
+  const weight=base.map(x=>x/total),profiles=rows.map(row=>{const s=sum(row);return row.map(x=>x/s)});
+  const cnt=m+1+n,vars=n+1,rhs=vars+cnt,eps=1e-12;
+  const mat=Array.from({length:cnt+1},()=>new Float64Array(rhs+1));
+  const basis=Array.from({length:cnt},(_,i)=>vars+i);
+  for(let i=0;i<cnt;i++){
+   const a=mat[i];a[basis[i]]=1;
+   if(i<m){for(let j=0;j<n;j++)a[j]=-profiles[i][j];a[n]=1}
+   else if(i===m){a.set(weight);a[rhs]=1-goal/cap}
+   else{a[i-m-1]=1;a[rhs]=1}
+  }
+  const objective=mat[cnt];objective[n]=-1;
+  // Bland's rule also handles duplicate profiles and tied breakpoints.
+  for(let step=0;step<20000;step++){
+   let col=0;while(col<rhs&&objective[col]>=-eps)col++;
+   if(col===rhs){
+    const z=new Float64Array(n);
+    for(let i=0;i<cnt;i++)if(basis[i]<n)z[basis[i]]=Math.max(0,Math.min(1,mat[i][rhs]));
+    const rates=Array.from(z,v=>cap*(1-v));
+    const achieved=sum(rates.map((v,j)=>v*weight[j]));
+    // If some columns cannot affect the optimum, any residual revenue can
+    // be removed proportionally, never increasing any industry's rate.
+    if(achieved>goal)for(let j=0;j<n;j++)rates[j]*=goal/achieved;
+    else if(achieved<goal&&cap>achieved)for(let j=0;j<n;j++)rates[j]+=(cap-rates[j])*(goal-achieved)/(cap-achieved);
+    const peak=Math.max(...profiles.map(w=>sum(w.map((v,j)=>v*rates[j]))));
+    const predicted=cap*(1-objective[rhs]);
+    if(!Number.isFinite(peak)||Math.abs(peak-predicted)>1e-6||!rates.every(Number.isFinite)||Math.abs(sum(rates.map((v,j)=>v*weight[j]))-goal)>1e-7)return null;
+    return peak>=goal-1e-10?uniform:rates
+   }
+   let idx=-1,low=Infinity;
+   for(let i=0;i<cnt;i++){
+    const a=mat[i];if(a[col]<=eps)continue;
+    const r=Math.max(0,a[rhs])/a[col];
+    if(idx<0||r<low-eps||Math.abs(r-low)<=eps&&basis[i]<basis[idx]){idx=i;low=r}
+   }
+   if(idx<0)return null;
+   basis[idx]=col;
+   const pivot=mat[idx],divisor=pivot[col];
+   for(let j=0;j<=rhs;j++)pivot[j]/=divisor;
+   pivot[col]=1;
+   for(let i=0;i<=cnt;i++)if(i!==idx){
+    const a=mat[i],fac=a[col];if(!fac)continue;
+    for(let j=0;j<=rhs;j++)a[j]-=fac*pivot[j];
+    a[col]=0
+   }
+  }
+  return null
+ }
+ const objectives51={
+  total:['추가 부담액 합계','선택한 업종의 추가 부담액을 모두 더한 금액을 최소화합니다.'],
+  mean:['인상률 단순평균','전력 사용 규모와 관계없이 각 업종에 같은 가중치를 줍니다.'],
+  max:['최고 인상률','선택한 업종 중 인상률이 가장 높은 업종의 인상률을 최소화합니다.']
+ };
+ const objectiveTitle=()=>objectives51[st.objective][0];
+ function optimize51(buckets,goal,cap,members){
+  if(st.objective==='max'&&members.length>1){
+   const sol=minimax51(buckets.map(b=>b.base),members.map(r=>buckets.map(b=>b.costs.get(r.code)||0)),goal,cap);
+   if(!sol)return false;
+   buckets.forEach((b,j)=>b.best=sol[j]);return true
+  }
+  const totalBase=buckets.reduce((v,b)=>v+b.base,0);
+  for(const b of buckets){
+   b.weight=b.focus/b.base;
+   if(st.objective==='mean'&&members.length>1){
+    const sumShares=members.reduce((z,r)=>z+(b.costs.get(r.code)||0)/r.base,0);
+    b.weight=(sumShares/members.length)/(b.base/totalBase)
+   }
+  }
+  optimal(buckets,goal,cap);return true
+ }
  function optimal(buckets,goal,cap){
-  const sorted=[...buckets].sort((a,b)=>a.focus/a.base-b.focus/b.base);
+  const sorted=[...buckets].sort((a,b)=>a.weight-b.weight);
   let budget=goal*sorted.reduce((s,b)=>s+b.base,0);
   for(let i=0;i<sorted.length;){
    let j=i+1,base=sorted[i].base;
-   while(j<sorted.length&&close(sorted[i].focus/sorted[i].base,sorted[j].focus/sorted[j].base))base+=sorted[j++].base;
+   while(j<sorted.length&&close(sorted[i].weight,sorted[j].weight))base+=sorted[j++].base;
    const val=Math.min(cap,Math.max(0,budget/base));budget-=val*base;
    while(i<j)sorted[i++].best=val
   }
@@ -7055,8 +7183,10 @@ const burden47=(()=>{
    }
    const rest=otherGroups.map(r=>({code:r.code,pct:100*inc.get(r.code)/r.base})).sort((a,b)=>b.pct-a.pct);
    const other=rest[0],tied=rest.filter(r=>close(r.pct,other.pct)).length;
+   const rates=members.map(r=>ratio(inc.get(r.code),r.base));
+   const score=st.objective==='total'?100*amount*f/focus.base:st.objective==='mean'?rates.reduce((s,x)=>s+x,0)/rates.length:Math.max(...rates);
    const inversion=inverted(v.pieces,i,p=>p.band!==b?0:won?amount:p.rate*amount);
-   return {b,name,amount,limit,inc,inversion,possible:limit<=cap+1e-9,base,pct:100*amount*f/focus.base,delta:amount*f,other,tied,won}
+   return {b,name,amount,limit,inc,inversion,score,possible:limit<=cap+1e-9,base,pct:100*amount*f/focus.base,delta:amount*f,other,tied,won}
   });
   const selected=one[st.one];
   if(mode==='one'&&!selected?.possible){
@@ -7065,22 +7195,40 @@ const burden47=(()=>{
   const single=!equal&&st.mode==='one',axis=single?'band':st.Axis,map=new Map();
   for(const p of v.pieces){
    const key=bucket(p,axis);p.bucket=key;
-   if(!map.has(key))map.set(key,{key,base:0,q:0,focus:0,delta:0,band:p.band,season:p.season});
-   const a=map.get(key);a.base+=p.cost;a.q+=p.q;if(inFocus(p))a.focus+=p.cost
+   if(!map.has(key))map.set(key,{key,base:0,q:0,e:0,minRate:Infinity,focus:0,costs:new Map(),delta:0,band:p.band,season:p.season});
+   const a=map.get(key);a.base+=p.cost;a.q+=p.q;a.e+=p.e;a.minRate=Math.min(a.minRate,p.rate);if(inFocus(p)){
+    const code=active.has(p.code)?p.code:p.division;
+    a.focus+=p.cost;a.costs.set(code,(a.costs.get(code)||0)+p.cost)
+   }
   }
   const buckets=[...map.values()].sort((a,b)=>axis==='band'?(a.band+4)%4-(b.band+4)%4:axis==='season'?(a.season+4)%4-(b.season+4)%4:a.key.localeCompare(b.key,'ko'));
-  if(!equal)optimal(buckets,goal,cap);
+  if(!equal&&!single&&mode!=='manual'&&!optimize51(buckets,goal,cap,members)){
+   return {...v,equal,codes,members,error:'선택 업종의 최대 인상률을 수치적으로 검증하지 못했습니다. 조정 단위 또는 최적화 기준을 변경하세요.'}
+  }
   let invalid='';
   for(const b of buckets){
+   b.maxWon=b.minRate*cap/100;
+   b.won=false;b.amount=0;b.problem='';
    if(equal)b.pct=goal;
-   else if(mode==='manual'){
+   else if(single){
+    b.won=b.band===st.one&&selected.won;
+    if(b.won)b.amount=selected.amount;
+    b.pct=b.band===st.one&&!b.won?100*selected.amount:0
+   }else if(mode==='manual'){
     if(!Object.hasOwn(st.manual,b.key))st.manual[b.key]=String(goal);
-    b.pct=Number(st.manual[b.key]);
-    if(st.manual[b.key]===''||!Number.isFinite(b.pct)||b.pct<0||b.pct>cap+1e-9)invalid='모든 구간에 0~'+num(cap,2)+'% 사이의 인상률을 입력하세요.'
-   }else b.pct=goal+(b.best-goal)*Number(st.Strength)/100;
-   if(!Number.isFinite(b.pct))b.pct=0
+    b.won=st.fixed[b.key]===true;
+    const raw=st.manual[b.key],v=Number(raw),max=b.won?b.maxWon:cap;
+    if(raw===''||!Number.isFinite(v)||v<0)b.problem=b.key+'에 0 이상의 숫자를 입력하세요.';
+    else if(v>max+1e-9)b.problem=b.key+' 인상 상한은 '+(b.won?num(Math.floor(max*1e6+1e-8)/1e6,6).replace(/0+$/,'').replace(/\.$/,'')+'원/kWh입니다. 구간 내 최저 단가 '+num(b.minRate)+'원/kWh에 상한 '+num(cap)+'%를 적용했습니다.':num(cap)+'%입니다.');
+    if(b.problem&&!invalid)invalid=b.problem;
+    b.amount=b.won&&!b.problem?v:0;
+    b.pct=b.won||b.problem?0:v
+   }else b.pct=goal+(b.best-goal)*Number(st.Strength)/100
   }
-  const increment=p=>single?(p.band!==st.one?0:selected.won?selected.amount:p.rate*selected.amount):(map.get(bucket(p,axis))?.pct||0)*p.rate/100;
+  const increment=p=>{
+   const b=map.get(bucket(p,axis));
+   return !b?0:b.won?b.amount:p.rate*b.pct/100
+  };
   for(const r of [v.total,...v.rows.values(),...v.divisions.values()])r.delta=0;
   for(const p of v.pieces){
    const b=map.get(p.bucket),per=increment(p);
@@ -7088,7 +7236,10 @@ const burden47=(()=>{
    v.rows.get(p.code).delta+=p.extra;v.total.delta+=p.extra;
    if(p.division)v.divisions.get(p.division).delta+=p.extra;
   }
-  for(const b of buckets)if(single)b.pct=ratio(b.delta,b.base);
+  for(const b of buckets){
+   if(b.won)b.pct=ratio(b.delta,b.base);
+   else b.amount=b.e>0?b.delta/b.e:0
+  }
   for(const r of [v.total,...v.rows.values(),...v.divisions.values()]){
    r.pct=ratio(r.delta,r.base);r.after=r.base+r.delta;r.unit=r.delta/r.q;r.diff=r.delta-goal*r.base/100;
    if(close(r.pct,goal))r.diff=0
@@ -7099,29 +7250,31 @@ const burden47=(()=>{
    focus.diff=close(focus.pct,goal)?0:focus.delta-goal*focus.base/100
   }
   const inversion=inverted(v.pieces,i,increment);
-  return {...v,goal,cap,target,one,focus,buckets,invalid,single,inversion,codes,members,equal}
+  const mean=members.reduce((acc,r)=>acc+r.pct,0)/members.length,highest=Math.max(...members.map(r=>r.pct));
+  return {...v,goal,cap,target,one,focus,buckets,invalid,single,inversion,codes,members,equal,mean,highest,objective:st.objective}
  }
  function oneTable(s){
-  const won=st.OneType==='won',add=grid('One',['인상 대상','필요 인상폭',s.codes.length>1?'선택 업종 합산 인상률':'선택 업종 인상률','일괄안 대비 부담','미선택 업종 최고 인상률','상한 검토 및 적용']);
-  const feasible=s.one.filter(a=>a.possible),best=Math.min(...feasible.map(x=>x.pct));
-  word('OneNote','전체 추가 요금 '+amt(s.target,false)+'을 한 시간대에서만 확보하는 경우입니다. 나머지 시간대와 시간 구분 없는 계약은 동결합니다.'+(won?' 상한은 각 단가의 인상률로 확인합니다.':'')+(s.codes.some(child)?' 미선택 업종은 선택하지 않은 제조업 중분류와 제조업 외 대분류입니다.':''));
+  const metric=s.codes.length===1?'선택 업종 인상률':st.objective==='total'?'선택 업종 합산 인상률':'선택 업종 '+objectiveTitle();
+  const won=st.OneType==='won',add=grid('One',['인상 대상','필요 인상폭',metric,'선택 업종 합계 차이','미선택 업종 최고 인상률','상한 검토 및 적용']);
+  const feasible=s.one.filter(a=>a.possible),best=Math.min(...feasible.map(x=>x.score));
+  word('OneNote','선택 업종의 합계 차이는 목표 인상률을 일괄 적용한 안과 비교합니다. 전체 추가 요금 '+amt(s.target,false)+'을 한 시간대에서만 확보하는 경우입니다. 나머지 시간대와 시간 구분 없는 계약은 동결합니다.'+(won?' 상한은 각 단가의 인상률로 확인합니다.':'')+(s.codes.some(child)?' 미선택 업종은 선택하지 않은 제조업 중분류와 제조업 외 대분류입니다.':''));
   for(const o of s.one){
    if(o.empty){add([o.name+'만','사용량 없음','—','—','—','산출 불가']);continue}
    const active=s.single&&st.one===o.b,d=o.delta-s.focus.base*s.goal/100;
    const action=o.possible?button(active?'적용 중':'이 안 적용',()=>{
     delete st.notice;st.mode='one';st.one=o.b;st.Axis='band';get('Axis').value='band';simulate()
    },active?'primary':''):el('span',(o.limit>100?'입력 범위 초과 · ':'상한 ')+num(Math.ceil(o.limit*100-1e-8)/100)+'% 필요','b47Over');
-   const row=add([o.name+'만',won?unit(o.amount)+'원/kWh':(o.possible?pct(100*o.amount):pct(Math.ceil(o.limit*100-1e-8)/100)),bar(o.pct,Math.max(s.goal,...s.one.map(x=>x.pct||0)),pct(o.pct),o.pct>s.goal+1e-8?'warm':'cool'),amt(d),o.other?short(o.other.code)+(o.tied>1?' 외 '+(o.tied-1)+'개':'')+' '+pct(o.other.pct):'—',action],active?'b47Chosen':'');
-   if(o.possible&&close(o.pct,best))row.cells[2].classList.add('b47Best');
+   const row=add([o.name+'만',won?unit(o.amount)+'원/kWh':(o.possible?pct(100*o.amount):pct(Math.ceil(o.limit*100-1e-8)/100)),bar(o.score,Math.max(s.goal,...s.one.map(x=>x.score||0)),pct(o.score),o.score>s.goal+1e-8?'warm':'cool'),amt(d),o.other?short(o.other.code)+(o.tied>1?' 외 '+(o.tied-1)+'개':'')+' '+pct(o.other.pct):'—',action],active?'b47Chosen':'');
+   if(o.possible&&close(o.score,best))row.cells[2].classList.add('b47Best');
    if(o.inversion){
     const tag=el('small','단가 역전 주의','b47Over');tag.title='일부 요금제에서 낮은 부하시간대의 단가가 높은 부하시간대보다 커집니다.';row.cells[0].append(tag)
    }
   }
-  const min=feasible.filter(x=>close(x.pct,best)),names=min.map(x=>x.name).join('·');
+  const min=feasible.filter(x=>close(x.score,best)),names=min.map(x=>x.name).join('·');
   let msg;
   if(!s.one.some(x=>!x.empty))msg='계시별 사용량이 없어 시간대별 차등 인상은 계산할 수 없습니다. 계약종·전압별 또는 계절별 조정을 이용하세요.';
   else if(!min.length)msg='한 시간대만 올리는 안은 모두 상한을 넘습니다. 아래 자동 설계에서 여러 구간에 나눠 인상할 수 있습니다.';
-  else msg='상한 이내에서 '+names+(min.length>1?' 인상안이 공동 최저입니다. ':'만 올리면 선택 업종의 부담이 가장 작습니다. ')+focusName(s)+' '+pct(best)+'. '+(close(best,s.goal)?'일괄안과 같습니다.':best<s.goal?'일괄안보다 '+num(s.goal-best)+'%p 낮습니다.':'가장 낮은 안도 일괄안보다 '+num(best-s.goal)+'%p 높습니다.');
+  else msg='상한 이내에서 '+names+(min.length>1?' 인상안이 공동 최저입니다. ':'만 인상하는 안이 가장 낮습니다. ')+metric+' '+pct(best)+'. '+(close(best,s.goal)?'일괄안과 같습니다.':best<s.goal?'일괄안보다 '+num(s.goal-best)+'%p 낮습니다.':'가장 낮은 안도 일괄안보다 '+num(best-s.goal)+'%p 높습니다.');
   word('OneResult',msg);
   show('AllBands',s.one.some(o=>!o.empty));
   word('BandNote','같은 전체 목표를 맞췄을 때 업종별 전력량요금 인상률입니다. 상한을 넘은 안은 최저 비교에서 제외합니다. 업종명을 눌러 선택에 추가하거나 해제할 수 있습니다.');
@@ -7140,13 +7293,85 @@ const burden47=(()=>{
   }
   s.byBand=items
  }
- function manualStart(uniform){
+ function seedManual(source){
   if(!sim?.buckets)return;
-  st.manual=Object.fromEntries(sim.buckets.map(a=>[a.key,String(uniform?sim.goal:a.pct)]));
-  delete st.notice;st.mode='manual';st.one=-1;simulate()
+  st.manual={};st.fixed={};
+  for(const b of sim.buckets){
+   const won=source==='current'&&b.won;
+   st.fixed[b.key]=won;
+   st.manual[b.key]=source==='goal'?sim.goal:source==='zero'?0:won?b.amount:b.pct
+  }
+  if(st.equal){
+   const valid=st.targets?.filter(k=>sim.rows.has(k)||sim.divisions.has(k));
+   st.targets=valid?.length?valid:sim.codes.slice();st.equal=false
+  }
+  delete st.notice;st.mode='manual';st.one=-1
+ }
+ function manualStart(source){seedManual(source);simulate()}
+ const entryText=n=>String(Number(n.toFixed(6)));
+ function editBox(b,j,won){
+  const box=el('input');
+  box.type='number';box.step='any';box.min='0';box.inputMode='decimal';
+  box.id=(won?'b51Won':'b47Edit')+j;
+  box.setAttribute('aria-label',b.key+(won?' 인상폭 (원/kWh)':' 인상률 (%)'));
+  box.setAttribute('aria-describedby','b47PlanNote b51Summary');
+  box.onfocus=()=>box.select();
+  const edit=()=>{
+   if(!box.isConnected)return;
+   if(st.mode==='manual'&&st.fixed[b.key]===won&&st.manual[b.key]===box.value)return;
+   if(st.mode!=='manual')seedManual('current');
+   st.manual[b.key]=box.value;st.fixed[b.key]=won;
+   const top=box.getBoundingClientRect().top;
+   simulate({j,won});
+   const move=box.getBoundingClientRect().top-top;
+   if(Math.abs(move)>1&&document.activeElement===box)window.scrollBy(0,move)
+  };
+  box.oninput=edit;box.onchange=edit;
+  return box
+ }
+ function paintPlan(s,editing){
+  const manual=st.mode==='manual';
+  const rows=get('Plan').querySelectorAll('tbody tr');
+  for(const [j,b] of s.buckets.entries()){
+   const tr=rows[j],tag=tr.querySelector('.b51Label');
+   tag.textContent=b.won?'정액':'정률';tag.classList.toggle('won',b.won);
+   for(const won of [false,true]){
+    const box=tr.cells[won?2:1].querySelector('input');
+    const active=b.won===won,raw=manual&&active?st.manual[b.key]:null;
+    if(editing?.j!==j||editing.won!==won){
+     const display=typeof raw==='string'?raw:b.problem?'':entryText(won?b.amount:b.pct);
+     if(box.value!==display)box.value=display
+    }
+    box.classList.toggle('b51Active',active);
+    box.setAttribute('aria-invalid',String(!!b.problem&&active));
+    box.title=(active?'적용 중':'구간 평균 환산값 · 입력하면 '+(won?'정액':'정률')+'으로 변경')+' · '+(won?'상한 '+entryText(b.maxWon)+'원/kWh':'상한 '+entryText(s.cap)+'%');
+    if(active)box.max=String((won?b.maxWon:s.cap)+1e-9);else box.removeAttribute('max')
+   }
+   tr.cells[3].textContent=b.problem?'—':amt(b.delta)
+  }
+  word('PlanNote','인상률 또는 인상폭을 입력하면 아래 업종별 표가 바로 바뀝니다. 각 행의 마지막 입력값을 적용하며, 초록색 칸이 적용 기준입니다. 나머지 칸은 구간 평균 환산값입니다.');
+  $('b51Kind').textContent=manual?'직접 조정':s.single?s.one[st.one].name+'만 인상':'자동 설계';
+  $('b51Auto').hidden=!manual&&!s.single;
+  const summary=$('b51Summary');summary.replaceChildren();
+  summary.classList.toggle('b51Bad',!!s.invalid);
+  if(s.invalid)summary.textContent=s.invalid;
+  else{
+   const add=(text,value,cls='')=>{const x=el('span',text,cls);x.append(el('b',value));summary.append(x)};
+   add('전체 인상률',pct(s.total.pct));add('전체 추가 부담액',amt(s.total.delta));
+   add('목표 '+num(s.goal)+'% 대비',point(s.total.pct-s.goal)+' · '+amt(s.total.diff),s.total.diff?'b51Gap':'');
+   add('선택 업종 합산 인상률',pct(s.focus.pct))
+  }
+  const warning=s.inversion&&!s.invalid;
+  word('Advice',(warning?'주의 · 일부 요금제에서 경·중·최 단가 순서가 바뀝니다. ':'')+'정률은 단가마다 같은 비율을, 정액은 같은 원/kWh를 더한 뒤 기존 할인율을 적용합니다.'+(manual?' 다른 구간은 자동으로 바뀌지 않습니다.':''));
+  get('Advice').classList.toggle('b47Over',warning)
  }
  function plan(s){
+  $('b51Summary').hidden=s.equal;
+  $('b51FromEqual').hidden=!s.equal;
+  $('b51Zero').hidden=s.equal;show('Uniform',!s.equal);
+  $('b51Auto').hidden=s.equal;
   if(s.equal){
+   $('b51Kind').textContent='전체 업종 동일 인상률';
    const add=grid('Plan',['구간','전체 요금 구성비','기준 평균 단가 (원/kWh)','인상률','평균 인상폭 (원/kWh)','추가 부담액']);
    for(const b of s.buckets){
     const t=ratio(b.base,s.total.base);
@@ -7156,27 +7381,22 @@ const burden47=(()=>{
    word('Advice','기준 단가가 높은 구간일수록 같은 인상률에 따른 원/kWh 인상폭도 큽니다.');
    get('Advice').classList.remove('b47Over');return
   }
-  const manual=st.mode==='manual',won=s.single&&st.OneType==='won';
-  const add=grid('Plan',['조정 구간','전체 요금 구성비',s.codes.length>1?'선택 업종 합산 요금 구성비':'선택 업종 요금 구성비','평균 단가 (원/kWh)',won?'평균 인상률':'인상률 (%)','평균 인상폭 (원/kWh)','추가 부담액']);
+  const add=grid('Plan',['조정 구간','인상률 (%)','인상폭 (원/kWh)','추가 부담액','기준 평균 단가 (원/kWh)','전체 요금 구성비',s.codes.length>1?'선택 업종 합산 요금 구성비':'선택 업종 요금 구성비'],'구간별 인상률 또는 인상폭 직접 입력');
   for(const [idx,b] of s.buckets.entries()){
-   let rate=pct(b.pct);
-   if(manual){
-    const input=el('input');input.type='number';input.min='0';input.max=s.cap;input.step='any';input.id='b47Edit'+idx;
-    input.value=st.manual[b.key];input.setAttribute('aria-label',b.key+' 인상률 (%)');
-    input.oninput=()=>{st.manual[b.key]=input.value;simulate(idx)};
-    input.onchange=input.oninput;
-    rate=input
-   }
    const f=ratio(b.focus,s.focus.base),t=ratio(b.base,s.total.base);
-   const row=add([b.key,bar(t,100,num(t,1)+'%'),bar(f,100,num(f,1)+'%','cool'),num(b.base/b.q),rate,s.invalid?'—':unit(b.delta/b.q),s.invalid?'—':amt(b.delta)]);
-   if(b.pct>0&&!s.invalid)row.cells[4].classList.add('b47Best')
+   const title=el('span',b.key);title.append(el('span','','b51Label'));
+   const row=add([title,editBox(b,idx,false),editBox(b,idx,true),'',num(b.base/b.q),bar(t,100,num(t,1)+'%'),bar(f,100,num(f,1)+'%','cool')]);
+   for(const j of [1,2])row.cells[j].classList.add('b51Cell')
   }
-  word('PlanNote',manual?'인상률을 직접 입력하면 총액과 목표 차이가 바뀝니다.':s.single?s.one[st.one].name+'만 인상 · '+(won?'정액, 할인 반영 후 평균':'정률'):'구간별 요금 규모와 인상률을 함께 반영한 결과입니다.');
-  word('Advice','요금 구성비는 인상 전 기준입니다. '+(s.inversion?'주의 · 일부 구간에서 경부하·중간부하·최대부하 단가의 순서가 바뀝니다. 인상폭과 상한을 검토하세요.':s.single&&won?'직접 조정으로 전환하면 이 안의 구간별 평균 인상률을 사용합니다.':'선택 업종의 요금 구성비가 전체보다 작은 구간을 더 올리면 해당 업종의 부담을 줄일 수 있습니다.'));
-  get('Advice').classList.toggle('b47Over',s.inversion)
+  paintPlan(s)
  }
  function selectedTable(s){
   const items=s.members;
+  const stats=$('b51Stats');stats.replaceChildren();
+  for(const [key,val] of [['total',amt(s.focus.delta)],['mean',pct(s.mean)],['max',pct(s.highest)]]){
+   const node=el('div',undefined,key===st.objective&&st.mode!=='manual'?'b51Chosen':'');
+   node.append(el('span',objectives51[key][0]),el('strong',val));stats.append(node)
+  }
   const lower=items.filter(r=>r.diff<0).length,higher=items.filter(r=>r.diff>0).length;
   const balance=$('b50Balance');
   balance.textContent='일괄안 대비 감소 '+lower+'개 · 동일 '+(items.length-lower-higher)+'개 · 증가 '+higher+'개';
@@ -7215,24 +7435,31 @@ const burden47=(()=>{
   );
   let summary=!match?'전체 목표액과 차이가 있습니다. 같은 총액 기준으로 비교하려면 인상률을 조정하세요.':min?(goal===0?'인상 목표가 0%입니다.':st.mode!=='auto'?'선택 업종의 부담은 일괄안과 같습니다.':+st.Strength===0?'완화 강도가 0%여서 모든 구간을 같은 비율로 올립니다.':close(goal,s.cap)?'상한과 목표가 같아 모든 구간을 같은 비율로 올려야 합니다.':'현재 조정 단위로는 선택 업종의 부담을 더 줄일 수 없습니다. 다른 조정 단위를 확인하세요.'):
    focusName(s)+' 추가 부담액이 일괄안보다 '+amt(Math.abs(f.diff),false)+(d<0?' 줄어듭니다.':' 늘어납니다.');
-  if(!other&&match&&st.mode==='auto')summary='선택한 업종이 분석 대상 전체를 포함해 합산 인상률은 전체 목표 인상률과 같습니다.';
+  if(match&&s.members.length>1&&st.mode==='auto'&&st.objective!=='total'){
+   const val=st.objective==='mean'?s.mean:s.highest;
+   summary='선택 업종 '+objectiveTitle()+'은 '+pct(val)+'로 일괄안 대비 '+point(val-s.goal)+'입니다. 업종별 결과는 아래 표에서 확인하세요.'
+  }
+  if(!other&&match&&st.mode==='auto'&&st.objective==='total')summary='선택한 업종이 분석 대상 전체를 포함해 합산 인상률은 전체 목표 인상률과 같습니다.';
   if(other)summary+=rest.length>1&&close(other.pct,rest.at(-1).pct)?' 나머지 업종은 모두 '+pct(other.pct)+'입니다.':' 미선택 업종 최고 인상률은 '+tied(rest,'pct',true)+'의 '+pct(other.pct)+'입니다.';
   if(st.Axis==='band'&&!s.single){
    const up=s.buckets.filter(b=>b.pct>1e-9).sort((a,b)=>b.pct-a.pct);
-   if(up.length)summary=up.map(b=>b.key+' '+pct(b.pct)).join(' · ')+(up.length<s.buckets.length?' · 나머지 동결':'')+'  /  '+summary
+   if(up.length)summary=up.map(b=>b.key+' '+(b.won?unit(b.amount)+'원/kWh':pct(b.pct))).join(' · ')+(up.length<s.buckets.length?' · 나머지 동결':'')+'  /  '+summary
   }
   word('Outcome',summary);
   word('Shift','일괄 '+num(goal)+'% 인상 대비 '+(match?'전체 추가 요금 합계는 같습니다.':'전체 추가 요금 차이는 '+amt(gap)+'입니다.')+' 선택한 업종을 강조했습니다. 업종명을 눌러 선택하거나 해제할 수 있습니다.');
   const subs=details(s.divisions.keys()),priority=[...new Set(s.codes.map(k=>child(k)?'C':k))];
   const majors=[...priority.map(k=>s.rows.get(k)),...[...s.rows.values()].filter(r=>!priority.includes(r.code)).sort((a,b)=>b.pct-a.pct)];
   const displayed=ordered(s,subs,majors.map(r=>r.code));
-  const add=grid('Compare',[subs.length?'대분류 / 제조업 중분류':'산업 대분류','기준 전력량요금','일괄안 추가액','조정안 추가액','조정안 인상률','일괄안 대비 (%p)','추가액 차이']);
+  const add=grid('Compare',[subs.length?'대분류 / 제조업 중분류':'산업 대분류','기준 전력량요금','일괄안 추가액','조정안 추가액','조정안 인상률','일괄안 대비 (%p)','추가액 차이','평균 단가 인상폭 (원/kWh)']);
   const max=Math.max(...displayed.map(x=>x.pct));
-  for(const r of [...displayed,t])annotate(add([r.code?industryCell(r.code,subs,()=>toggleTarget(r.code,'Compare')):'전체',amt(r.base,false),amt(r.base*goal/100),amt(r.delta),bar(r.pct,max,pct(r.pct),r.diff>0?'warm':'cool'),point(r.pct-goal),amt(r.diff)],s.codes.includes(r.code)?'b47Chosen':r===t?'b47All':''),r.code)
+  for(const r of [...displayed,t])annotate(add([r.code?industryCell(r.code,subs,()=>toggleTarget(r.code,'Compare')):'전체',amt(r.base,false),amt(r.base*goal/100),amt(r.delta),bar(r.pct,max,pct(r.pct),r.diff>0?'warm':'cool'),point(r.pct-goal),amt(r.diff),unit(r.unit)],s.codes.includes(r.code)?'b47Chosen':r===t?'b47All':''),r.code)
  }
  function simulate(editing){
   const s=sim=make(+st.Year,+st.Base),manual=st.mode==='manual',single=st.mode==='one';
   const valid=!s.error&&!s.invalid;
+  $('b51Optimization').hidden=s.equal;
+  $('b51Objective').value=st.objective;
+  $('b51Why').textContent=objectives51[st.objective][1]+(manual||single?' 기준을 바꾸면 자동 설계로 전환합니다.':s.codes.length===1?' 한 업종만 선택하면 세 기준의 결과가 같습니다.':'');
   $('b50Equal').setAttribute('aria-pressed',String(s.equal));
   $('b50Targeted').setAttribute('aria-pressed',String(!s.equal));
   $('b50Choice').hidden=s.equal;$('b50How').hidden=s.equal;
@@ -7243,13 +7470,13 @@ const burden47=(()=>{
   $('b50CompareTitle').textContent=s.equal?'전체 업종별 인상 결과':'다른 업종의 부담은 얼마나 달라질까?';
   $('b50FairNote').hidden=!s.equal;
   if(s.equal)$('b50FairNote').textContent='현재 계약종 범위('+get('Scope').selectedOptions[0].textContent+')의 모든 전력량요금 단가를 같은 비율로 조정합니다. 업종별 인상률은 같지만 원/kWh 인상폭과 부담액은 다를 수 있습니다.';
-  else $('b50How').textContent=manual?'직접 입력한 구간별 인상률을 적용합니다. 선택을 변경해도 입력한 인상률은 유지됩니다.':single?'선택한 단일 시간대 인상안을 적용합니다. 업종 선택을 변경하면 해당 업종의 부담을 다시 계산합니다.':'자동 설계는 완화 강도 100%에서 선택 업종의 추가 부담액 합계를 최소화합니다. 합계가 줄어도 일부 업종의 부담은 커질 수 있습니다.';
+  else $('b50How').textContent=manual?'구간별로 입력한 인상률 또는 인상폭을 적용합니다. 업종 선택을 바꿔도 입력값은 유지됩니다. 요금 조정 단위나 계약종 범위를 바꾸면 자동 설계로 돌아갑니다.':single?'선택한 단일 시간대 인상안을 적용합니다. 업종 선택을 변경하면 해당 업종의 부담을 다시 계산합니다.':'완화 강도 100%에서 선택한 기준의 최적안을 적용합니다. 선택한 업종마다 인상률이 다를 수 있습니다.';
   show('Changed',!s.equal&&!!st.notice);word('Changed',st.notice||'');
   coverage(s);show('Quick',!s.error&&!s.equal);show('PlanSection',!s.error);show('Compared',valid);show('SimCards',valid);show('Outcome',valid);
-  show('Error',!valid);word('Error',s.error||s.invalid||'');get('Export').disabled=!valid;
+  show('Error',!!s.error);word('Error',s.error||'');get('Export').disabled=!valid;
   get('Auto').setAttribute('aria-pressed',!manual&&!single);get('Manual').setAttribute('aria-pressed',manual);
   get('Manual').disabled=!!s.error;show('Only',single);get('Only').setAttribute('aria-pressed',single);
-  show('Uniform',manual&&!s.error);show('StrengthLabel',!manual&&!single);word('StrengthText',st.Strength+'%');
+  show('Uniform',!s.equal&&!s.error);show('StrengthLabel',!manual&&!single);word('StrengthText',st.Strength+'%');
   if(s.error||s.equal){
    for(const id of ['One','ByBand','OneResult','BandNote','OneNote'])get(id).replaceChildren()
   }
@@ -7257,16 +7484,7 @@ const burden47=(()=>{
   if(s.equal){plan(s);outcome(s);return}
   if(single)word('Only',s.one[st.one].name+'만 인상 중');
   oneTable(s);
-  if(editing===undefined)plan(s);
-  else{
-   const rows=get('Plan').querySelectorAll('tbody tr');
-   for(const [j,b] of s.buckets.entries())if(rows[j]){
-    rows[j].cells[5].textContent=s.invalid?'—':unit(b.delta/b.q);rows[j].cells[6].textContent=s.invalid?'—':amt(b.delta);
-    rows[j].cells[4].classList.toggle('b47Best',b.pct>0&&!s.invalid)
-   }
-   word('Advice',s.inversion?'주의 · 일부 구간에서 단가 순서가 바뀝니다.':'구간별 인상률을 조정해 목표액과 차이를 확인하세요.');
-   get('Advice').classList.toggle('b47Over',s.inversion)
-  }
+  if(!editing)plan(s);else paintPlan(s,editing);
   if(valid)outcome(s);
   else for(const id of ['SimCards','Outcome','Compare'])get(id).replaceChildren()
  }
@@ -7286,19 +7504,20 @@ const burden47=(()=>{
    const method=s.equal?'전체 업종 동일 인상률':s.single?s.one[st.one].name+'만 인상':st.mode==='auto'?'자동 설계 '+st.Strength+'%':'직접 조정';
    rows.push(['기준 요금표',revDates[s.i],'사용량 연도',s.y,'선택 업종',s.equal?'전체 업종':s.codes.map(label).join(' / '),'전체 목표(%)',s.goal,'상한(%)',s.cap],[s.equal?'구간별 결과 기준':'조정 단위',get('Axis').selectedOptions[0].textContent,'조정 방식',method,'전체 목표액(원)',s.target,'목표 대비 차이(원)',s.total.diff]);
    if(!s.equal){
+    rows.push(['자동 설계 및 단일 시간대 비교 기준',$('b51Objective').selectedOptions[0].textContent,'선택 업종 인상률 단순평균(%)',s.mean,'선택 업종 최고 인상률(%)',s.highest]);
     rows.push(['선택 업종 수',s.codes.length,'선택 업종 기준 요금(원)',s.focus.base,'선택 업종 추가액(원)',s.focus.delta,'합산 인상률(%)',s.focus.pct,'일괄안 대비(원)',s.focus.diff]);
-    rows.push(['단일 시간대 비교',get('OneType').selectedOptions[0].textContent],['구간','필요 인상폭','단위','상한 이내','선택 업종 합산 증감률(%)','추가 부담액(원)','미선택 업종 최고 인상률(%)']);
-    for(const a of s.one)rows.push(a.empty?[a.name,'사용량 없음']:[a.name,a.won?a.amount:100*a.amount,a.won?'원/kWh':'%',a.possible?'가능':'상한 초과',a.pct,a.delta,a.other?.pct]);
+    rows.push(['단일 시간대 비교',get('OneType').selectedOptions[0].textContent],['구간','필요 인상폭','단위','상한 이내','선택 업종 합산 증감률(%)','추가 부담액(원)','미선택 업종 최고 인상률(%)','비교 기준 인상률(%)']);
+    for(const a of s.one)rows.push(a.empty?[a.name,'사용량 없음']:[a.name,a.won?a.amount:100*a.amount,a.won?'원/kWh':'%',a.possible?'가능':'상한 초과',a.pct,a.delta,a.other?.pct,a.score]);
     rows.push([],['업종',...s.one.map(o=>o.name+'만(%)'+(o.empty?' · 없음':o.possible?'':' · 상한 초과')),'상한 내 최저','일괄안 대비(%p)','분류 수준'],...s.byBand);
    }
-   rows.push([],['구간','사용량(kWh)','기준 요금(원)','선택 업종 기준 요금(원)','평균 인상률(%)','추가 부담액(원)']);
-   for(const b of s.buckets)rows.push([b.key,b.q,b.base,b.focus,b.pct,b.delta]);
+   rows.push([],['구간','사용량(kWh)','기준 요금(원)','선택 업종 기준 요금(원)','평균 인상률(%)','추가 부담액(원)','적용 방식','적용값','단위','인상폭 환산(원/kWh)','할인 반영량(kWh)']);
+   for(const b of s.buckets)rows.push([b.key,b.q,b.base,b.focus,b.pct,b.delta,b.won?'정액':'정률',b.won?b.amount:b.pct,b.won?'원/kWh':'%',b.amount,b.e]);
    if(s.equal){
     rows.push([],['업종','사용량(kWh)','기준 요금(원)','인상 후 요금(원)','추가 부담액(원)','인상률(%)','평균 단가 인상폭(원/kWh)','분류 수준']);
     for(const r of [s.total,...ordered(s)])rows.push([r.code?label(r.code):'전체',r.q,r.base,r.after,r.delta,r.pct,r.unit,levelName(r.code)])
    }else{
-    rows.push([],['업종','사용량(kWh)','기준 요금(원)','일괄 추가액(원)','조정 추가액(원)','조정 증감률(%)','일괄 대비(%p)','추가액 차이(원)','분류 수준','선택 여부']);
-    for(const r of [s.total,...ordered(s)])rows.push([r.code?label(r.code):'전체',r.q,r.base,r.base*s.goal/100,r.delta,r.pct,r.pct-s.goal,r.diff,levelName(r.code),s.codes.includes(r.code)?'선택':child(r.code)&&s.codes.includes('C')?'제조업 전체에 포함':''])
+    rows.push([],['업종','사용량(kWh)','기준 요금(원)','일괄 추가액(원)','조정 추가액(원)','조정 증감률(%)','일괄 대비(%p)','추가액 차이(원)','분류 수준','선택 여부','평균 단가 인상폭(원/kWh)']);
+    for(const r of [s.total,...ordered(s)])rows.push([r.code?label(r.code):'전체',r.q,r.base,r.base*s.goal/100,r.delta,r.pct,r.pct-s.goal,r.diff,levelName(r.code),s.codes.includes(r.code)?'선택':child(r.code)&&s.codes.includes('C')?'제조업 전체에 포함':'',r.unit])
    }
    rows.push([],['산업 대분류','요금제','계절','시간대','사용량(kWh)','할인 반영량(kWh)','기준 단가(원/kWh)','조정 단가(원/kWh)','추가액(원)','제조업 중분류']);
    for(const p of s.pieces)rows.push([label(p.code),p.contract+' '+(planNames[(planMeta.get(p.key)?.choice||0)-1]||''),seasonName(p.season),bandName(p.band),p.q,p.e,p.rate,p.changed,p.extra,p.division?label(p.division):''])
@@ -7339,8 +7558,10 @@ const burden47=(()=>{
     if(Number.isInteger(pending.one))st.one=pending.one;
     st.returnBy=!!pending.returnBy;st.expandC=pending.expandC!==false;
     st.equal=pending.equal===true;
+    if(['total','mean','max'].includes(pending.objective))st.objective=pending.objective;
     if(Array.isArray(pending.targets))st.targets=canonical(pending.targets.filter(k=>typeof k==='string'&&(child(k)||Object.hasOwn(industrySections,k))));
     if(pending.manual&&typeof pending.manual==='object')st.manual={...pending.manual};
+    if(pending.fixed&&typeof pending.fixed==='object')st.fixed={...pending.fixed};
     pending=null
    }else if(!sample&&!dataset.groups.some(g=>category(g.k[0])===cats.industrial))st.Scope='all';
    writeState()
@@ -7354,16 +7575,22 @@ const burden47=(()=>{
   get('Forward').onclick=()=>navigate('next',true);get('Return').onclick=()=>navigate('past',true);
   get('Toggle').onclick=()=>{const v=get('Options').hidden;show('Options',v);get('Toggle').setAttribute('aria-expanded',v)};
   get('Auto').onclick=()=>{delete st.notice;st.mode='auto';st.one=-1;simulate()};
-  get('Manual').onclick=()=>{if(st.mode!=='manual')manualStart(false)};
-  get('Uniform').onclick=()=>manualStart(true);
+  get('Manual').onclick=()=>{if(st.mode!=='manual')manualStart('current')};
+  get('Uniform').onclick=()=>manualStart('goal');
+  $('b51Zero').onclick=()=>manualStart('zero');
+  $('b51FromEqual').onclick=()=>manualStart('goal');
+  $('b51Auto').onclick=()=>get('Auto').click();
   get('Only').onclick=()=>{st.mode='auto';st.one=-1;simulate()};
   get('Reset').onclick=()=>{
    delete st.notice;for(const k of ['Base','Axis','Goal','Cap','Strength','OneType'])st[k]=defaults[k];
-   st.mode='auto';st.manual={};st.one=-1;writeState();open()
+   st.objective='total';st.mode='auto';st.manual={};st.fixed={};st.one=-1;writeState();open()
   };
   get('Export').onclick=saveCsv;
   $('b50Targeted').onclick=()=>switchDesign(false);
   $('b50Equal').onclick=()=>switchDesign(true);
+  $('b51Objective').onchange=()=>{
+   st.objective=$('b51Objective').value;delete st.notice;st.mode='auto';st.one=-1;simulate()
+  };
   $('b50Fold').onclick=()=>foldPicker(!$('b50List').hidden);
   $('b50Find').oninput=filterButtons;
   $('b50Clear').onclick=()=>{st.targets=[];resetPicker();simulate()};
@@ -7375,7 +7602,7 @@ const burden47=(()=>{
     if(k==='Event')st.Sector='';
     if(k==='Scope'||k==='Year'||k==='Base')resetSearch();
     if(k==='Year')delete st.returnBy;
-    if(k==='Scope'||k==='Axis'){delete st.notice;st.mode='auto';st.manual={};st.one=-1}
+    if(k==='Scope'||k==='Axis'){delete st.notice;st.mode='auto';st.manual={};st.fixed={};st.one=-1}
     if(k==='OneType'&&st.mode==='one'){delete st.notice}
     open()
    };
@@ -7383,7 +7610,7 @@ const burden47=(()=>{
   }
   word('Timing','사용량 기준 연도의 달력을 고정하고 요금표별 시간대를 적용합니다. 육지 경부하는 2022년까지 23~09시, 2023년부터 22~08시입니다. 제주 본부는 2022년 4월 표부터 별도 시간대를 적용합니다. 2026년 4월 16일 표는 산업용(을) 4월 16일, 그 외 분석 대상 6월 1일 시간대 개편이 모두 적용된 상태로 비교합니다.')
  }
- return {setup,open,reset,read,state:()=>({...st,targets:st.targets?.slice()??null,manual:{...st.manual}})}
+ return {setup,open,reset,read,state:()=>({...st,targets:st.targets?.slice()??null,manual:{...st.manual},fixed:{...st.fixed}})}
 })();
 
 function renderFactors(){if(!$('gapPane').hidden)seasonGaps.open();else if(!$('rnPane').hidden)rnRender();else{renderFxRates();renderFxReference()}}
