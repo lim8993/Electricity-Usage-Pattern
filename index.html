@@ -369,6 +369,39 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
  .pg .pgGapKey b{font-size:.8rem}
 }
 
+/* Two tables use the same column widths and horizontal scroll position. */
+#pgHistory{--phWidth:58rem}
+#pgHistory .phGroup{--h1:#edf7f0;--h2:#d3efde;--h3:#ade2c6;--h4:#80ceac;--h5:#136647;--hi:#164b37}
+#pgHistory .phBlue{--h1:#eff6fd;--h2:#daeafd;--h3:#bddcf9;--h4:#94c4f0;--h5:#225993;--hi:#193f67}
+#pgHistory .phRow{display:flex;gap:.4rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.75rem 0 .38rem}
+#pgHistory h3{color:var(--hi);margin:0;font-size:1rem;line-height:1.45}
+#pgHistory .phLegend{font-size:.8rem;color:var(--pgMuted);display:inline-flex;align-items:center;gap:2px}
+#pgHistory .phLegend i{width:1.19rem;height:.65rem;border-radius:2px}
+#pgHistory .phLegend i:first-child{margin-left:.32rem;background:var(--h1);outline:1px solid #073d2910}
+#pgHistory .phLegend i:nth-child(2){background:var(--h2)}
+#pgHistory .phLegend i:nth-child(3){background:var(--h3)}
+#pgHistory .phLegend i:nth-child(4){background:var(--h4)}
+#pgHistory .phLegend i:last-child{background:var(--h5);margin-right:.32rem}
+#pgHistory .phScroll{overflow-x:auto;border-radius:.56rem;border:1px solid #dce6df;scrollbar-width:thin}
+#pgHistory .phScroll:focus-visible{outline:2px solid #318458;outline-offset:2px}
+#pgHistory table{border-collapse:separate;border-spacing:0;width:100%;min-width:var(--phWidth);table-layout:fixed}
+#pgHistory th,#pgHistory td{white-space:nowrap;text-align:center;font-size:clamp(.78rem,1.04vw,.9rem);font-variant-numeric:tabular-nums;line-height:1.3;padding:.2rem .1rem;border:0;border-right:1px solid #fff;border-bottom:1px solid #fff;letter-spacing:-.015em;background:#f7faf8;color:#67796f}
+#pgHistory thead th{padding-block:.31rem;font-weight:700;background:#f0f4f2;color:#374e40;border-bottom:1px solid #dce6df}
+#pgHistory th:first-child{position:sticky;left:0;z-index:1;width:4.7rem;border-right:1px solid #dce6df}
+#pgHistory tr>*:last-child{border-right:0}
+#pgHistory tbody tr:last-child>*{border-bottom:0}
+#pgHistory tbody th{padding:0;background:#f7faf8;color:#687d71;font-weight:500}
+#pgHistory tbody th button{border:0;display:block;width:100%;border-radius:0;font:inherit;font-weight:650;padding:.2rem .1rem;color:var(--hi);background:var(--h1);text-decoration:underline;text-decoration-color:#91ad9d;text-underline-offset:.15rem}
+#pgHistory tbody th button:hover,#pgHistory tbody th button:focus-visible{background:var(--h3);outline-offset:-2px}
+#pgHistory tbody th button[aria-current]{box-shadow:inset 4px 0 var(--h5);background:var(--h2);font-weight:780}
+#pgHistory td[data-value]{color:var(--hi);background:var(--shade);font-weight:530}
+#pgHistory td.phTop{background:var(--h5);font-weight:720;color:#fff}
+#pgHistory td:hover{box-shadow:inset 0 0 0 2px var(--hi)}
+#pgHistory .pgHelp{font-size:.87rem;margin:.48rem 0 0}
+#pgHistory #pgHistoryToggle{font-size:.88rem}
+#pgReview{scroll-margin-top:12px}
+@media(max-width:650px){#pgHistory h2{font-size:1.07rem}#pgHistory .phLegend i{width:.88rem}#pgHistory th:first-child{width:4rem}#pgHistory tbody th button{padding:.38rem 0}}
+@media print{#pgHistory table{min-width:100%}#pgHistory td,#pgHistory th{font-size:7pt;print-color-adjust:exact}#pgHistory #pgHistoryToggle{display:none}}
 </style></head><body><header><div class="bar"><div class="page-heading"><h1 id="pageTitle">계약종별 사용량 패턴 분석</h1><h2 id="currentTabTitle">데이터 검증</h2></div>
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html,.gz" hidden="" id="files"><button id="savegz" disabled="" title="불러온 집계값을 그대로 저장합니다">압축 데이터 저장</button><button id="sharegz" disabled="" title="계약종별 연간 판매량에 맞춰 보정한 값만 .json.gz로 저장합니다">보정 데이터 압축 저장</button><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
@@ -469,7 +502,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="season-patterns-panel" role="tabpanel" aria-labelledby="season-patterns-tab">
 <section class="box" id="srPanel" aria-labelledby="srTitle">
  <div class="srHeading">
-  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v42</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
+  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v43</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
   <div class="srControls">
    <label>군집 기준<select id="srBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label>
    <label>변화 지표<select id="srMetric"><option value="pairs">월 쌍 변화율 (1 − RI)</option><option value="adj">우연 일치 보정 (1 − ARI)</option></select></label>
@@ -576,6 +609,30 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
  <p class="pgNote" id="pgAlert" role="status" hidden></p>
 </div>
 <div id="season-review-panel" role="tabpanel" aria-labelledby="season-review-tab" class="pg" hidden>
+ <section class="box" id="pgHistory" aria-labelledby="pgHistoryTitle" hidden>
+  <div class="pgFlex">
+   <div><div class="pgTag" id="pgHistoryContext"></div>
+    <h2 id="pgHistoryTitle">2016~2025년 월 최대수요와 계통 피크 기여율</h2>
+   </div>
+   <button type="button" id="pgHistoryToggle" aria-controls="pgHistoryBody" aria-expanded="true">표 접기</button>
+  </div>
+  <div id="pgHistoryBody">
+   <p id="pgHistoryKey" class="pgHelp">같은 해에 값이 높은 달일수록 색이 진합니다. 연도를 누르면 그해의 상세 분석으로 이동합니다.</p>
+   <div class="phGroup">
+    <div class="phRow"><h3 id="pgHistoryPeakTitle">월 최대수요</h3><span class="phLegend" aria-hidden="true">낮음 <i></i><i></i><i></i><i></i><i></i> 최고</span></div>
+    <div class="phScroll" role="region" tabindex="0" aria-labelledby="pgHistoryPeakTitle">
+     <table id="pgHistoryPeak" aria-labelledby="pgHistoryContext pgHistoryPeakTitle" aria-describedby="pgHistoryKey pgHistoryNote"></table>
+    </div>
+   </div>
+   <div class="phGroup phBlue">
+    <div class="phRow"><h3 id="pgHistoryShareTitle">월별 계통 피크 기여율 (%)</h3><span class="phLegend" aria-hidden="true">낮음 <i></i><i></i><i></i><i></i><i></i> 최고</span></div>
+    <div class="phScroll" role="region" tabindex="0" aria-labelledby="pgHistoryShareTitle">
+     <table id="pgHistoryShare" aria-labelledby="pgHistoryContext pgHistoryShareTitle" aria-describedby="pgHistoryKey pgHistoryNote"></table>
+    </div>
+   </div>
+   <p id="pgHistoryNote" class="pgHelp"></p>
+  </div>
+ </section>
  <div id="pgReview">
   <section class="box">
    <div class="pgFlex"><h2 id="pgTitle">월별 피크와 부하율</h2><button id="pgToEffect" class="pgPrimary">개편 효과 보기 →</button></div>
@@ -692,7 +749,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="impactPanel" role="tabpanel" aria-labelledby="impactTab" hidden>
 <div class="fnSwitch" role="tablist" aria-label="요금영향 분석 대상"><button type="button" id="ipIndustrialTab" role="tab" aria-selected="true" aria-pressed="true" aria-controls="ipIndustrial">1. 산업용</button></div>
 <div id="ipIndustrial" role="tabpanel" aria-labelledby="ipIndustrialTab">
-<section class="box"><div class="row"><h2>산업용 요금 개정 전후 비교</h2><span class="mixVersion">v42</span></div>
+<section class="box"><div class="row"><h2>산업용 요금 개정 전후 비교</h2><span class="mixVersion">v43</span></div>
 <div class="yearFields"><label>요금 개정 시행일<select id="ipEvent"></select></label><label>사용량 자료<select id="ipSource"><option value="sales">월별 영업통계 판매량</option><option value="ami">불러온 산업용 AMI</option></select></label><label>사용량 연도<select id="ipYear"></select></label><label>사용량 적용 기간<select id="ipWindow"><option value="after">개정 후 온전한 달만</option><option value="year">선택 연도 전체 · 가정</option></select></label></div>
 <p id="ipContext" class="caption"></p><details><summary>계산 범위와 제외 항목</summary><p class="caption">대상은 2016~2025년 분석기간 중 산업용 전력량 단가가 바뀐 개정입니다. ‘개정 후 온전한 달만’은 시행월이 온전하면 포함하고, 월 중간 시행이면 다음 달부터 셉니다. 다음 산업용 단가 개정이 걸친 달도 제외합니다. ‘선택 연도 전체’는 시행 전 물량에도 같은 차이를 적용하는 가정이지 해당 연도 실적이 아닙니다.</p>
 <p class="caption">‘판매수입 추정’에서는 월별 실제 관측 사용량(kWh) × 해당 계약 단가차(원/kWh)로 계산하며 적용 가능한 단가에 따라 차이가 나면 최소~최대 범위를 표시합니다. 2026년 시간대 개편은 이 계산에서 제외합니다.</p>
@@ -743,7 +800,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div class="fxSub"><div class="row"><h3 id="fxYearTitle"></h3></div><p class="caption" id="fxYearHint"></p><div id="fxYearDates" class="fxDates"></div></div></section>
 <section class="box fxRef" id="fxAtlas" aria-labelledby="fxAnnualTitle">
  <div class="row">
-  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v42</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
+  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v43</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
   <label>계약종<select id="fxRefCat" aria-label="연도별 요금 비교 계약종"></select></label>
  </div>
  <div id="fxSnapshot">
@@ -3807,7 +3864,7 @@ const pg=(()=>{
  // These series are generated in memory for the new tabs only. They never enter an upload or a backup.
  function demo(){
   const series=[];
-  for(const y of [2023,2024,2025])for(const m of months)for(const [k,contract] of ['산업용(을)고압A','일반용(을)고압A','교육용(을)고압A'].entries()){
+  for(const y of reviewYears)for(const m of months)for(const [k,contract] of ['산업용(을)고압A','일반용(을)고압A','교육용(을)고압A'].entries()){
    const n=days(y,m)*24,values=[];
    const hot=[[0,0,0,0,.15,.72,1,.96,.77,.08,0,0],[0,0,0,0,.09,.7,1,.98,.48,.1,0,0],[0,0,0,0,.33,.76,.88,.55,.86,.12,0,0]][k][m-1];
    const cold=[1,.83,.57,.06,0,0,0,0,0,.01,.41,.91][m-1];
@@ -4137,6 +4194,72 @@ const $p=id=>$('pg'+id),put=(id,v)=>{$p(id).textContent=v},num=(x,n=1,sign=false
   contributionView(r);
   historyView(r);compare(r,o);
  }
+ // Read the exact monthly measures from the existing review. Having twelve
+ // months or qualifying for the clustering analysis is not a prerequisite.
+ const reviewYears=Array.from({length:10},(_,i)=>2016+i);
+ function yearDetail(y,name){
+  selection.y=y;selection.name=name;
+  render();
+  const title=$p('Title');title.tabIndex=-1;title.focus({preventScroll:true});jump('Review')
+ }
+ function decadeView(r){
+  const section=$p('History');section.hidden=!r;
+  if(!r)return;
+  const rows=reviewYears.map(y=>({y,item:cache.years.get(y)?.get(r.name)}));
+  const available=rows.flatMap(({item})=>item?.months||[]);
+  const source=useExternal()?'외부 전국 수요':'전체 계약종 AMI 합계';
+  put('HistoryContext',[sample?'가상 부하 예시':'',r.name,useSales()?'연간 판매량 보정 AMI':'입력 AMI 그대로',source].filter(Boolean).join(' · '));
+  put('HistoryPeakTitle','월 최대수요 ('+powerUnit()+')');
+  const maxChars=Math.max(6,...available.map(a=>power(a.peak).length),...available.map(a=>pct(a.share).length));
+  section.style.setProperty('--phWidth',(5+12*Math.max(4.6,.49*maxChars+.55))+'rem');
+  function draw(id,metric){
+   const host=$p(id),share=metric==='share',valueText=share?pct:power;
+   host.replaceChildren();
+   const tr=host.createTHead().insertRow(),body=host.createTBody();
+   for(const label of ['연도',...months.map(m=>m+'월')]){
+    const h=el('th',label);h.scope='col';tr.append(h)
+   }
+   for(const {y,item} of rows){
+    const row=body.insertRow(),th=el('th');th.scope='row';row.dataset.year=y;row.append(th);
+    const label=y+'년';
+    if(item?.count){
+     const button=btn(label,()=>yearDetail(y,r.name));
+     button.title=label+' '+r.name+' 상세 분석 보기';
+     button.setAttribute('aria-label',button.title);
+     if(y===r.y)button.setAttribute('aria-current','true');
+     th.append(button)
+    }else th.textContent=label;
+    const series=months.map(m=>item?.months[m-1]?.[metric]),values=series.filter(ok);
+    const low=Math.min(...values),high=Math.max(...values);
+    months.forEach((m,i)=>{
+     const a=item?.months[i],v=series[i],td=row.insertCell(),prefix=label+' '+m+'월 · ';
+     td.dataset.month=m;
+     if(!ok(v)){
+      td.textContent='—';td.title=prefix+(a?(a.why||a.scope?.reason||'계통 피크 자료 없음'):'계약종 자료 없음');
+     }else{
+      td.dataset.value=String(v);td.textContent=valueText(v);
+      const top=high>low&&v===high;
+      const step=high>low?1+Math.min(3,Math.floor(4*(v-low)/(high-low))):1;
+      if(top)td.className='phTop';
+      else td.style.setProperty('--shade','var(--h'+step+')');
+      const detail=share?'계통 피크 '+when(a,a.ref.slot)+' · 동시 부하 '+kw(a.coin)+' ÷ 계통 최대수요 '+kw(a.ref.peak*1000)+' = '+pct(v)
+       :'자체 피크 '+when(a)+' · '+kw(v);
+      td.title=prefix+detail+(top?' · 해당 연도 표시 월 중 최고':'')
+     }
+     td.setAttribute('aria-label',td.title)
+    })
+   }
+  }
+  draw('HistoryPeak','peak');draw('HistoryShare','share');
+  const notes=['월 최대수요는 해당 계약종의 한 시간 평균전력 중 최댓값입니다. 기여율은 월별 계통 피크 시각에 이 계약종이 차지한 수요 비중입니다.'];
+  if(available.length<120||available.some(a=>!ok(a.peak)||!ok(a.share))){
+   notes.push('‘—’는 산출할 자료가 없는 달입니다.');
+   if(!useExternal()&&available.some(a=>a.hasMonth&&a.scope.n<2))notes.push('AMI 합계 기준 기여율은 같은 달에 최소 2개 계약종이 필요합니다.');
+   if(useExternal()&&available.some(a=>a.hasMonth&&!a.ref))notes.push('외부 전국 수요가 빠진 달은 기여율을 계산할 수 없습니다.')
+  }
+  if(!sample&&useSales()&&rows.some(({y})=>{const t=calCache.annual.get(y)?.get(r.name);return t&&t.factor!==null&&t.months<12}))notes.push('일부 연도는 입력된 달에 연간 판매량 전부가 배분됐습니다.');
+  put('HistoryNote',notes.join(' '))
+ }
  function historyView(r){
   const metric=$p('Metric').value,list=cache.ledger.get(r.name);
   put('MetricHelp',({delta:'피크 기여율에서 월간 사용량 비중을 뺀 값 (%p)',share:'전체 피크 시각의 계약종 수요 ÷ 전체 피크',energy:'월간 계약종 사용량 ÷ 월간 전체 사용량',ward:'A·B·C는 한 해 안에서 비슷한 달을 묶은 기호입니다.',peak:'단위 '+powerUnit()+' · 진한 칸은 해당 연도의 최대 월',lf:'월 평균수요 ÷ 월 최대수요',hour:'한 시간 구간의 시작 시각'})[metric]);
@@ -4187,7 +4310,7 @@ const percentGap=x=>!ok(x)?'—':Math.abs(x)<1e-9?'0.0%p':Math.abs(x)<.05?(x>0?'
  }
  function scopeView(r){
   put('BasisLabel',useExternal()?'외부 수요 기준':sample?'기능 확인용 예시':useSales()?(r?.months.some(a=>a.ref)?'추정 전국 수요':'계약종별 사용량'):'입력 AMI 합계 기준');
-  put('Scope',(sample?'가상 부하 3개 계약종 · '+(useSales()?'연간 판매량 보정 예시':'보정 전 예시')+' · 사용량 파일을 불러오면 내 자료로 바뀝니다.':'전 지역·업종 합산 · 주택용 통합 · 임시전력 제외 · 시간당 평균전력 기준'));
+  put('Scope',(sample?'2016~2025년 가상 예시 · 3개 계약종 · '+(useSales()?'연간 판매량 보정 예시':'보정 전 예시')+' · 사용량 파일을 불러오면 내 자료로 바뀝니다.':'전 지역·업종 합산 · 주택용 통합 · 임시전력 제외 · 시간당 평균전력 기준'));
   put('Range','');put('MonthlyStatus','');
   if(!r)return;
   const rows=r.months.filter(a=>a.scope.count||a.scope.n),counts=rows.map(a=>a.scope.n);
@@ -4524,6 +4647,17 @@ let lastKey=null;
   const by=cache.years.get(selection.y);
   const names=by?[...by.keys()].sort((a,b)=>(by.get(b).peak||0)-(by.get(a).peak||0)||a.localeCompare(b,'ko')):[];
   setChoices('Contract',names.map(n=>[n,n]),selection.name);selection.name=$p('Contract').value;
+  if(!effect){
+   const other=Array.from(cache.ledger.keys()).filter(n=>!by?.has(n)).sort((a,b)=>a.localeCompare(b,'ko'));
+   if(other.length){
+    const group=el('optgroup');group.label='다른 연도에 있는 계약종 · 선택 시 해당 연도로 이동';
+    for(const name of other){
+     const list=cache.ledger.get(name),year=([...list].reverse().find(t=>t.count)||list[list.length-1]).y;
+     const op=new Option(name+' ('+year+'년)',name);op.dataset.year=year;group.append(op)
+    }
+    $p('Contract').append(group)
+   }
+  }
   const key=JSON.stringify([sample,selection.y,selection.name]);
   if(lastKey&&key!==lastKey){
    selection.plan=null;selection.scenario=null;custom=null;
@@ -4546,6 +4680,7 @@ let lastKey=null;
   if(current&&cache.hasHours&&!current.count&&useSales()&&!current.months.some(a=>a.legacy))msg.push('사용량 기준에서 ‘입력 AMI 그대로’를 선택해 원자료를 확인하세요.');
   if(current&&!current.count&&!msg.length)msg.push('선택한 연도에 반영할 월 합계가 없습니다.');
   $p('Alert').hidden=!msg.length;put('Alert',msg.join(' '));
+  if(!effect)decadeView(current);
   $p('Review').hidden=!current||!cache.hasHours;
   $p('Effect').hidden=!current?.count;output=null;
   if(!current||!cache.hasHours)return;
@@ -4572,7 +4707,18 @@ let lastKey=null;
    if(id==='Metric'){field.onchange=()=>historyView(current);continue}
    field.onchange=recalc;if(field.tagName==='INPUT')field.oninput=recalc
   }
-  for(const id of ['Year','Contract'])$p(id).onchange=()=>{selection.y=+$p('Year').value;selection.name=$p('Contract').value;render()};
+  for(const id of ['Year','Contract'])$p(id).onchange=()=>{
+   const target=id==='Contract'?$p('Contract').selectedOptions[0]?.dataset.year:null;
+   selection.y=Number(target||$p('Year').value);selection.name=$p('Contract').value;render()
+  };
+  $p('HistoryToggle').onclick=()=>{
+   const button=$p('HistoryToggle'),body=$p('HistoryBody');
+   body.hidden=!body.hidden;button.setAttribute('aria-expanded',String(!body.hidden));button.textContent=body.hidden?'표 펼치기':'표 접기'
+  };
+  const pair=['HistoryPeak','HistoryShare'].map(id=>$p(id).parentElement);
+  pair.forEach((area,i)=>area.onscroll=()=>{
+   const other=pair[1-i];if(Math.abs(other.scrollLeft-area.scrollLeft)>.5)other.scrollLeft=area.scrollLeft
+  });
   $p('Scenario').onchange=()=>{const keep=readMap();selection.scenario=$p('Scenario').value;custom=selection.scenario==='custom'?keep:null;calendar();recalc()};
   $p('Plan').onchange=()=>{selection.plan=$p('Plan').value;recalc()};
   $p('Reset').onclick=()=>{selection.scenario='keep';custom=null;calendar();recalc()};
