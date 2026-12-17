@@ -250,6 +250,112 @@
 @media(max-width:700px){.srControls,.srControls label{width:100%}.srControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srControls label:nth-child(2){grid-column:1/-1;grid-row:2}#srGrid tr>*:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:7rem;max-width:8rem}#srGrid td,#srGrid th{padding:.45rem .35rem}}
 #factorPanel .fnSwitch{display:flex;flex-wrap:wrap;gap:.6rem;margin:.3rem 0 1rem}#factorPanel .fnSwitch button{font-size:1rem;padding:.65rem 1.1rem;border-radius:.65rem}#factorPanel .fnSwitch button[aria-pressed=true]{background:#235b45;border-color:#235b45;color:white}#factorPanel [hidden]{display:none!important}#factorPanel .rnLegend{display:flex;flex-wrap:wrap;gap:1.3rem;margin:.5rem 0;color:#32483a}#factorPanel .rnLegend span:before{content:'';display:inline-block;width:1.6rem;border-top:3px solid #135fc1;margin-right:.45rem;vertical-align:middle}#factorPanel .rnLegend span+span:before{border-color:#ad4b12;border-top-style:dashed}#rnAnnual tbody tr.rnPicked{background:#edf6ed}#rnPane .scroll{max-width:100%}
 #rnPane .rnPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,3vw,3rem);margin-top:1rem}#rnPane .rnPair>section{min-width:0}#rnPane .rnTableHead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;min-height:2.5rem}#rnPane .rnTableHead label{display:flex;align-items:center;gap:.4rem}#rnY{width:auto;min-width:6rem}#rnPane .rnPair .scroll{max-height:none}#rnPane .rnPair table{table-layout:fixed}#rnPane .rnPair :is(th,td){padding:.42rem clamp(.35rem,1vw,.85rem)}#rnPane .rnPair table tr>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}#rnPane .rnPair table tr>:first-child{text-align:left}#rnPane .rnPair th{white-space:normal;word-break:keep-all}#rnPane .rnPair tbody tr:last-child td{border-bottom:0}@media(max-width:800px){#rnPane .rnPair{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+/* Pattern labels and consumption indices must remain legible inside a twelve-column map. */
+#scGrid .scVolControls,#scVolGuide,#scVolFoot .scVolSummary,#scVolTypes,#scVolReading,#scCompareKey{
+ display:flex;align-items:center;gap:.48rem 1rem;flex-wrap:wrap;word-break:keep-all
+}
+#scGrid [hidden]{display:none!important}
+#scGrid .scVolControls label{font-weight:600;color:#335845}
+#scGrid .scVolControls select{min-width:7.4rem}
+#scGrid label.scVolToggle{cursor:pointer;gap:.42rem}
+#scShowMixed{width:1.05rem;height:1.05rem;accent-color:#1a664e;margin:0}
+#scCompareKey,#scVolGuide,#scVolReading,#scVolFoot .scVolSummary{font-size:.88rem;line-height:1.55;color:#415d50}
+#scVolGuide{justify-content:space-between;gap:.25rem .8rem;border-radius:8px;background:#f0f7f3;padding:.55rem .8rem;margin:.6rem 0}
+#scVolGuide strong{color:#17553e;padding-right:.78rem}
+#scVolGuide>div:first-child{flex:1 1 30rem}
+#scVolGuide .scVolKey{display:flex;align-items:center;gap:.48rem;white-space:nowrap;font-size:.82rem;font-weight:650}
+.scVolKey span{display:flex;gap:.35rem;align-items:center}
+.scVolKey span:first-child:after,.scVolKey span:last-child:before{content:"";width:1.3rem;height:5px;border-radius:2px;display:inline-block;background:#3476aa}
+.scVolKey span:last-child:before{background:#ba6225}
+.scVolKey b{color:#41544c}
+#scCompareKey{margin:.65rem 0 .45rem;gap:.3rem .88rem}
+#scCompareKey>span{display:inline-flex;gap:.36rem;align-items:center}
+#scCompareKey b{display:inline-block;border-radius:4px;padding:0 .42rem}
+#scCompareKey .scInner{color:#24548d;background:#e1edff}
+#scCompareKey .scBorder{color:#fff;background:#24548d;border:2px solid #24548d;font-size:.79rem}
+#scGrid #scShapeGrid{font-variant-numeric:tabular-nums;isolation:isolate}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) table{border-spacing:0;border-collapse:separate;table-layout:fixed;min-width:994px}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) td,#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th{padding:.24rem .19rem}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) thead th{padding-block:.52rem;color:#365545}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th:first-child{width:5.9rem;z-index:3}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th:last-child{width:6.1rem}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th>button{font-size:.88rem;padding:.36rem .48rem}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) .scBase>*{border-bottom:1px solid #afc7b7;padding-block:.33rem}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) .scBase span{padding:.18rem .28rem;border-width:0;font-size:.82rem}
+#scGrid #scShapeGrid:is(.scIndexed,.scOverlay) td[colspan]{white-space:normal}
+#scGrid #scShapeGrid.scIndexed button.scTypeTag{
+ padding:.16rem .17rem .28rem;display:grid;grid-template-columns:minmax(0,1.36rem) minmax(0,2.48rem);align-items:center;justify-content:center;gap:.25rem .25rem;
+ min-width:0;min-height:0;font-size:.92rem;line-height:1.26;background:transparent;border:1.5px solid transparent;border-radius:6px
+}
+#scGrid #scShapeGrid.scIndexed button.scTypeTag:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--type-bg);border-color:var(--type-ink)}
+#scGrid #scShapeGrid button:focus-visible{outline-offset:-1px}
+.scVolLetter{display:inline-block;border-radius:4px;padding:.1rem .18rem;min-width:1.3rem;text-align:center;color:var(--type-ink);background:var(--type-bg);font-size:.86rem;font-weight:750}
+.scVolNum{font-size:.92rem;color:#203d32;font-weight:680;letter-spacing:-.02em}
+.scVolBar{grid-column:1/-1;position:relative;display:block;height:5px;border-radius:3px;background:#e4ede8;width:100%}
+.scVolBar:after{content:"";position:absolute;top:-2px;bottom:-2px;left:calc(50% - .5px);width:1px;background:#788d83}
+.scVolBar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.scVolUp{background:#ba6225;left:50%}
+.scVolDown{background:#3476aa;right:50%}
+#scShapeGrid.scTracking button[aria-pressed=false]:not(:hover) .scVolLetter{background:#edf1ef;color:#66756e}
+#scShapeGrid.scTracking button[aria-pressed=false]:not(:hover) .scVolNum{color:#65736c;font-weight:500}
+#scShapeGrid.scTracking button[aria-pressed=false]:not(:hover) .scVolBar i{background:#a1b1aa}
+#scGrid #scShapeGrid.scIndexed tfoot>* >*{background:#eff6f1;color:#204c3b;font-weight:680;font-size:.86rem;padding-block:.45rem}
+.scVolAvg{margin:auto;width:4.09rem;max-width:calc(100% - .4rem);line-height:1.25}
+.scVolAvg .scVolBar{margin-top:.32rem;background:#d9e4dd}
+#scGrid #scShapeGrid.scOverlay td[data-mixed]{position:relative;padding:.94rem .2rem .38rem;border-bottom-color:transparent}
+#scShapeGrid.scOverlay td[data-mixed]:after{content:"";position:absolute;inset:.46rem -1px .17rem;border:2px solid var(--mix);border-inline-width:0;pointer-events:none}
+#scShapeGrid.scOverlay td[data-mixed].scRunStart:after{left:1px;border-left-width:2px;border-radius:7px 0 0 7px}
+#scShapeGrid.scOverlay td[data-mixed].scRunEnd:after{right:1px;border-right-width:2px;border-radius:0 7px 7px 0}
+#scShapeGrid.scOverlay td[data-mixed].scRunStart.scRunEnd:after{border-radius:7px}
+.scRunTag{position:absolute;left:.55rem;top:.05rem;z-index:1;color:white;background:var(--mix);font-weight:750;border-radius:4px;padding:.04rem .32rem;font-size:.71rem;line-height:1.24;pointer-events:none}
+#scGrid #scShapeGrid.scOverlay td.scRunResult{font-size:.88rem;color:#365144}
+.scRunResult small{display:block;font-size:.76rem;color:#567164}
+.scRunResult.scRunChanged small{color:#8b4615;font-weight:650}
+#scVolReading{min-height:2.4rem;padding:.45rem .25rem;color:#496354;gap:.25rem 1rem}
+#scVolReading strong,#scVolReading b{color:#225b45}
+#scVolFoot .scVolSummary{padding:.65rem .8rem;border-radius:9px;background:#f3f8f5;gap:.45rem .8rem}
+#scVolTypes{gap:.4rem;flex:1 1 30rem}
+#scVolTypes .scVolPill{display:inline-flex;align-items:center;gap:.42rem;font-size:.9rem;padding:.22rem .48rem .22rem .24rem;color:#263f32;background:#fff;border:1px solid #ccded3}
+#scVolTypes .scVolPill:hover,#scVolTypes .scVolPill[aria-pressed=true]{border-color:#317256;box-shadow:inset 0 0 0 1px #317256}
+#scVolTypes .scVolPill .scTypeTag{font-size:.83rem;padding:.05rem .38rem;border-width:0}
+#scVolTypes .scVolPill span:last-child{font-size:.79rem;color:#5a7062;font-weight:500}
+#scVolMethod{font-size:.87rem;color:#38654d;margin:.62rem 0 0}
+#scGrid .scVolYear{color:#236248;white-space:nowrap}
+#scGrid .scVolRange{font-weight:670;color:#244c3b}
+@media(min-width:1111px) and (max-width:1255px){
+ #scGrid #scShapeGrid.scIndexed button.scTypeTag{padding-inline:0;gap:.22rem .1rem;grid-template-columns:minmax(0,1.15rem) minmax(0,2.135rem)}
+ #scGrid #scShapeGrid.scIndexed .scVolNum{font-size:.82rem}
+ #scGrid #scShapeGrid.scIndexed .scVolLetter{font-size:.78rem;min-width:0;padding-inline:0}
+}
+@media(max-width:1110px){
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay){max-height:77vh;max-height:77svh}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) thead{position:sticky;z-index:5;top:0}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) thead th:first-child{z-index:6}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) table{min-width:835px}
+ #scGrid #scShapeGrid.scIndexed button.scTypeTag{display:flex;flex-direction:column;align-items:center;gap:.16rem;padding-inline:.1rem;min-height:3.35rem}
+ #scGrid #scShapeGrid.scIndexed .scVolBar{max-width:3.35rem;margin-inline:auto}
+ #scGrid #scShapeGrid.scIndexed .scVolLetter{padding-block:0}
+ #scGrid #scShapeGrid.scIndexed .scVolNum{font-size:.85rem}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th:first-child{width:4.85rem}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) th:last-child{width:5.8rem}
+}
+@media(max-width:660px){
+ #scGrid .scVolControls{width:100%;gap:.55rem}
+ #scGrid .scVolControls label:not(.scVolToggle){display:grid;flex:1;gap:.25rem}
+ #scGrid .scVolControls select{width:100%;min-width:0}
+ #scGrid label.scVolToggle{flex-basis:100%}
+ #scGrid #scShapeGrid .scBase .scBadge{min-width:0}
+ #scVolGuide strong{display:block}
+ #scVolGuide>div:first-child{flex-basis:100%}
+ #scVolReading{font-size:.82rem}
+}
+@media print{
+ #scShapeGrid,#scVolFoot{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #scGrid #scShapeGrid:is(.scIndexed,.scOverlay) table{min-width:0}
+ #scGrid #scShapeGrid.scIndexed button.scTypeTag{font-size:8pt;min-width:0}
+ #scGrid #scShapeGrid.scIndexed .scVolLetter,#scGrid #scShapeGrid.scIndexed .scVolNum{font-size:8pt}
+}
+
 #scGrid section+section{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #d5e4d9}#scGrid h3{margin-bottom:.5rem}#scGrid th{white-space:nowrap}#scReport p{margin-top:0}#scLevels{margin-top:1rem}#scLegend{margin:.75rem 0}#scBasis{width:auto}#scLevelTable{margin-top:.5rem}
 .fileStatusRow{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;margin:0 0 1rem}.fileStatusRow .meta{flex:1 1 16rem;min-width:0;margin:0;overflow-wrap:anywhere}.fileStatusRow .unitPicker{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}.unitPicker select{width:auto;min-width:5rem}
 .overviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);margin-bottom:1rem}
@@ -749,7 +855,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="season-patterns-panel" role="tabpanel" aria-labelledby="season-patterns-tab">
 <section class="box" id="srPanel" aria-labelledby="srTitle">
  <div class="srHeading">
-  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v51</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
+  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v52</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
   <div class="srControls">
    <label>군집 기준<select id="srBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label>
    <label>변화 지표<select id="srMetric"><option value="pairs">월 쌍 변화율 (1 − RI)</option><option value="adj">우연 일치 보정 (1 − ARI)</option></select></label>
@@ -778,9 +884,39 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
  <div id="scGrid">
   <section>
    <div class="row scTypeHead"><h3 id="scShapeTitle">시간대별 사용 비중만</h3>
-   <label>유형 강조<select id="scShapeGridType" aria-label="비중만 · 유형 강조"></select></label></div>
+   <div class="scVolControls">
+    <label class="scVolToggle"><input type="checkbox" id="scShowMixed" checked>사용량 반영 군집 함께 보기</label>
+    <label>월별 사용량<select id="scVolume" aria-label="비중만 · 월별 사용량 표시">
+     <option value="daily" selected>일평균 지수</option>
+     <option value="monthly">월 합계 지수</option>
+     <option value="off">지수 숨기기</option>
+    </select></label>
+    <label>유형 강조<select id="scShapeGridType" aria-label="비중만 · 유형 강조"></select></label>
+   </div></div>
+   <div id="scCompareKey" hidden>
+    <span><b class="scInner">A</b> 시간대별 비중만</span>
+    <span><b class="scBorder">+A</b> 비중 + 일평균 사용량</span>
+    <span>테두리의 +A는 아래 표의 A입니다. 떨어진 달도 테두리 기호가 같으면 같은 유형입니다.</span>
+   </div>
+   <div id="scVolGuide" hidden>
+    <div><strong id="scVolBasis"></strong><span id="scVolExplain"></span></div>
+    <div class="scVolKey"><span>평균 미만</span><b>100</b><span>평균 초과</span></div>
+   </div>
    <div class="scTypeNote" id="scShapeGridNote" role="status"></div>
    <div id="scShapeGrid" class="scroll" tabindex="0" role="region" aria-labelledby="scShapeTitle"></div>
+   <div id="scVolFoot" hidden>
+    <div id="scVolReading" aria-live="polite"></div>
+    <div class="scVolSummary">
+     <strong>유형별 평균 지수</strong>
+     <div id="scVolTypes" role="group" aria-label="유형별 평균 지수와 해당 월 강조"></div>
+    </div>
+    <details id="scVolMethod"><summary>사용량 지수 계산 방법</summary>
+      <p>칸 안의 문자는 24시간 사용 비중으로 나눈 군집입니다. 테두리는 비중과 일평균 사용량 지수를 함께 반영한 아래 표의 군집입니다. 두 기준의 문자는 별도로 매깁니다. 월 합계 지수를 선택해도 두 군집은 그대로 유지됩니다.</p>
+      <p><b>일평균 지수</b> · 월별 하루 평균 사용량 ÷ 그해 하루 평균 사용량 × 100. 시간대별 사용량을 각각의 유효 검침일 수로 나눈 뒤 합산하고, 연평균을 구할 때는 각 월의 달력 일수로 가중합니다. 2월과 3월처럼 일수가 다른 달의 사용 수준을 비교하기에 적합합니다.</p>
+      <p><b>월 합계 지수</b> · 해당 월 사용량 합계 ÷ 그해 12개월의 월평균 사용량 × 100. 분석에 포함된 조합에서 실제로 관측된 사용량만 합칩니다. 월별 일수와 결측의 영향을 받으며, 보정을 선택하면 다른 표와 같은 연간 보정계수를 적용합니다.</p>
+      <p><b>평균 지수</b> · 분류한 각 연도·월의 지수를 반올림하기 전에 월별 또는 유형별로 단순 평균합니다. 분류 보류 연도는 제외합니다. 해마다 기준이 100이므로 연도 간 절대 사용량 증감은 지수만으로 판단할 수 없습니다.</p>
+    </details>
+   </div>
   </section>
   <section>
    <div class="row scTypeHead"><h3 id="scMixedTitle">시간대별 사용 비중 + 하루 평균 사용량</h3>
@@ -1163,7 +1299,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div class="fxSub"><div class="row"><h3 id="fxYearTitle"></h3></div><p class="caption" id="fxYearHint"></p><div id="fxYearDates" class="fxDates"></div></div></section>
 <section class="box fxRef" id="fxAtlas" aria-labelledby="fxAnnualTitle">
  <div class="row">
-  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v51</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
+  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v52</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
   <label>계약종<select id="fxRefCat" aria-label="연도별 요금 비교 계약종"></select></label>
  </div>
  <div id="fxSnapshot">
@@ -1181,7 +1317,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="gapPane" hidden>
 <section class="box fxRef" aria-labelledby="gapTitle">
  <div class="row">
-  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v51</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
+  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v52</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
   <button type="button" id="gapExport" class="noprint">차등률 CSV 저장</button>
  </div>
  <p class="caption" id="gapFormula"></p>
@@ -3903,13 +4039,21 @@ function scModel(groups,common){
  for(const y of years){const full=map.get(y).filter(g=>ms.every(m=>{const a=g.m[m];return a&&calFactor(g,m)!==null&&a.n.every(n=>n>=0.8*days(y,m))}));valid.set(y,full);if(common)for(const g of full){const k=key(g);seen.set(k,(seen.get(k)||0)+1)}}
  const rows=years.map(y=>{const all=map.get(y),list=valid.get(y).filter(g=>!common||seen.get(key(g))===years.length),r={y,n:list.length,total:all.length};
  if(!list.length)return {...r,msg:'12개월 관측 기준을 충족한 '+(common?'공통 ':'')+'조합 없음'};
- const hourly=ms.map(m=>{const h=nums();for(const g of list){const a=g.m[m],f=calFactor(g,m);for(let j=0;j<24;j++)h[j]+=a.h[j]*f/a.n[j]}return h});
+ const monthly=[];
+ const hourly=ms.map(m=>{
+  const h=nums();let sum=0;
+  for(const g of list){
+   const a=g.m[m],f=calFactor(g,m);
+   for(let j=0;j<24;j++){const amount=a.h[j]*f;h[j]+=amount/a.n[j];sum+=amount}
+  }
+  monthly.push(sum);return h
+ });
  const daily=hourly.map(h=>h.reduce((a,b)=>a+b,0));
  if(daily.some(v=>!Number.isFinite(v)||v<=0)||hourly.some(h=>h.some(v=>v<0)))return {...r,msg:'월 패턴 산출 불가 (0 또는 음수·비유한 사용량)'};
  const p=hourly.map((h,i)=>h.map(v=>100*v/daily[i])),weights=ms.map(m=>days(y,m)),mean=daily.reduce((a,v,i)=>a+v*weights[i],0)/weights.reduce((a,b)=>a+b,0),index=daily.map(v=>100*v/mean);
  const shape=scWard(p),mixed=scWard(p.map((row,i)=>[...row.map(v=>v/(0.2*Math.sqrt(24))),(index[i]-100)/10]),true);
  mixed.series=mixed.gs.map(g=>scMean(g.ix.map(i=>p[i])));
- return {...r,shape,mixed,daily,index,hourly,diff:scPairDiff(shape.labels,mixed.labels)}
+ return {...r,shape,mixed,daily,index,dailyBase:mean,monthly,hourly,diff:scPairDiff(shape.labels,mixed.labels)}
  });return rows
 }
 let scRows=[],scActive=null,scData=null,scSaved=null;
@@ -5323,8 +5467,12 @@ function seasonBind(view){
  });
  seasonSelect(view)
 }
-function scState(){if(scSaved)return scSaved;return {view:seasonView,load:pg.state(),rank:{metric:$('srMetric').value,sort:$('srSort').value},major:$('scMajor').value,k:scIds.map(id=>$(id).value),common:$('scCommon').checked,y:scActive,profileBasis:spBasis,basis:$('scBasis').value}}
-function scSetup(s){pg.setup(s?.load);seasonBind(s?.view);srSetup(s?.rank);scSaved=s||null;scActive=s?.y||null;$('scBasis').value=s?.basis==='shape'?'shape':'mixed';spSetup(s);$('scBasis').onchange=scView;$('scCommon').checked=!!s?.common;for(const id of [...scIds,'scMajor','scCommon'])$(id).onchange=()=>{scRows=scModel(scFilters(),$('scCommon').checked);scView()};$('scDetailYear').onchange=()=>{scActive=+$('scDetailYear').value;scView()}}
+function scState(){if(scSaved)return scSaved;return {view:seasonView,load:pg.state(),rank:{metric:$('srMetric').value,sort:$('srSort').value},major:$('scMajor').value,k:scIds.map(id=>$(id).value),common:$('scCommon').checked,y:scActive,profileBasis:spBasis,volume:$('scVolume').value,showMixed:$('scShowMixed').checked,basis:$('scBasis').value}}
+function scSetup(s){
+ $('scVolume').value=['off','monthly'].includes(s?.volume)?s.volume:'daily';
+ $('scShowMixed').checked=s?.showMixed!==false;
+ $('scVolume').onchange=$('scShowMixed').onchange=()=>scDrawMap($('scShapeGrid'),'shape');
+ pg.setup(s?.load);seasonBind(s?.view);srSetup(s?.rank);scSaved=s||null;scActive=s?.y||null;$('scBasis').value=s?.basis==='shape'?'shape':'mixed';spSetup(s);$('scBasis').onchange=scView;$('scCommon').checked=!!s?.common;for(const id of [...scIds,'scMajor','scCommon'])$(id).onchange=()=>{scRows=scModel(scFilters(),$('scCommon').checked);scView()};$('scDetailYear').onchange=()=>{scActive=+$('scDetailYear').value;scView()}}
 function scRender(){if(scData!==dataset){scRows=scModel(scFilters(scSaved?.k,scSaved?.major),$('scCommon').checked);scSaved=null;scData=dataset}scView()}
 // Keep each calendar month equally weighted, even when a year has more observations.
 function spProfiles(rows,model,basis){
@@ -5520,6 +5668,124 @@ function scTypeTag(type,text,button=false){
  if(button)tag.type='button';
  return tag
 }
+// Index overlays are attached after clustering. The labels, month sets and centres are read-only.
+let scVolView=null;
+const scVolMean=values=>values.reduce((a,b)=>a+b,0)/values.length;
+const scVolRange=values=>'평균 '+scVolMean(values).toFixed(1)+' · 최저 '+Math.min(...values).toFixed(1)+' · 최고 '+Math.max(...values).toFixed(1);
+function scVolPrepare(root){
+ const mode=$('scVolume').value,daily=mode==='daily';
+ const byYear=new Map(),groups=new Map(),columns=ms.map(()=>[]);
+ let extent=10;
+ if(mode!=='off')for(const r of scRows){
+  if(!r.shape)continue;
+  const types=scAligned.shape.byYear.get(r.y);
+  const base=daily?r.dailyBase:scVolMean(r.monthly);
+  if(!Number.isFinite(base)||base<=0)continue;
+  const row=ms.map((m,i)=>{
+   const amount=daily?r.daily[i]:r.monthly[i],index=daily?r.index[i]:amount/base*100;
+   const letter=types[r.shape.labels[i]].letter;
+   if(!groups.has(letter))groups.set(letter,[]);
+   groups.get(letter).push(index);columns[i].push(index);
+   extent=Math.max(extent,Math.abs(index-100));
+   return {y:r.y,m,amount,base,index,letter}
+  });
+  byYear.set(r.y,row)
+ }
+ scVolView=byYear.size?{byYear,groups,columns,daily,span:Math.ceil(extent/5)*5}:null;
+ root.classList.toggle('scIndexed',!!scVolView);
+ $('scVolGuide').hidden=$('scVolFoot').hidden=!scVolView;
+ $('scVolTypes').replaceChildren();$('scVolReading').replaceChildren();
+ if(!scVolView){root.removeAttribute('aria-describedby');return null}
+ root.setAttribute('aria-describedby','scVolGuide');
+ $('scVolBasis').textContent=daily?'연간 하루 평균 = 100':'해당 연도 월평균 = 100';
+ $('scVolExplain').textContent=daily?'110이면 하루 평균 사용량이 그해 평균보다 10% 많습니다. 안쪽 문자는 비중만으로 정합니다.':
+  '월 합계는 월별 일수와 결측의 영향을 받습니다. '+($('scShowMixed').checked?'테두리는 계속 일평균 사용량을 반영합니다.':'안쪽 문자는 비중만으로 정합니다.');
+ return scVolView
+}
+function scVolBar(index,span){
+ const track=el('span',undefined,'scVolBar'),fill=el('i');
+ track.setAttribute('aria-hidden','true');
+ const delta=Number(index.toFixed(1))-100;
+ fill.className=delta>=0?'scVolUp':'scVolDown';
+ fill.style.width=Math.min(50,50*Math.abs(delta)/span)+'%';
+ track.append(fill);return track
+}
+function scVolEnergy(value){
+ const v=scaled(value);
+ return (v&&Math.abs(v)<1?v.toLocaleString('ko-KR',{maximumSignificantDigits:3}):energy(value))+' '+unitName()
+}
+function scVolCell(tag,item,view){
+ if(!item)return;
+ const {y,m,letter,index,amount,base}=item,label=index.toFixed(1);
+ const raw=view.daily?'하루 평균':'월 합계',unit=view.daily?'/일':'';
+ const comparison=view.daily?'연간 하루 평균':'연간 월평균';
+ const d=Math.round((Number(label)-100)*10)/10;
+ const diff=d===0?'평균과 같음':'평균보다 '+Math.abs(d).toFixed(1)+'% '+(d>0?'많음':'적음');
+ const info=raw+' '+scVolEnergy(amount)+unit+' · '+comparison+' '+scVolEnergy(base)+unit;
+ tag.dataset.index=String(index);
+ tag.replaceChildren(el('span',letter,'scVolLetter'),el('span',label,'scVolNum'),scVolBar(index,view.span));
+ tag.title+=' · 지수 '+label+' ('+diff+') · '+info;
+ const show=()=>{const panel=$('scVolReading');
+  panel.replaceChildren(el('strong',y+'년 '+m+'월 · 유형 '+letter+(tag.parentElement?.dataset.mixed?' · 테두리 +'+tag.parentElement.dataset.mixed:'')),el('span',info),el('b','지수 '+label+' · '+diff))
+ };
+ tag.addEventListener('pointerenter',show);tag.addEventListener('focus',show);tag.addEventListener('click',show)
+}
+function scVolNavigate(e){
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const el=e.currentTarget,cell=el.closest('td'),row=cell.parentElement,key=e.key;
+ const list=Array.from(row.parentElement.rows).filter(tr=>tr.querySelector('button[data-type]'));
+ const x=cell.cellIndex,y=list.indexOf(row);
+ const pos={ArrowUp:[x,y-1],ArrowDown:[x,y+1],ArrowLeft:[x-1,y],ArrowRight:[x+1,y],Home:[1,y],End:[12,y]}[key];
+ if(!pos)return;
+ const target=list[pos[1]]?.cells[pos[0]]?.querySelector('button[data-type]');
+ if(target){e.preventDefault();target.focus()}
+}
+function scVolHint(){
+ $('scVolReading').textContent='월별 칸에 마우스를 올리거나 누르면 해당 월의 사용량과 그해 평균을 확인할 수 있습니다.'
+}
+function scVolFinish(root,table,view){
+ const count=view.byYear.size;
+ if(count>1){
+  const foot=el('tfoot'),row=el('tr'),th=el('th','월별 평균');th.scope='row';row.append(th);
+  for(const [i,values] of view.columns.entries()){
+   const mean=scVolMean(values),cell=el('td'),num=el('div',mean.toFixed(1),'scVolAvg');
+   cell.title=(i+1)+'월 · '+count+'개년 평균 지수 '+mean.toFixed(1);
+   num.append(scVolBar(mean,view.span));cell.append(num);row.append(cell)
+  }
+  row.append(el('td',count+'개년'));foot.append(row);table.append(foot)
+ }
+ scVolHint();
+ for(const type of scAligned.shape.sets){
+  const values=view.groups.get(type.letter);if(!values)continue;
+  const b=el('button',undefined,'scVolPill');b.type='button';b.dataset.type=type.letter;
+  b.append(scTypeTag(type,type.letter),el('b',scVolMean(values).toFixed(1)),el('span',values.length+'개월'));
+  b.title='유형 '+type.letter+' · '+values.length+'개월 · '+scVolRange(values);
+  b.setAttribute('aria-label',b.title+' · 같은 유형 강조 또는 해제');
+  b.onclick=()=>{scSetFocus(root,'shape',scAligned.shape.selected===type.letter?null:type.letter);
+   $('scVolReading').textContent=scAligned.shape.selected?b.title:'모든 유형을 표시합니다.'};
+  $('scVolTypes').append(b)
+ }
+}
+// A mixed type may return later in the year. Draw each contiguous interval separately.
+function scMixedBox(cell,tag,r,i){
+ const labels=r.mixed.labels,id=labels[i],type=scAligned.mixed.byYear.get(r.y)[id];
+ const start=i===0||labels[i-1]!==id,end=i===11||labels[i+1]!==id;
+ cell.dataset.mixed=type.letter;
+ cell.style.setProperty('--mix',scStyle(type.id)[0]);
+ cell.classList.toggle('scRunStart',start);cell.classList.toggle('scRunEnd',end);
+ if(start){
+  const t=el('span','+'+type.letter,'scRunTag');t.setAttribute('aria-hidden','true');cell.append(t)
+ }
+ tag.title+=' · 비중 + 일평균 사용량 기준 유형 '+type.letter;
+}
+function scMixedCount(r){
+ const cell=el('td',r.shape.gs.length+' → '+r.mixed.gs.length,'scRunResult'+(r.diff?' scRunChanged':''));
+ const name=a=>a.gs.length===1?'단일 패턴':a.gs.length+'개';
+ cell.append(el('small',r.diff?'묶음 변경':'동일'));
+ cell.title='군집 수 · 비중만 '+name(r.shape)+' → 비중 + 사용량 '+name(r.mixed)+' · 66쌍 중 '+r.diff+'쌍 변경';
+ cell.setAttribute('aria-label',cell.title);return cell
+}
+
 function scSetFocus(root,basis,value,showPattern=true){
  const model=scAligned[basis],type=model.sets.find(t=>t.letter===value);
  model.selected=type?.letter??null;
@@ -5528,6 +5794,10 @@ function scSetFocus(root,basis,value,showPattern=true){
  root.classList.toggle('scTracking',!!type);
  for(const button of root.querySelectorAll('button[data-type]')){
   button.setAttribute('aria-pressed',String(button.dataset.type===model.selected))
+ }
+ if(basis==='shape'&&scVolView){
+  for(const b of $('scVolTypes').children)b.setAttribute('aria-pressed',String(b.dataset.type===model.selected));
+  if(document.activeElement===sel)scVolHint()
  }
  if(showPattern)spRender(basis);
  note.replaceChildren();
@@ -5544,9 +5814,15 @@ function scSetFocus(root,basis,value,showPattern=true){
   const gap=basis==='shape'?'비중 차이(RMS) 최대 '+(type.diameter*0.2).toFixed(3)+'%p':'최대 결합 거리 '+type.diameter.toFixed(2);
   note.append(el('span',gap))
  }
+ const vols=basis==='shape'&&scVolView?scVolView.groups.get(type.letter):null;
+ if(vols)note.append(el('span',scVolRange(vols),'scVolRange'));
  const line=el('div',undefined,'scOccurrences');
  for(const entry of type.members){
   const item=el('span');item.append(el('b',entry.y+'년 '),document.createTextNode(entry.months.length===12?'모든 월':entry.months.join('·')+'월'));
+  if(vols&&scVolView.byYear.has(entry.y)){
+   const vals=entry.months.map(m=>scVolView.byYear.get(entry.y)[m-1].index);
+   item.append(el('span',' · 평균 '+scVolMean(vals).toFixed(1),'scVolYear'))
+  }
   line.append(item)
  }
  note.append(spJump('대표 패턴 보기',()=>{spRender(basis);return $('spType'+type.letter)}),line)
@@ -5561,8 +5837,15 @@ function scTypePicker(root,basis){
 }
 function scBadge(text,k,tie=false){const e=el('span',text,'scBadge '+(tie?'scGray':'scC'+k));return e}
 function scDrawMap(root,k){
+ const vol=k==='shape'?scVolPrepare(root):null;
+ const overlay=k==='shape'&&$('scShowMixed').checked&&!!scAligned.mixed.byYear.size;
+ if(k==='shape'){
+  root.classList.toggle('scOverlay',overlay);
+  $('scCompareKey').hidden=!overlay;
+  if(overlay)root.setAttribute('aria-describedby',vol?'scCompareKey scVolGuide':'scCompareKey')
+ }
  const t=el('table'),head=el('thead'),body=el('tbody'),h=el('tr');t.setAttribute('aria-labelledby',root.getAttribute('aria-labelledby'));
- for(const name of ['연도',...ms.map(m=>m+'월'),'군집 수']){const th=el('th',name);th.scope='col';h.append(th)}head.append(h);t.append(head,body);root.replaceChildren(t);
+ for(const name of ['연도',...ms.map(m=>m+'월'),overlay?'군집 수 변화':'군집 수']){const th=el('th',name);th.scope='col';h.append(th)}head.append(h);t.append(head,body);root.replaceChildren(t);
  const base=el('tr'),ref=el('th','현행 구분');base.className='scBase';ref.scope='row';base.append(ref);for(const m of ms){const c=el('td'),season=scSeason(m);c.append(scBadge(scNames[season],season));base.append(c)}base.append(el('td','기준'));body.append(base);
  for(const r of scRows){const row=el('tr'),lead=el('th'),btn=el('button',r.y+'년');lead.scope='row';btn.type='button';btn.setAttribute('aria-pressed',String(scActive===r.y&&$('scBasis').value===k));btn.onclick=()=>{scActive=r.y;$('scBasis').value=k;scView();$('scDetailYear').focus()};lead.append(btn);row.append(lead);body.append(row);
   const a=r[k];if(!a){const c=el('td','분류 보류 · '+r.msg);c.colSpan=12;row.append(c,el('td','—'));continue}
@@ -5571,13 +5854,17 @@ function scDrawMap(root,k){
    const type=mapping[a.labels[m-1]],c=el('td'),tag=scTypeTag(type,type.letter,true);
    tag.dataset.type=type.letter;
    tag.title=r.y+'년 '+m+'월 · '+scBasisName[k]+' · 유형 '+type.letter+(single?' (단일 패턴)':'')+' · '+type.members.map(t=>t.y).join('·')+'년';
+   if(overlay)scMixedBox(c,tag,r,m-1);
+   if(vol)scVolCell(tag,vol.byYear.get(r.y)?.[m-1],vol);
+   if(overlay||vol)tag.onkeydown=scVolNavigate;
    tag.setAttribute('aria-label',tag.title+' · 같은 유형 강조 또는 해제');
    if(type.members.find(item=>item.y===r.y).months[0]!==m)tag.tabIndex=-1;
    tag.onclick=()=>scSetFocus(root,k,scAligned[k].selected===type.letter?null:type.letter);
    c.append(tag);row.append(c)
   }
-  row.append(el('td',single?'단일 패턴':a.gs.length+'개'))
+  row.append(overlay?scMixedCount(r):el('td',single?'단일 패턴':a.gs.length+'개'))
  }
+ if(vol)scVolFinish(root,t,vol);
  scTypePicker(root,k)
 }
 function scView(){
@@ -5611,7 +5898,7 @@ function scView(){
   svg.querySelectorAll('circle').forEach((c,j)=>{const k=Math.floor(j/24);c.setAttribute('stroke',colors[k]);if(k===0)c.setAttribute('fill',colors[k])})
  }
  const label=(a,i)=>scAligned[a===r.shape?'shape':'mixed'].byYear.get(r.y)[a.labels[i]].letter;
- table('scLevelTable',['월','하루 평균 ('+unitName()+'/일)','사용량 지수','비중만','비중 + 사용량'],ms.map((m,i)=>[m+'월',energy(r.daily[i]),fmt(r.index[i]),label(r.shape,i),label(r.mixed,i)]));
+ table('scLevelTable',['월','하루 평균 ('+unitName()+'/일)','사용량 지수','비중만','비중 + 사용량'],ms.map((m,i)=>[m+'월',energy(r.daily[i]),r.index[i].toFixed(1),label(r.shape,i),label(r.mixed,i)]));
 }
 
 const analysisTabs=['overview','sales','adjust','group','year','season','impact','factor'];
