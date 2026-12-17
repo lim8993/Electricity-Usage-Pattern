@@ -855,7 +855,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="season-patterns-panel" role="tabpanel" aria-labelledby="season-patterns-tab">
 <section class="box" id="srPanel" aria-labelledby="srTitle">
  <div class="srHeading">
-  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v52</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
+  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v53</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
   <div class="srControls">
    <label>군집 기준<select id="srBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label>
    <label>변화 지표<select id="srMetric"><option value="pairs">월 쌍 변화율 (1 − RI)</option><option value="adj">우연 일치 보정 (1 − ARI)</option></select></label>
@@ -879,11 +879,11 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <section class="box" id="scAtlas">
  <p class="scEyebrow">월별 군집 지도 · Ward 계층적 군집분석</p>
  <h2>연도별, 월별 패턴 군집분석</h2>
- <p class="caption"><strong>한 표 안에서 같은 문자는 연도가 달라도 비슷한 사용 패턴을 뜻합니다.</strong> 두 표는 기준이 달라 문자를 따로 매깁니다. 비교 대상이나 자료가 바뀌면 문자도 달라질 수 있습니다.</p>
+ <p class="caption"><strong>같은 기준에서 문자가 같으면 연도가 달라도 비슷한 사용 패턴입니다.</strong> 비중만으로 나눈 군집과 사용량까지 반영한 군집은 문자를 따로 매깁니다. 비교 대상이나 자료가 바뀌면 문자도 달라질 수 있습니다.</p>
  <p id="scCount" class="vread" role="status"></p>
  <div id="scGrid">
   <section>
-   <div class="row scTypeHead"><h3 id="scShapeTitle">시간대별 사용 비중만</h3>
+   <div class="row scTypeHead"><h3 id="scShapeTitle">월별 군집과 사용량 지수</h3>
    <div class="scVolControls">
     <label class="scVolToggle"><input type="checkbox" id="scShowMixed" checked>사용량 반영 군집 함께 보기</label>
     <label>월별 사용량<select id="scVolume" aria-label="비중만 · 월별 사용량 표시">
@@ -891,12 +891,12 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
      <option value="monthly">월 합계 지수</option>
      <option value="off">지수 숨기기</option>
     </select></label>
-    <label>유형 강조<select id="scShapeGridType" aria-label="비중만 · 유형 강조"></select></label>
+    <label>유형 강조<select id="scShapeGridType" aria-label="월별 군집과 사용량 지수 · 유형 강조"></select></label>
    </div></div>
    <div id="scCompareKey" hidden>
     <span><b class="scInner">A</b> 시간대별 비중만</span>
     <span><b class="scBorder">+A</b> 비중 + 일평균 사용량</span>
-    <span>테두리의 +A는 아래 표의 A입니다. 떨어진 달도 테두리 기호가 같으면 같은 유형입니다.</span>
+    <span>칸 안의 문자는 두 번째 표와, 테두리의 문자는 세 번째 표와 같습니다. 떨어진 달도 테두리 기호가 같으면 같은 유형입니다.</span>
    </div>
    <div id="scVolGuide" hidden>
     <div><strong id="scVolBasis"></strong><span id="scVolExplain"></span></div>
@@ -911,12 +911,18 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
      <div id="scVolTypes" role="group" aria-label="유형별 평균 지수와 해당 월 강조"></div>
     </div>
     <details id="scVolMethod"><summary>사용량 지수 계산 방법</summary>
-      <p>칸 안의 문자는 24시간 사용 비중으로 나눈 군집입니다. 테두리는 비중과 일평균 사용량 지수를 함께 반영한 아래 표의 군집입니다. 두 기준의 문자는 별도로 매깁니다. 월 합계 지수를 선택해도 두 군집은 그대로 유지됩니다.</p>
+      <p>칸 안의 문자는 24시간 사용 비중으로 나눈 군집입니다. 테두리는 비중과 일평균 사용량 지수를 함께 반영한 세 번째 표의 군집입니다. 두 기준의 문자는 별도로 매깁니다. 월 합계 지수를 선택해도 두 군집은 그대로 유지됩니다.</p>
       <p><b>일평균 지수</b> · 월별 하루 평균 사용량 ÷ 그해 하루 평균 사용량 × 100. 시간대별 사용량을 각각의 유효 검침일 수로 나눈 뒤 합산하고, 연평균을 구할 때는 각 월의 달력 일수로 가중합니다. 2월과 3월처럼 일수가 다른 달의 사용 수준을 비교하기에 적합합니다.</p>
       <p><b>월 합계 지수</b> · 해당 월 사용량 합계 ÷ 그해 12개월의 월평균 사용량 × 100. 분석에 포함된 조합에서 실제로 관측된 사용량만 합칩니다. 월별 일수와 결측의 영향을 받으며, 보정을 선택하면 다른 표와 같은 연간 보정계수를 적용합니다.</p>
       <p><b>평균 지수</b> · 분류한 각 연도·월의 지수를 반올림하기 전에 월별 또는 유형별로 단순 평균합니다. 분류 보류 연도는 제외합니다. 해마다 기준이 100이므로 연도 간 절대 사용량 증감은 지수만으로 판단할 수 없습니다.</p>
     </details>
    </div>
+  </section>
+  <section>
+   <div class="row scTypeHead"><h3 id="scShapePlainTitle">시간대별 사용 비중만</h3>
+   <label>유형 강조<select id="scShapePlainType" aria-label="비중만 · 유형 강조"></select></label></div>
+   <div class="scTypeNote" id="scShapePlainNote" role="status"></div>
+   <div id="scShapePlain" class="scroll" tabindex="0" role="region" aria-labelledby="scShapePlainTitle"></div>
   </section>
   <section>
    <div class="row scTypeHead"><h3 id="scMixedTitle">시간대별 사용 비중 + 하루 평균 사용량</h3>
@@ -1299,7 +1305,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div class="fxSub"><div class="row"><h3 id="fxYearTitle"></h3></div><p class="caption" id="fxYearHint"></p><div id="fxYearDates" class="fxDates"></div></div></section>
 <section class="box fxRef" id="fxAtlas" aria-labelledby="fxAnnualTitle">
  <div class="row">
-  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v52</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
+  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v53</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
   <label>계약종<select id="fxRefCat" aria-label="연도별 요금 비교 계약종"></select></label>
  </div>
  <div id="fxSnapshot">
@@ -1317,7 +1323,7 @@ body.pgOwnBasis .calPicker,body.pgOwnBasis #calNotice{display:none!important}
 <div id="gapPane" hidden>
 <section class="box fxRef" aria-labelledby="gapTitle">
  <div class="row">
-  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v52</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
+  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v53</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
   <button type="button" id="gapExport" class="noprint">차등률 CSV 저장</button>
  </div>
  <p class="caption" id="gapFormula"></p>
@@ -5789,17 +5795,21 @@ function scMixedCount(r){
 function scSetFocus(root,basis,value,showPattern=true){
  const model=scAligned[basis],type=model.sets.find(t=>t.letter===value);
  model.selected=type?.letter??null;
+ const maps=basis==='shape'?[$('scShapeGrid'),$('scShapePlain')]:[root];
+ for(const grid of maps)scPaintFocus(grid,basis,model,type);
+ if(basis==='shape'&&scVolView&&document.activeElement===$(root.id+'Type'))scVolHint();
+ if(showPattern)spRender(basis)
+}
+function scPaintFocus(root,basis,model,type){
  const sel=$(root.id+'Type'),note=$(root.id+'Note');
  sel.value=type?.letter??'';
  root.classList.toggle('scTracking',!!type);
  for(const button of root.querySelectorAll('button[data-type]')){
   button.setAttribute('aria-pressed',String(button.dataset.type===model.selected))
  }
- if(basis==='shape'&&scVolView){
+ if(root.id==='scShapeGrid'&&scVolView){
   for(const b of $('scVolTypes').children)b.setAttribute('aria-pressed',String(b.dataset.type===model.selected));
-  if(document.activeElement===sel)scVolHint()
  }
- if(showPattern)spRender(basis);
  note.replaceChildren();
  if(!type){
   const repeated=model.sets.filter(t=>t.members.length>1).length;
@@ -5814,7 +5824,7 @@ function scSetFocus(root,basis,value,showPattern=true){
   const gap=basis==='shape'?'비중 차이(RMS) 최대 '+(type.diameter*0.2).toFixed(3)+'%p':'최대 결합 거리 '+type.diameter.toFixed(2);
   note.append(el('span',gap))
  }
- const vols=basis==='shape'&&scVolView?scVolView.groups.get(type.letter):null;
+ const vols=root.id==='scShapeGrid'&&scVolView?scVolView.groups.get(type.letter):null;
  if(vols)note.append(el('span',scVolRange(vols),'scVolRange'));
  const line=el('div',undefined,'scOccurrences');
  for(const entry of type.members){
@@ -5833,13 +5843,14 @@ function scTypePicker(root,basis){
  for(const t of model.sets)option(select,t.letter,t.letter+' · '+t.members.length+'개년');
  select.disabled=!model.sets.length;
  select.onchange=()=>scSetFocus(root,basis,select.value);
- scSetFocus(root,basis,model.selected,false)
+ scPaintFocus(root,basis,model,model.sets.find(t=>t.letter===model.selected))
 }
 function scBadge(text,k,tie=false){const e=el('span',text,'scBadge '+(tie?'scGray':'scC'+k));return e}
 function scDrawMap(root,k){
- const vol=k==='shape'?scVolPrepare(root):null;
- const overlay=k==='shape'&&$('scShowMixed').checked&&!!scAligned.mixed.byYear.size;
- if(k==='shape'){
+ const compare=root.id==='scShapeGrid';
+ const vol=compare?scVolPrepare(root):null;
+ const overlay=compare&&$('scShowMixed').checked&&!!scAligned.mixed.byYear.size;
+ if(compare){
   root.classList.toggle('scOverlay',overlay);
   $('scCompareKey').hidden=!overlay;
   if(overlay)root.setAttribute('aria-describedby',vol?'scCompareKey scVolGuide':'scCompareKey')
@@ -5875,7 +5886,9 @@ function scView(){
  if(!scRows.some(r=>r.y===scActive))scActive=(available.at(-1)||scRows.at(-1))?.y??null;
  const select=$('scDetailYear');select.replaceChildren();
  for(const r of scRows)option(select,r.y,r.y+'년');
- scDrawMap($('scShapeGrid'),'shape');scDrawMap($('scMixedGrid'),'mixed');
+ scDrawMap($('scShapeGrid'),'shape');
+ scDrawMap($('scShapePlain'),'shape');
+ scDrawMap($('scMixedGrid'),'mixed');
  spSync(basis);if(seasonView!=='patterns')pg.render();
  select.value=String(scActive);select.disabled=!scRows.length;
  $('scCount').textContent=(sample?'샘플 자료 · ':'')+'분류 가능 '+available.length+' / '+scRows.length+'개년'+(available.length?' · 사용량을 더했을 때 월 묶음이 달라진 연도: '+(available.filter(r=>r.diff).map(r=>r.y+'년').join(', ')||'없음'):'');
