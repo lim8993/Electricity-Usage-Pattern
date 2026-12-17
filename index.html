@@ -840,6 +840,118 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
  #costPane tr{break-inside:avoid}
 }
 
+#b55Page{font-variant-numeric:tabular-nums}
+#impactPanel #b55Fields{margin-top:.95rem;grid-template-columns:1fr 1.38fr 1fr 1fr 1.31fr 1.4fr;gap:.65rem}
+#impactPanel #b55Fields:has(#b55CutLabel:not([hidden])){grid-template-columns:1fr 1.26fr .77fr .92fr .99fr 1.12fr 1.2fr}
+#impactPanel #b55Fields label{font-size:.868rem;justify-content:end;line-height:1.44}
+#impactPanel #b55Fields select{font-size:.91rem;width:100%}
+#b55Page .b47Head{gap:.55rem 1rem}
+#b55Page .caption{line-height:1.58;margin:.48rem 0 .1rem}
+#b55Page .b55Meta{font-size:.88rem;color:#436350;font-weight:620}
+#b55Page h3{margin:0}
+#b55Page details{margin-top:.85rem}
+#b55Page summary{font-size:.92rem;font-weight:660;color:#21593e;cursor:pointer;line-height:1.55}
+#b55Page .b55Target{margin-top:.94rem;border:1px solid #cce2d1;border-radius:.74rem;background:#f5faf6;padding:.76rem 1rem;line-height:1.5}
+#b55Page .b55Target strong{font-size:1rem;color:#183f2c}
+#b55Page #b55Names{font-size:.9rem;color:#2c5740;line-height:1.7;margin-top:.3rem}
+#b55Page #b55Names span{display:inline-block;margin-right:1.08rem}
+#b55Page #b55Names b{color:#155c43;padding-left:.25em}
+#b55Page #b55Coverage{margin-top:.48rem}
+#b55Page #b55Match{font-size:.85rem;color:#466050;font-weight:580}
+#b55Page #b55Editor{padding:.6rem 0;border-top:1px solid #dceadf;margin-top:.6rem}
+#b55Page #b55Choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.46rem;margin-top:.7rem}
+#b55Page #b55Choices button{display:flex;justify-content:space-between;gap:.58rem;text-align:left;align-items:center;white-space:normal;font-size:.86rem;padding:.56rem .72rem}
+#b55Page #b55Choices button[aria-pressed=true]{color:white;background:#225f45;border-color:#225f45}
+#b55Page #b55Choices button[aria-pressed=true] span:before{content:"✓ ";font-weight:bold}
+#impactPanel .b55Link,#impactPanel #b47A55 button{font-size:.88rem;margin:0;border:0;background:none;color:#1e6242;text-decoration:underline;text-underline-offset:.2rem;padding:.15rem 0}
+#b55Page #b55Summary{margin:-.15rem 0 1rem;line-height:1.62;background:#f5f8f6;border-left:3px solid #68a57e;padding:.6rem .9rem;color:#2a4b3a;font-size:.93rem}
+#b55Page #b55Summary b{color:#155339}
+#b55Page .b55Down{color:#075c69;background:#eaf6f7;font-weight:680}
+#b55Page .b55Up{color:#944219;background:#fff5e9;font-weight:680}
+#b55Page .b55Null{color:#748177}
+#impactPanel #b55Page .b47Scroll{background:#fff}
+#impactPanel #b55Page .b47Scroll tr>*{font-variant-numeric:tabular-nums}
+#impactPanel #b55Page .b47Scroll tr>*:not(:first-child){white-space:nowrap}
+#impactPanel #b55Page .b47Scroll tbody th{min-width:10.8rem;line-height:1.42}
+#impactPanel #b55Page .b47Scroll tr>*:last-child{font-weight:630}
+#impactPanel #b55Page :is(#b47T55,#b47O55) tr>*{font-size:.855rem;padding:.63rem .57rem}
+#impactPanel #b55Page .b47Cards small{font-size:.84rem;font-weight:550}
+#impactPanel #b55Page .b47Cards strong{font-size:clamp(1.05rem,1.53vw,1.35rem)}
+#impactPanel #b55Page .b47Cards{grid-template-columns:repeat(3,minmax(0,1fr));margin:.85rem 0}
+#b55Page .b55Band{display:flex;align-items:center;justify-content:flex-end;gap:.75rem}
+#b55Page .b55Band i{height:.52rem;border-radius:.3rem;background:#e2eee7;width:clamp(4.6rem,8vw,8.5rem);display:block;position:relative}
+#b55Page .b55Band i:after{position:absolute;content:"";left:var(--pct);top:-.15rem;bottom:-.15rem;width:2px;background:#304d3b}
+#b55Page .b55Band b{display:block;background:#408567;border-radius:.3rem;height:100%}
+#b55Page .b55Band span{min-width:4.55rem;font-weight:710}
+#b55Page #b55Error{margin-top:.75rem}
+#impactPanel #b55Page #b55Send{background:#235d43;color:#fff}
+#impactPanel :is(#b55Undo,#b55Inspect){white-space:normal}
+@media(max-width:1190px){#impactPanel #b55Page #b55Fields,#impactPanel #b55Page #b55Fields:has(#b55CutLabel:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #impactPanel .b47Nav>div #b55Open{grid-column:1/-1}
+ #impactPanel #b55Page #b55Fields,#impactPanel #b55Page #b55Fields:has(#b55CutLabel:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #impactPanel #b55Page .b47Cards{grid-template-columns:1fr 1fr}
+ #impactPanel #b55Page .b47Cards>div:first-child{grid-column:1/-1}
+ #impactPanel #b55Page .b47Scroll :is(thead,tbody) tr>th:first-child{min-width:7.3rem;max-width:8.4rem;padding-left:.46rem}
+ #b55Page .b55Target{padding:.6rem}
+ #impactPanel #b55Page .b47Head button{font-size:.81rem;padding:.41rem .52rem}
+ #b55Page #b55Names span{margin-right:.7rem;font-size:.83rem}
+}
+@media(max-width:440px){#impactPanel #b55Page .b47Cards{grid-template-columns:1fr}#impactPanel #b55Page :is(.b47Head,.b47Line){gap:.42rem}#impactPanel #b55Page #b55Fields label{font-size:.8rem}}
+
+#b56Overview .b56Sub{margin-top:.55rem}
+#b56Overview .b56Sub .caption{margin:0}
+#b56Overview .b56Sub label,#b56Overview #b56Sort{font-size:.85rem;font-weight:570;color:#325842}
+#b56Overview .b56Sub input{height:1rem;width:1rem;margin:0;accent-color:#225f45}
+#b56Overview #b56Sort{height:2.15rem;padding:.27rem .52rem}
+#impactPanel #b56Compare{gap:0;background:#f5faf6;border:1px solid #b1cdbb;border-radius:.55rem;overflow:hidden;padding:.16rem}
+#impactPanel #b56Compare button{border:0;font-weight:650;font-size:.88rem;padding:.38rem .83rem;line-height:1.28;min-height:1.97rem;border-radius:.4rem;outline-offset:-2px}
+#impactPanel #b56Compare button[aria-pressed=false]{color:#335b42;background:transparent}
+#impactPanel #b56Compare button[aria-pressed=false]:hover{background:#e2f0e5}
+#impactPanel #b55Page #b47I56 thead tr>th{white-space:pre;line-height:1.45}
+#impactPanel #b55Page #b47I56 tr>*{font-size:.88rem;padding:.53rem .68rem}
+#impactPanel #b55Page #b47I56 tr td:nth-child(3){font-weight:675;color:#195f48;background:#f6fbf7}
+#impactPanel #b55Page #b47I56 tr td:nth-child(6){font-weight:720;color:#184e3b}
+#impactPanel #b55Page #b47I56 tr:hover td:not(.b55Up,.b55Down){background:#f5faf6}
+#impactPanel #b47I56 .b56Name{display:flex;align-items:center;width:100%;text-align:left;background:none;border:none;line-height:1.46;color:inherit;white-space:normal;padding:.15rem .1rem;margin:0;gap:.35rem;font:inherit}
+#impactPanel #b47I56 .b56Name:before{content:"▸";flex:none;font-weight:700;color:#397156}
+#impactPanel #b47I56 .b56Name[aria-expanded=true]:before{content:"▾"}
+#impactPanel #b47I56 .b56Name:hover span{text-decoration:underline;text-underline-offset:3px}
+#impactPanel #b47I56 .b56Name small{margin-left:auto;background:#d4ecdd;border-radius:.3rem;color:#125738;font-size:.71rem;flex:none;padding:.14rem .36rem;font-weight:700}
+#impactPanel #b55Page #b47I56 tr.b56Break>td{position:static;border-right:0;padding:0;text-align:left;color:#284d3d;white-space:normal;font-weight:510;box-shadow:inset 4px 0 #72a890;background:#f6faf7}
+#b56Overview .b56Detail{padding:.66rem 1.3rem .7rem}
+#b56Overview .b56Line{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1fr;gap:.7rem;padding:.36rem .52rem;text-align:right;line-height:1.5;font-size:.86rem}
+#b56Overview .b56Line span:first-child{text-align:left}
+#b56Overview .b56Legend{font-size:.8rem;color:#506c5c;border-bottom:1px solid #d7e7db}
+#b56Overview .b56Total{font-weight:730;border-top:1px solid #d7e7db}
+#b56Overview .b56Explain{padding:.16rem .52rem;color:#496552;font-size:.82rem;line-height:1.5}
+#impactPanel #b55Page #b47I56 .b47Bar{min-width:5rem}
+#impactPanel #b55Page #b47S56 tr>*:last-child{color:#115940;font-weight:720}
+#impactPanel #b55Page #b47S56 td{font-size:.86rem}
+#b55Page #b56Source{margin:.8rem 0 .1rem;border-top:1px solid #dfebe3;padding-top:.72rem}
+#b55Page #b56Source summary{font-size:.86rem}
+#b55Page .b56Basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:.32rem 1.2rem;font-size:.86rem;line-height:1.5;color:#3d5f49;margin-top:.62rem}
+#b55Page .b56Basis strong{font-size:.89rem;color:#1b4a36}
+#b55Page .b56Basis b{margin-left:.26rem;color:#13583c}
+@media(max-width:760px){
+ #impactPanel #b55Page #b47I56 tr>*{font-size:.8rem;padding:.44rem .42rem}
+ #impactPanel #b55Page #b47I56 tr>th:first-child{width:8rem;min-width:7.4rem}
+ #impactPanel #b55Page #b47I56 tr.b56Break>td{min-width:0}
+ #impactPanel #b47I56 .b56Name{display:block}
+ #impactPanel #b47I56 .b56Name:before{padding-right:.23rem}
+ #impactPanel #b47I56 .b56Name small{display:block;margin:.16rem 0 0;width:fit-content}
+ #impactPanel #b56Compare button{font-size:.82rem;padding:.34rem .58rem}
+ #b56Overview .b56Line{font-size:.8rem;gap:.4rem}
+ #b56Overview .b56Detail{padding:.52rem .64rem}
+ #b56Overview .b56Line span{white-space:nowrap}
+ #b55Page .b56Basis{gap:.25rem .9rem}
+ #b55Page .b56Basis strong{width:100%}
+}
+@media print{
+ #impactPanel #b55Page #b47I56 tr>*{padding:.22rem;font-size:7.3pt}
+ #b56Overview .b56Sub .b47Line,#b56Compare button[aria-pressed=false]{display:none}
+}
+
 </style></head><body><header><div class="bar"><div class="page-heading"><h1 id="pageTitle">계약종별 사용량 패턴 분석</h1><h2 id="currentTabTitle">데이터 검증</h2></div>
 <div class="actions"><button class="primary" id="pick">사용량 파일 추가</button><input type="file" multiple="" accept=".csv,.xlsx,.html,.gz" hidden="" id="files"><button id="savegz" disabled="" title="불러온 집계값을 그대로 저장합니다">압축 데이터 저장</button><button id="sharegz" disabled="" title="계약종별 연간 판매량에 맞춰 보정한 값만 .json.gz로 저장합니다">보정 데이터 압축 저장</button><button id="saveset" disabled="">누적본 HTML 저장</button><button id="reset">샘플로 보기</button></div></div></header>
 <noscript>저장된 그래프와 표를 표시하고 있습니다. 연도 변경과 파일 추가는 HTML을 내려받아 브라우저에서 사용하세요.</noscript>
@@ -940,7 +1052,7 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
 <div id="season-patterns-panel" role="tabpanel" aria-labelledby="season-patterns-tab">
 <section class="box" id="srPanel" aria-labelledby="srTitle">
  <div class="srHeading">
-  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v54</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
+  <div><p class="scEyebrow">전체 계약종 · Ward 계층적 군집분석 <span class="srVersion">v56</span></p><h2 id="srTitle">계약종별 월 군집 변화 순위</h2></div>
   <div class="srControls">
    <label>군집 기준<select id="srBasis"><option value="shape">비중만</option><option value="mixed" selected>비중 + 사용량</option></select></label>
    <label>변화 지표<select id="srMetric"><option value="pairs">월 쌍 변화율 (1 − RI)</option><option value="adj">우연 일치 보정 (1 − ARI)</option></select></label>
@@ -1233,11 +1345,12 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
   <div role="group" aria-label="요금영향 분석 화면">
    <button id="b47History" aria-controls="b47Past" aria-pressed="true">1. 개정별 산업종 부담 비교</button>
    <button id="b47Sim" aria-controls="b47Next" aria-pressed="false">2. 다음 인상안 시뮬레이션</button>
+   <button id="b55Open" aria-controls="b55Page" aria-pressed="false">3. 전력비 비중 높은 업종 대상 분석</button>
   </div>
   <button id="b47Export">결과 CSV 저장</button>
  </div>
  <section class="box b47Setup" aria-label="요금영향 분석 기준">
-  <div id="b47Demo" hidden><b>가상 예시</b> 주택용 샘플로는 업종별 비교가 어려워 이 탭에서만 가상의 2025년 사용량을 보여줍니다. 상단에서 사용량 파일을 추가하면 예시가 사라집니다.</div>
+  <div id="b47Demo" hidden><b>가상 예시</b> 요금영향 분석에는 가상의 2025년 사용량을 적용했습니다. 3번의 원가 자료는 한국은행 통계, 계약종별 요금 비중은 한전 판매실적을 활용한 추정치입니다. 실제 인상 영향을 검토하려면 사용량 파일을 추가하세요.</div>
   <div class="b47Fields">
    <label>계약종 범위<select id="b47Scope"><option value="industrial">산업용 전체</option><option value="all">산업·일반·교육·농사용</option><option value="general">일반용 전체</option><option value="school">교육용 전체</option><option value="farm">농사용 전체</option></select></label>
    <label>사용량 기준<select id="b47Year"></select></label>
@@ -1275,7 +1388,7 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
  </div>
  <div id="b47Next" hidden>
   <section class="box">
-   <div class="b47Head"><h2>전체 목표 인상률에 맞춰 인상안 설계</h2><button id="b47Reset">인상 조건 초기화</button></div>
+   <div class="b47Head"><h2>전체 목표 인상률에 맞춰 인상안 설계</h2><div class="b47Line"><button type="button" id="b55Undo" hidden>가져오기 전 설정 복원</button><button id="b47Reset">인상 조건 초기화</button></div></div>
    <p class="caption">업종별 사용량은 고정합니다. 같은 요금 구간에는 업종 구분 없이 동일한 조정 기준을 적용하고, 전체 전력량요금을 같은 비율로 일괄 인상한 경우와 비교합니다.</p>
    <div class="b47Mode" id="b50Mode" role="group" aria-label="인상안 설계 기준">
     <button id="b50Targeted" type="button" aria-pressed="true">선택 업종 부담 완화</button>
@@ -1349,15 +1462,114 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
    </div>
   </section>
   <section class="box" id="b47Compared">
-   <div class="b47Head"><h2 id="b50CompareTitle">다른 업종의 부담은 얼마나 달라질까?</h2><button id="b47Return">과거 개정 비교로 돌아가기</button></div>
+   <div class="b47Head"><h2 id="b50CompareTitle">다른 업종의 부담은 얼마나 달라질까?</h2><div class="b47Line"><button type="button" id="b55Inspect">3번에서 원가 영향 비교 →</button><button id="b47Return">과거 개정 비교로 돌아가기</button></div></div>
    <p id="b47Shift" class="caption"></p>
    <div id="b47Compare" class="b47Scroll"></div>
+  </section>
+ </div>
+ <div id="b55Page" hidden>
+  <section class="box b55Setup" aria-labelledby="b55Heading">
+   <div class="b47Head">
+    <h2 id="b55Heading">전력비 비중이 높은 업종의 원가 부담 줄이기</h2>
+    <div class="b47Line"><button type="button" id="b55Load">2번의 목표·상한·조정 단위 가져오기</button><button type="button" id="b55Reset">초기화</button></div>
+   </div>
+   <p class="caption">계약종별 전력량요금 비중과 업종별 사용 패턴을 반영해 대상 업종의 평균 제조원가 상승률을 최소화합니다. 전체 추가 요금은 일괄안과 같게 유지합니다.</p>
+   <div class="b47Fields" id="b55Fields">
+    <label>제조원가 기준 연도<select id="b55Period"></select></label>
+    <label>대상 선정 기준<select id="b55Rule"><option value="mean">제조업 전체 비중 이상</option><option value="custom">기준 비중 직접 입력</option><option value="top">비중 상위 5개 업종</option></select></label>
+    <label id="b55CutLabel" hidden>최소 비중 (%)<input type="number" min="0" max="100" step="any" id="b55Cut" value="3"></label>
+    <label>전력량요금 목표 (%)<input type="number" min="0" max="100" step="any" id="b55Goal" value="5"></label>
+    <label>구간별 인상 상한 (%)<input type="number" min="0" max="100" step="any" id="b55Cap" value="20"></label>
+    <label>다른 업종 추가 허용폭 (%p)<input type="number" min="0" max="100" step="any" id="b55Spread" value="2"></label>
+    <label>요금 조정 단위<select id="b55Axis"></select></label>
+   </div>
+   <p class="caption" id="b55Guard"></p>
+   <div class="b56Basis" id="b56Basis"></div>
+   <div class="b55Target">
+    <div class="b47Head"><strong id="b55Count"></strong><button type="button" class="b55Link" id="b55Select" aria-expanded="false" aria-controls="b55Editor">대상 업종 변경</button></div>
+    <div id="b55Names"></div>
+    <div id="b55Editor" hidden>
+     <div class="b47Head"><span class="caption">버튼을 눌러 업종을 추가하거나 해제하세요. 비중 연도나 선정 기준을 바꾸면 대상을 다시 선정합니다.</span><button type="button" id="b55Auto">자동 선정으로 복원</button></div>
+     <div id="b55Choices" role="group" aria-label="제조업 중분류 선택"></div>
+    </div>
+    <details id="b55Coverage"><summary id="b55Match"></summary><div class="b47Scroll" id="b47M55" tabindex="0"></div></details>
+   </div>
+   <div class="notice" id="b55Error" role="alert" hidden></div>
+  </section>
+  <div id="b55Results" hidden>
+   <section class="box">
+    <div class="b47Head"><h2>일괄 인상과 비교하면?</h2><span class="b55Meta" id="b55Meta"></span></div>
+    <div class="b47Cards" id="b55Cards" aria-live="polite"></div>
+    <div id="b55Summary"></div>
+   </section>
+   <section class="box" id="b56Overview" aria-labelledby="b56Heading">
+    <div class="b47Head">
+     <h2 id="b56Heading">업종별 전력비와 제조원가 상승률</h2>
+     <div class="b47Line" id="b56Compare" role="group" aria-label="표에 적용할 인상안">
+      <button type="button" data-scenario="plan" aria-pressed="true">최적안</button>
+      <button type="button" data-scenario="uniform" aria-pressed="false">일괄안</button>
+      <button type="button" data-scenario="ref" aria-pressed="false" hidden>2번 인상안</button>
+     </div>
+    </div>
+    <div class="b47Head b56Sub">
+     <p class="caption" id="b56Caption"></p>
+     <div class="b47Line">
+      <label><input type="checkbox" id="b56Focus">대상만 보기</label>
+      <select id="b56Sort" aria-label="업종 정렬">
+       <option value="share">전력비 비중순</option>
+       <option value="impact">제조원가 상승률순</option>
+       <option value="portion">전력량요금 비중순</option>
+       <option value="code">업종 코드순</option>
+      </select>
+     </div>
+    </div>
+    <div class="b47Scroll" id="b47I56" role="region" aria-label="업종별 전력비 및 제조원가 영향" tabindex="0"></div>
+    <p class="caption" id="b56Read"></p>
+    <details id="b56Source">
+     <summary>계약종별 전력량요금 비중 산출 근거 · 2025년 한전 판매실적</summary>
+     <p class="caption">판매수입에서 추정 기본요금과 기후환경·연료비조정요금을 뺀 금액을 전력량요금으로 봅니다. 월별 요금적용전력에 전압별 기본요금 단가를 곱해 합산하고, 기후환경요금과 연료비조정요금에는 각각 9원/kWh와 5원/kWh를 적용했습니다.</p>
+     <div class="b47Scroll" id="b47S56" tabindex="0"></div>
+     <p class="caption">판매통계에 선택요금제 구분이 없어 기본요금은 선택Ⅱ 또는 단일 단가를 적용했습니다. 갑은 용도별로 합산하고 을은 전압별로 구분했습니다. 역률 조정과 할인·할증을 분리할 수 없어 계약종별 비중은 추정값입니다. 임시전력은 제외했습니다.</p>
+     <p class="caption">사용량 연도나 인상 전 요금표가 달라도 위 비중은 2025년 값으로 고정합니다. 상단의 선택요금 가정은 AMI의 전력량요금 계산에만 적용합니다.</p>
+    </details>
+   </section>
+   <section class="box">
+    <div class="b47Head"><h2 id="b55PlanTitle">구간별 인상안</h2><button type="button" id="b55Send" class="primary">2번에서 이 안 직접 조정 →</button></div>
+    <div class="b47Scroll" id="b47P55" tabindex="0"></div>
+    <p class="caption" id="b55PlanNote"></p>
+    <details id="b55Alternatives"><summary>다른 조정 단위로 바꾸면 얼마나 달라질까?</summary>
+     <div class="b47Scroll" id="b47A55" tabindex="0"></div>
+     <p class="caption">동일한 목표·상한·대상으로 계산했습니다. 조정 단위를 누르면 해당 안을 볼 수 있습니다.</p>
+    </details>
+   </section>
+   <section class="box">
+    <div class="b47Head"><h2>대상 업종의 원가 부담 완화 효과</h2><span class="b55Meta" id="b55Balance"></span></div>
+    <p class="caption" id="b55Formula"></p>
+    <div class="b47Scroll" id="b47T55" tabindex="0"></div>
+    <p class="caption">평균은 대상 업종의 단순평균입니다. 원가 상승률 차이와 추가 요금 차이는 최적안에서 일괄안을 뺀 값입니다.</p>
+   </section>
+   <section class="box">
+    <div class="b47Head"><h2>다른 업종의 부담 변화</h2><span class="b55Meta" id="b55Other"></span></div>
+    <p class="caption" id="b55Shift"></p>
+    <div class="b47Scroll" id="b47O55" tabindex="0"></div>
+   </section>
+  </div>
+  <section class="box b47Methods">
+   <h3>원가 영향은 어떻게 추정했을까?</h3>
+   <p>한국은행 제조원가명세서의 전력비를 당기제품제조원가로 나눕니다. 제조원가 중 전력비가 5%, 전력비 중 전력량요금이 80%인 업종에서 전력량요금이 5% 오르면 전체 전력비는 4%, 제조원가는 0.20% 상승합니다.</p>
+   <p>계약종별로 인상 전 전력량요금을 2025년 한전 판매실적에서 추정한 비중으로 나눈 후 업종별로 합산해 전체 전력비를 추정합니다. 기본요금·기후환경요금·연료비조정요금과 생산량은 고정합니다. 선택한 계약종의 사용 패턴이 업종의 전력 사용을 대표한다고 가정하며, 통계와 AMI의 대상 기업이나 개별 고객의 부하율에 따라 실제 영향과 차이가 날 수 있습니다.</p>
+   <details><summary>대상 선정과 계산 방법</summary>
+    <p>한국은행 제11차와 AMI 제10차 한국표준산업분류의 동일한 제조업 중분류 코드를 연결했습니다. 분류 개정에 따라 세부 범위가 다를 수 있습니다. 제조업 전체 비중은 제조업 합계행으로 계산하며, 최근 3년 기준은 3개년 전력비 합계와 제조원가 합계의 비율입니다. 상위 5개는 원가자료가 있는 중분류 전체에서 선정합니다.</p>
+    <p>각 구간의 기준 전력량요금에 인상률을 곱한 뒤 업종별로 합산합니다. 이 추가액을 업종의 인상 전 추정 전체 전력비로 나누고 제조원가 중 전력비 비중을 곱해 제조원가 상승률을 구합니다. 선형계획법으로 대상 업종의 제조원가 상승률 단순평균을 최소화합니다. 같은 구간에는 모든 업종에 같은 인상률을 적용합니다.</p>
+    <p>전력량요금 인상률은 대상 업종 각각에 대해 일괄 인상률 이하, 그 외 각 업종은 목표에 추가 허용폭을 더한 값 이하로 제한합니다. 구간별로는 인하 없이 상한 이내에서 조정합니다. 사용량이 있는 계시별 요금제에서 경부하·중간부하·최대부하의 전력량요금 단가 순서를 유지합니다. 비슷한 부하 패턴이나 제약 조건으로 완화 여지가 없으면 일괄 인상안을 유지합니다.</p>
+    <p>업종은 제조업의 경우 중분류, 나머지는 대분류로 집계합니다. 담배(C12), 중분류 미상 및 비제조업은 원가 비교에서 제외하고 전체 요금과 다른 업종의 부담에 포함합니다. 절대 금액과 변화폭은 반올림 전 값으로 계산합니다.</p>
+   </details>
   </section>
  </div>
  <section class="box b47Methods">
   <h3>계산 범위와 해석</h3>
   <p class="caption" id="b47Coverage"></p>
-  <p class="caption">전력량요금만 계산합니다. 기본요금·기후환경요금·연료비조정요금·세금·기금 등은 제외하므로 실제 청구액이나 업종의 경제적 피해를 뜻하지 않습니다. 수요 이전과 사용량 변화는 가정하지 않습니다.</p>
+  <p class="caption">인상액과 목표 인상률은 전력량요금 기준입니다. 사용량과 사용 시간은 고정합니다. 3번은 계약종별 전력량요금 비중을 이용해 전체 전력비와 제조원가에 미치는 영향을 추정합니다. 세금과 기금을 포함한 실제 청구액과는 차이가 있습니다.</p>
   <details><summary>사용량 적용 방법과 산식 보기</summary>
    <p>한국표준산업분류 제10차 대분류로 합산합니다. 제조업은 자료가 있는 중분류(C10~C34)를 코드순으로 함께 표시합니다. 제조업으로만 기재된 사용량은 임의로 나누지 않고, 중분류 자료와 섞여 있으면 ‘제조업 중분류 미상’으로 구분합니다. 제조업 합계와 전체 합계는 세부 행을 중복해 더하지 않습니다. 첨부된 각 시행표는 다음 개정 전까지 유지하고, 직전표와 개정표를 선택 연도의 동일한 월별·시간별 관측량에 각각 적용합니다. 개정일 이전의 사용량도 비교에 포함하므로 시행 이후 실제 납부액과는 차이가 있습니다. 없는 달은 채우지 않고 일부 시간대가 빠진 달도 관측분은 포함합니다.</p>
    <p>전력량요금은 구간별 사용량과 요금표 단가를 곱한 합계입니다. 증감률은 추가 부담액을 개정 전 전력량요금으로 나눈 비율이며, 단가 증감은 추가 부담액을 사용량으로 나눈 값입니다. 전체 증감률은 업종별 요금 총합으로 계산합니다. 서로 다른 사용량 연도를 비교할 때는 업종·계약 구성도 달라질 수 있습니다.</p>
@@ -1390,7 +1602,7 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
 <div class="fxSub"><div class="row"><h3 id="fxYearTitle"></h3></div><p class="caption" id="fxYearHint"></p><div id="fxYearDates" class="fxDates"></div></div></section>
 <section class="box fxRef" id="fxAtlas" aria-labelledby="fxAnnualTitle">
  <div class="row">
-  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v54</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
+  <div><p class="fxKicker">계약종별 전체 단가 <span class="srVersion">v56</span></p><h2 id="fxAnnualTitle">같은 조건의 요금, 연도별로 비교하기</h2></div>
   <label>계약종<select id="fxRefCat" aria-label="연도별 요금 비교 계약종"></select></label>
  </div>
  <div id="fxSnapshot">
@@ -1408,7 +1620,7 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
 <div id="gapPane" hidden>
 <section class="box fxRef" aria-labelledby="gapTitle">
  <div class="row">
-  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v54</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
+  <div><p class="fxKicker">계시별 전력량요금 <span class="srVersion">v56</span></p><h2 id="gapTitle">연도별 계절 간 차등률</h2></div>
   <button type="button" id="gapExport" class="noprint">차등률 CSV 저장</button>
  </div>
  <p class="caption" id="gapFormula"></p>
@@ -7088,7 +7300,7 @@ const costShare54=(()=>{
   a.href=u;a.download='산업별_전력비비중_'+source.size[size()]+'_'+source.metric[base()]+'_2016-2025.csv';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)
  }
- return {setup,render,state}
+ return {setup,render,state,raw:()=>source}
 })();
 
 function rnSwitch(which,draw=true){
@@ -7117,7 +7329,7 @@ const burden47=(()=>{
  const defaults={Scope:'industrial',Year:'',Choice:'1',Kind:'1',Metric:'pct',Event:'13',Range:'hikes',Base:'16',Sector:'',Goal:'5',Cap:'20',Axis:'band',Strength:'100',OneType:'pct'};
  const initial=()=>({...defaults,view:'past',mode:'auto',manual:{},fixed:{},one:-1,expandC:true,targets:null,equal:false,objective:'total'});
  let st=initial(),pending=null,loaded=null,demo=null,cacheKey='',hist=new Map(),sim=null,events=[],modelByYear=new Map();
- const read=()=>({hist,sim});
+ const read=()=>({hist,sim,protection:protect55.read()});
  const planNames=['선택Ⅰ','선택Ⅱ','선택Ⅲ'];
  const headings={pct:'전력량요금 증감률',unit:'단가 증감',delta:'추가 부담액'};
  const close=(v,w)=>Math.abs(v-w)<=Math.max(1,Math.abs(v),Math.abs(w))*1e-10;
@@ -7479,8 +7691,8 @@ const burden47=(()=>{
    full21=next;chain21(full21);
    hist=new Map(events.map(i=>[i,full21.get(i)]))
   }
-  show('Demo',sample);show('Past',past);show('Next',!past);show('MetricLabel',past);show('RangeLabel',past);show('BaseLabel',!past);
-  get('History').setAttribute('aria-pressed',past);get('Sim').setAttribute('aria-pressed',!past);
+  show('Demo',sample);show('Past',past);show('Next',st.view==='next');$('b55Page').hidden=st.view!=='protect';show('MetricLabel',past);show('RangeLabel',past);show('BaseLabel',!past);
+  get('History').setAttribute('aria-pressed',past);get('Sim').setAttribute('aria-pressed',st.view==='next');$('b55Open').setAttribute('aria-pressed',st.view==='protect');
  }
 
 
@@ -8059,6 +8271,7 @@ const burden47=(()=>{
   for(const r of [...displayed,t])annotate(add([r.code?industryCell(r.code,subs,()=>toggleTarget(r.code,'Compare')):'전체',amt(r.base,false),amt(r.base*goal/100),amt(r.delta),bar(r.pct,max,pct(r.pct),r.diff>0?'warm':'cool'),point(r.pct-goal),amt(r.diff),unit(r.unit)],s.codes.includes(r.code)?'b47Chosen':r===t?'b47All':''),r.code)
  }
  function simulate(editing){
+  $('b55Undo').hidden=!protect55.undoable();
   const s=sim=make(+st.Year,+st.Base),manual=st.mode==='manual',single=st.mode==='one';
   const valid=!s.error&&!s.invalid;
   $('b51Optimization').hidden=s.equal;
@@ -8094,7 +8307,544 @@ const burden47=(()=>{
  }
 
 
+// x = goal + u - d, u,d >= 0. The uniform tariff is a feasible starting point.
+// Rates and bounds are percentage points, weights are fractions, sum(weights)=1.
+function solve55(weights,benefit,goal,cap,restrictions){
+ const n=weights.length,same=weights.map(()=>goal),eps=1e-8;
+ const dot=(a,x)=>a.reduce((s,v,j)=>s+v*x[j],0);
+ if(!n||goal<0||goal>cap||!Number.isFinite(cap+goal)||Math.abs(dot(weights,same)-goal)>1e-7)return null;
+ if(!goal||goal===cap||n===1)return same;
+ const m=restrictions.length+2+2*n,k=2*n,rhs=k+m;
+ const tab=Array.from({length:m+1},()=>new Float64Array(rhs+1)),basis=[];
+ let index=0;
+ function push(a,b){
+  const row=tab[index],scale=Math.max(...a.map(Math.abs))||1;
+  for(let j=0;j<n;j++){row[j]=a[j]/scale;row[n+j]=-row[j]}
+  row[rhs]=Math.max(0,(b-dot(a,same))/scale);
+  row[k+index]=1;basis.push(k+index);index++
+ }
+ push(weights,goal);push(weights.map(t=>-t),-goal);
+ for(const {a,b} of restrictions){
+  if(dot(a,same)>b+1e-7)return null;
+  push(a,b)
+ }
+ for(let j=0;j<k;j++){
+  const row=tab[index];row[j]=1;row[rhs]=j<n?cap-goal:goal;
+  row[k+index]=1;basis.push(k+index);index++
+ }
+ const obj=tab[m],scale=Math.max(...benefit.map(Math.abs))||1;
+ for(let j=0;j<n;j++){obj[j]=benefit[j]/scale;obj[n+j]=-obj[j]}
+ // Bland's pivots keep tied and duplicate industry profiles deterministic.
+ for(let iter=0;iter<12000;iter++){
+  let enter=0;while(enter<rhs&&obj[enter]>=-eps)enter++;
+  if(enter===rhs){
+   const x=same.slice();
+   for(let i=0;i<m;i++)if(basis[i]<k)x[basis[i]%n]+=(basis[i]<n?1:-1)*tab[i][rhs];
+   for(let j=0;j<n;j++){
+    if(!Number.isFinite(x[j])||x[j]<-1e-7||x[j]>cap+1e-7)return null;
+    x[j]=Math.max(0,Math.min(x[j],cap));
+    if(Math.abs(x[j]-goal)<1e-10)x[j]=goal
+   }
+   if(Math.abs(dot(x,weights)-goal)>1e-8||restrictions.some(({a,b})=>dot(a,x)>b+1e-7))return null;
+   const gain=dot(benefit,same)-dot(benefit,x);
+   if(!Number.isFinite(gain)||Math.abs(gain/scale-obj[rhs])>1e-6||gain/scale< -1e-7)return null;
+   return gain/scale<=1e-10?same:x
+  }
+  let leave=-1,low=Infinity;
+  for(let i=0;i<m;i++){
+   const row=tab[i];if(row[enter]<=eps)continue;
+   const candidate=Math.max(0,row[rhs])/row[enter];
+   if(candidate<low-1e-12||Math.abs(candidate-low)<=1e-12&&(leave<0||basis[i]<basis[leave])){low=candidate;leave=i}
+  }
+  if(leave<0)return null;
+  const pivot=tab[leave],p=pivot[enter];basis[leave]=enter;
+  for(let j=0;j<=rhs;j++)pivot[j]/=p;
+  pivot[enter]=1;
+  for(let i=0;i<=m;i++)if(i!==leave){
+   const row=tab[i],mult=row[enter];if(!mult)continue;
+   for(let j=0;j<=rhs;j++)row[j]-=mult*pivot[j];
+   row[enter]=0
+  }
+ }
+ return null
+}
+
+// The current tariff ledger is reused without changing the tab 2 plan.
+const protect55=(()=>{
+ const $p=k=>$('b55'+k),set=(k,t)=>$p(k).textContent=t;
+ const axes=['band','season','time','contract','cross'];
+ const axisName=k=>Array.from(get('Axis').options).find(o=>o.value===k)?.textContent;
+ const fields=['Period','Rule','Cut','Goal','Cap','Spread','Axis'];
+ const fresh=()=>({Period:'2025',Rule:'mean',Cut:'3',Goal:'5',Cap:'20',Spread:'2',Axis:'band',chosen:null});
+ const status=()=>st.protect||(st.protect={...fresh(),Goal:st.Goal,Cap:st.Cap,Axis:st.Axis});
+ const total=(list,fn)=>list.reduce((z,x)=>z+fn(x),0);
+ const avg=(list,fn)=>list.length?total(list,fn)/list.length:null;
+ const percent=(v,d=2)=>Number.isFinite(v)?num(v,d)+'%':'—';
+ const effect=v=>!Number.isFinite(v)?'—':v>0&&v<.0005?'<0.001%':percent(v,3);
+ const gap=(v,d=3)=>!Number.isFinite(v)?'—':Math.abs(v)>1e-10&&Math.abs(v)<.5/10**d?(v<0?'−':'+')+'<'+num(1/10**d,d)+'%p':num(v,d,true)+'%p';
+ const negative=x=>x< -1e-8,positive=x=>x>1e-8;
+ const fmtGap=(row,j,val)=>{if(negative(val)||positive(val))row.cells[j].classList.add(negative(val)?'b55Down':'b55Up')};
+ const tag=(r,n)=>{r.dataset.industry=n.code;return r};
+ let result=null,undo=null;
+ function copy(pref){
+  if(!pref)return null;
+  const s=fresh();for(const k of fields)if(typeof pref[k]==='string'&&pref[k].length<48)s[k]=pref[k];
+  if(!axes.includes(s.Axis))s.Axis='band';
+  if(!['mean','custom','top'].includes(s.Rule))s.Rule='mean';
+  if(!['recent',...costYears()].includes(s.Period))s.Period='2025';
+  if(Array.isArray(pref.chosen))s.chosen=[...new Set(pref.chosen.filter(k=>manufacturing.has(k)))];
+  return s
+ }
+ function costYears(){return Array.from({length:10},(_,j)=>String(2025-j))}
+ function periodLabel(s){return s.Period==='recent'?'2023~2025년 합산':s.Period+'년'}
+ function basis(s){
+  const src=costShare54.raw(),indices=s.Period==='recent'?[7,8,9]:[src.years.indexOf(+s.Period)];
+  const getShare=r=>{
+   const a=r?.series?.A;
+   if(!a||!indices.every(j=>Number.isFinite(a['313020'][j])&&a['350000'][j]>0))return null;
+   return ratio(total(indices,j=>a['313020'][j]),total(indices,j=>a['350000'][j]))
+  };
+  const whole=getShare(src.sectors.find(x=>x.code==='C'));
+  const list=src.sectors.filter(x=>/^C\d{2}$/.test(x.code)).map(x=>({code:x.code,name:x.name,share:getShare(x)}))
+    .filter(r=>Number.isFinite(r.share)).sort((a,b)=>b.share-a.share||a.code.localeCompare(b.code));
+  const cut=s.Rule==='custom'?Number(s.Cut):s.Rule==='top'?list[4]?.share:whole;
+  const rule=s.Rule==='top'?'전체 중분류 상위 5개':s.Rule==='mean'?'제조업 전체 '+percent(whole,3)+' 이상':'비중 '+percent(cut,3)+' 이상';
+  return {whole,list,cut,rule}
+ }
+ // These estimates describe the 2025 national sales mix only. The AMI
+ // tariff choice, year, applicable discounts and effective rates remain independent.
+ const statistics=[{"name":"산업용(갑)","kw":196130874,"kwh":28264766763,"revenue":4814303270396,"base":1270114694130},{"name":"산업용(을) 고압A","kw":360978747,"kwh":109169706213,"revenue":20492547016445,"base":3003343175040},{"name":"산업용(을) 고압B","kw":259030255,"kwh":124292219871,"revenue":22299353947799,"base":1911643281900},{"name":"산업용(을) 고압C","kw":50408648,"kwh":18494687535,"revenue":3365005541070,"base":379073032960},{"name":"일반용(갑)","kw":556160930,"kwh":68900834855,"revenue":11980863967701,"base":3616242611720},{"name":"일반용(을) 고압A","kw":259295289,"kwh":62810485555,"revenue":10826588892070,"base":2157336804480},{"name":"일반용(을) 고압B","kw":10654796,"kwh":4688964152,"revenue":721850368573,"base":78632394480},{"name":"교육용(갑)","kw":51194849,"kwh":5468745257,"revenue":806673868595,"base":320526810350},{"name":"교육용(을) 고압A","kw":13815825,"kwh":4019914213,"revenue":555765512838,"base":96434458500},{"name":"교육용(을) 고압B","kw":680620,"kwh":322657282,"revenue":39740174336,"base":4750727600},{"name":"농사용(갑)","kw":15963464,"kwh":1143543985,"revenue":76438484930,"base":5746847040},{"name":"농사용(을) 저압","kw":160686759,"kwh":11808203171,"revenue":1095249553868,"base":184789772850},{"name":"농사용(을) 고압A","kw":35969174,"kwh":8571259183,"revenue":734072108832,"base":43522700540},{"name":"농사용(을) 고압B","kw":180,"kwh":12896,"revenue":1263155,"base":217800}].map(x=>{
+  const other=x.kwh*(9+5),energy=x.revenue-x.base-other;
+  return {...x,energy,other,fraction:energy/x.revenue}
+ });
+ const byContract=new Map(statistics.map(x=>[x.name,x]));
+ const groupOf=name=>name.replace(/\(갑\).*$/,'(갑)');
+ function addBills(v,index){
+  // Sum billed energy charges first, then gross up each contract separately.
+  const missing=new Set();
+  for(const p of v.pieces){
+   if(!(p.cost>0))continue;
+   const r=index.get(p.division||p.code),stat=byContract.get(groupOf(p.contract));
+   if(!r||!stat||!(stat.fraction>0&&stat.fraction<=1)){missing.add(p.contract);continue}
+   if(!r.contracts.has(p.contract))r.contracts.set(p.contract,{name:p.contract,group:stat.name,fraction:stat.fraction,base:0,q:0});
+   const c=r.contracts.get(p.contract);c.base+=p.cost;c.q+=p.q
+  }
+  if(missing.size)return '2025년 판매실적과 연결되지 않은 계약종이 있습니다. 계약종 범위를 확인하세요. ('+[...missing].join(', ')+')';
+  for(const r of index.values()){
+   const items=[...r.contracts.values()];
+   for(const c of items)c.bill=c.base/c.fraction;
+   r.bill=total(items,c=>c.bill);
+   if(!close(total(items,c=>c.base),r.base)||!(r.bill>0&&Number.isFinite(r.bill)))return '계약종별 요금 합계를 검증할 수 없습니다. 요금제 적용 내역을 확인하세요.';
+   r.portion=ratio(r.base,r.bill)
+  }
+  return ''
+ }
+ // All rates below are in percentage points. Only the incremental energy
+ // charge enters the numerator. The pre-increase total bill stays fixed.
+ const billChange=(r,rate)=>rate*r.base/r.bill;
+ const costChange=(r,rate)=>r.share===null?null:billChange(r,rate)*r.share/100;
+ function prepare(v,s){
+  const data=basis(s),goal=Number(s.Goal),cap=Number(s.Cap),spread=Number(s.Spread);
+  const valid=k=>s[k]!==''&&Number.isFinite(+s[k])&&+s[k]>=0&&+s[k]<=100;
+  const cutOk=s.Rule!=='custom'||valid('Cut');
+  // Only leaf rows enter the accounting identity. Unmatched & unknown groups stay in the revenue base.
+  const ref=new Map(data.list.map(r=>[r.code,r]));
+  const leaf=[...v.divisions.values(),...[...v.rows.values()].filter(x=>x.code!=='C')].filter(x=>x.base>0).map(r=>({
+   code:r.code,base:r.base,q:r.q,contracts:new Map(),share:ref.get(r.code)?.share??null
+  }));
+  const index=new Map(leaf.map(r=>[r.code,r]));
+  const billIssue=addBills(v,index);
+  const auto=data.list.filter((r,j)=>cutOk&&(s.Rule==='top'?j<5:r.share>=data.cut));
+  const autoKeys=new Set(auto.map(r=>r.code));
+  const targetKeys=s.chosen===null?autoKeys:new Set(s.chosen);
+  const matched=data.list.filter(r=>index.has(r.code));
+  for(const r of leaf)r.target=r.share!==null&&targetKeys.has(r.code);
+  const members=matched.map(r=>index.get(r.code)).filter(r=>r.target);
+  const other=leaf.filter(r=>!r.target),targetBase=total(members,r=>r.base);
+  const issue=!cutOk?'최소 비중을 0~100%로 입력하세요.':
+   !['Goal','Cap','Spread'].every(valid)?'목표 인상률, 구간별 상한, 추가 허용폭을 모두 0~100 사이로 입력하세요.':
+   goal>cap?'구간별 인상 상한이 전체 목표보다 낮습니다. 상한을 높이거나 목표를 낮춰 주세요.':
+   !leaf.length?message(v.y):billIssue?billIssue:
+   !matched.length?'전력비 비중과 연결되는 제조업 중분류가 없습니다. 계약종 범위를 바꾸거나 제조업 중분류가 포함된 사용량 파일을 추가하세요.':
+   !members.length?(s.chosen===null?'기준을 충족하면서 사용량도 있는 업종이 없습니다. 선정 기준을 바꾸거나 대상 업종을 직접 선택하세요.':'현재 조건에서 선택한 업종의 사용량을 찾을 수 없습니다. 대상 업종을 선택하거나 자동 선정으로 복원하세요.'):'';
+  return {...data,cutOk,goal,cap,spread,limit:Math.min(goal+spread,cap),leaf,index,matched,auto,autoKeys,members,other,targetBase,issue,v,s}
+ }
+ // A price ladder is imposed for each observed TOU plan and season. An unobserved
+ // band has no decision variable and its listed price is left unchanged.
+ function priceBounds(d,axis,idx,rules){
+  const seen=new Set(),n=idx.size;
+  for(const p of d.v.pieces){
+   if(p.band<0)continue;
+   const id=p.plan+'|'+p.season;if(seen.has(id))continue;seen.add(id);
+   let prev;
+   for(let band=0;band<3;band++){
+    const rate=snapshots[d.v.i][rateKeys[p.plan][band*3+p.season].id],j=idx.get(bucket({...p,band},axis));
+    if(prev&&prev.j!==j){
+     const a=Array(n).fill(0);
+     if(prev.j!==undefined)a[prev.j]=prev.rate/rate;
+     if(j!==undefined)a[j]=-1;
+     // For ordinary profiles all three blocks are represented. Where a block is missing,
+     // do not assume a made-up price for it or present an unverified price order as feasible.
+     rules.push({a,b:100*(1-prev.rate/rate)})
+    }
+    prev={rate,j}
+   }
+  }
+ }
+ function solve(d,axis){
+  const {members,leaf,v,goal,cap,limit,targetBase}=d;
+  const groups=new Map(),bands=x=>x<0?3:x;
+  for(const p of v.pieces){
+   const key=bucket(p,axis),code=p.division||p.code;
+   if(!groups.has(key))groups.set(key,{key,band:p.band,season:p.season,base:0,q:0,e:0,focus:0,costs:new Map()});
+   const g=groups.get(key);
+   g.base+=p.cost;g.q+=p.q;g.e+=p.e;
+   g.costs.set(code,(g.costs.get(code)||0)+p.cost);
+   if(d.index.get(code)?.target)g.focus+=p.cost
+  }
+  const blocks=[...groups.values()].filter(g=>g.base>0).sort((x,y)=>{
+   if(axis==='band')return bands(x.band)-bands(y.band);
+   if(axis==='season'||axis==='time')return bands(x.season)-bands(y.season)||bands(x.band)-bands(y.band);
+   if(axis==='cross')return x.key.split(' · ')[0].localeCompare(y.key.split(' · ')[0],'ko')||bands(x.band)-bands(y.band);
+   return x.key.localeCompare(y.key,'ko')
+  });
+  const idx=new Map(blocks.map((g,j)=>[g.key,j])),weights=blocks.map(b=>b.base/v.total.base);
+  const profiles=leaf.map(r=>blocks.map(b=>(b.costs.get(r.code)||0)/r.base));
+  // Mean change in manufacturing cost per percentage point of each block.
+  // Revenue, order and ceilings still apply to energy charges only.
+  const benefit=blocks.map(b=>avg(members,r=>(b.costs.get(r.code)||0)/r.bill*r.share/100));
+  const rules=leaf.map((r,i)=>({a:profiles[i],b:r.target?goal:limit}));
+  priceBounds(d,axis,idx,rules);
+  const rates=solve55(weights,benefit,goal,cap,rules);
+  if(!rates||inverted(v.pieces,v.i,p=>p.rate*(rates[idx.get(bucket(p,axis))]||0)/100))return null;
+  for(let j=0;j<blocks.length;j++){
+   const b=blocks[j];b.pct=rates[j];b.delta=b.base*b.pct/100;
+   b.weight=100*weights[j];b.targetWeight=ratio(b.focus,targetBase)
+  }
+  const rows=leaf.map((r,i)=>{
+   const increase=total(blocks,b=>(b.costs.get(r.code)||0)*b.pct/100);
+   const raw=ratio(increase,r.base),rate=Math.abs(raw-goal)<1e-9?goal:raw;
+   const before=costChange(r,goal),after=costChange(r,rate);
+   return {...r,rate,billRate:billChange(r,rate),add:r.base*rate/100,diff:r.base*(rate-goal)/100,before,after,change:before===null?null:after-before}
+  });
+  const targets=rows.filter(r=>r.target).sort((a,b)=>b.share-a.share);
+  const others=rows.filter(r=>!r.target).sort((a,b)=>b.rate-a.rate||a.code.localeCompare(b.code));
+  const delta=total(blocks,b=>b.delta),achieved=ratio(delta,v.total.base);
+  const diff=total(targets,r=>r.diff),first=avg(targets,r=>r.before),final=avg(targets,r=>r.after);
+  if(!Number.isFinite(delta+final)||Math.abs(achieved-goal)>1e-7||Math.abs(ratio(total(rows,r=>r.add),v.total.base)-goal)>1e-7||
+    targets.some(r=>r.rate>goal+1e-7)||others.some(r=>r.rate>limit+1e-7))return null;
+  return {axis,blocks,targets,others,first,final,delta,diff,achieved,relief:first-final,targetRate:ratio(total(targets,r=>r.add),targetBase)}
+ }
+ function controls(d){
+  const {s,list,index,matched,auto,members,goal,limit,cutOk}=d;
+  for(const k of fields)if($p(k).value!==s[k])$p(k).value=s[k];
+  $p('CutLabel').hidden=s.Rule!=='custom';
+  const custom=Array.isArray(s.chosen);
+  const linked=!!(sim&&!sim.error&&!sim.invalid&&sim.y===d.v.y&&sim.i===d.v.i&&Math.abs(sim.total.pct-sim.goal)>1e-6&&Math.abs(sim.total.pct-d.goal)<1e-6);
+  const count=custom?s.chosen.length:auto.length;
+  const basisBox=$56('Basis');
+  basisBox.replaceChildren(el('strong','전력비 중 전력량요금 비중 · 2025년 추정'));
+  for(const x of statistics){
+   if(st.Scope!=='all'&&!x.name.startsWith(cats[st.Scope]))continue;
+   if(st.Scope==='all'&&!d.v.pieces.some(p=>groupOf(p.contract)===x.name))continue;
+   const n=el('span',st.Scope==='all'?x.name:x.name.slice(cats[st.Scope].length));n.append(el('b',percent(100*x.fraction)));basisBox.append(n)
+  }
+  set('Guard',d.issue&&(![goal,limit].every(Number.isFinite)||s.Cap===''||s.Goal===''||s.Spread===''||goal>d.cap)?'목표와 상한은 전력량요금 기준입니다.':
+   '전력량요금 인상률 상한은 대상 업종 '+percent(goal)+', 그 외 업종 '+percent(limit)+'입니다. '+(linked?'2번 직접 조정안과 같은 금액으로 비교하기 위해 2번의 실제 인상률을 목표로 사용했습니다.':'전체 인상률은 선택 범위의 전력량요금 합계로 계산합니다.'));
+  set('Count',(custom?'직접 선정':cutOk?d.rule:'기준 재입력')+' · 대상 '+members.length+'개 업종');
+  const names=$p('Names');names.replaceChildren();
+  for(const r of members){
+   const n=el('span',short(r.code));n.append(el('b',percent(r.share)));names.append(n)
+  }
+  const matchNote=count>members.length?' · 선정 기준에 해당하나 적용할 사용량이 없는 업종 '+(count-members.length)+'개':'';
+  set('Match',periodLabel(s)+' 제조업 중분류 '+list.length+'개 중 '+matched.length+'개 연결'+matchNote+' · 연결 내역 보기');
+  const match=grid('M55',['한국은행 중분류','전력비 비중','AMI 기준 전력량요금','적용 여부'],'제조업 중분류별 연결 내역');
+  for(const r of list){
+   const m=index.get(r.code);
+   tag(match([r.name,percent(r.share,3),m?amt(m.base,false):'—',m?m.target?'대상':'그 외':(custom?s.chosen.includes(r.code):d.autoKeys.has(r.code))?'선정 · 사용량 없음':'사용량 없음'],m?.target?'b47Chosen':''),r)
+  }
+  const choices=$p('Choices'),active=document.activeElement?.dataset?.choice;
+  choices.replaceChildren();
+  for(const r of matched){
+   const b=button('',()=>{
+    const codes=s.chosen===null?members.map(x=>x.code):s.chosen;
+    s.chosen=codes.includes(r.code)?codes.filter(c=>c!==r.code):[...codes,r.code];draw()
+   });
+   b.dataset.choice=r.code;b.setAttribute('aria-pressed',index.get(r.code).target);
+   b.append(el('span',r.name),el('b',percent(r.share)));choices.append(b);
+   if(active===r.code)b.focus({preventScroll:true})
+  }
+  $p('Auto').disabled=!custom
+ }
+ function prettyBand(b,d){
+  const o=el('div',undefined,'b55Band'),track=el('i'),fill=el('b');
+  track.style.setProperty('--pct',(d.cap?100*d.goal/d.cap:0)+'%');
+  fill.style.width=(d.cap?100*b.pct/d.cap:0)+'%';
+  track.setAttribute('aria-hidden','true');track.append(fill);
+  o.append(track,el('span',percent(b.pct,2)));return o
+ }
+ function showPlans(d){
+  const a=d.plan,axis=a.axis,rest=a.others,worst=rest[0],improved=a.targets.filter(r=>negative(r.rate-d.goal)).length;
+  const before=d.goal*d.targetBase/100,after=total(a.targets,r=>r.add);
+  set('Meta',(sample?'가상 사용량':'AMI 사용량')+' '+d.v.y+'년 · 원가 '+periodLabel(d.s)+' · 기업 규모 종합');
+  $p('Cards').replaceChildren(
+   card('전체 전력량요금 인상률',pct(a.achieved),'두 안의 추가 요금 각 '+amt(a.delta,false)),
+   card('대상 평균 제조원가 상승률 추정',effect(a.first)+' → '+effect(a.final),'일괄안 대비 '+gap(-a.relief),a.relief>1e-10?'cool':''),
+   card('대상 추가 요금 차이 · 일괄안 대비',amt(a.diff),amt(before,false)+' → '+amt(after,false),a.diff<-.5?'cool':'')
+  );
+  const ordered=[...a.blocks].sort((l,r)=>r.pct-l.pct),up=ordered.filter(g=>positive(g.pct-d.goal)),down=ordered.filter(g=>negative(g.pct-d.goal)).reverse();
+  const sum=$p('Summary');sum.replaceChildren();
+  const caption=bs=>bs[0].key+' '+percent(bs[0].pct)+(bs.length>1?' 외 '+(bs.length-1)+'개 구간':'');
+  if(up.length&&down.length){
+   sum.append('일괄안보다 인상률이 낮은 구간은 ',el('b',caption(down)),', 높은 구간은 ',el('b',caption(up)),'입니다. 대상 '+a.targets.length+'개 중 '+improved+'개 업종의 부담이 줄어듭니다.')
+  }else sum.append('이 조건에서는 일괄 인상보다 대상 업종의 평균 부담을 줄일 여지가 없습니다. '+(!d.goal?'목표 인상률이 0%입니다.':d.cap===d.goal?'상한과 목표가 같습니다.':!d.spread?'다른 업종의 추가 허용폭이 0%p입니다.':!rest.length?'모든 업종이 대상입니다.':'다른 조정 단위의 결과도 비교해 보세요.'));
+  if(worst&&positive(worst.rate-d.goal)){
+   const n=rest.filter(r=>close(r.rate,worst.rate)).length;
+   sum.append(' 다른 업종 중 전력량요금 최고 인상률은 '+percent(worst.rate)+'('+short(worst.code)+(n>1?' 외 '+(n-1)+'개 업종':'')+')입니다.')
+  }
+  const title=axisName(axis);
+  set('PlanTitle',title+' 최적 인상안');
+  const add=grid('P55',['조정 구간','전체 요금 구성비','대상 요금 구성비','제안 인상률','일괄안 대비','평균 인상폭 (원/kWh)','추가 요금'],'구간별 요금 조정안');
+  for(const b of a.blocks){
+   const row=add([b.key,percent(b.weight,1),percent(b.targetWeight,1),prettyBand(b,d),gap(b.pct-d.goal,2),num(b.delta/b.e,2),amt(b.delta)]);
+   fmtGap(row,4,b.pct-d.goal)
+  }
+  set('PlanNote','막대의 세로선은 일괄 '+percent(d.goal)+'입니다. 구성비는 인상 전 각 집단의 전력량요금 중 해당 구간의 비중입니다. 평균 인상폭은 할인 반영 사용량 기준입니다. 2번으로 보내면 현재 안을 직접 조정할 수 있고, 이전 설정으로 복원할 수 있습니다.');
+  const alt=grid('A55',['요금 조정 단위','대상 평균 원가 상승률','일괄안 대비','대상 추가 요금 차이','다른 업종 최고 인상률'],'같은 목표 아래 조정 단위별 비교');
+  const n=d.plans;
+  for(const k of axes){
+   const t=n[k],btn=button(axisName(k)+(k===axis?' · 선택':''),()=>{d.s.Axis=k;draw();$p('PlanTitle').scrollIntoView?.({block:'center'})});
+   btn.disabled=!t;
+   const values=t?[effect(t.final),gap(-t.relief),amt(t.diff),percent(t.others[0]?.rate)]:['조건 검증 불가','—','—','—'];
+   alt([btn,...values],axis===k?'b47All':'')
+  }
+ }
+ function reference(d){
+  if(!sim||sim.error||sim.invalid||sim.y!==d.v.y||sim.i!==d.v.i||!close(sim.total.base,d.v.total.base))return null;
+  if(d.leaf.some(r=>!rowOf(sim,r.code)||!close(rowOf(sim,r.code).base,r.base)))return null;
+  if(Math.abs(sim.total.pct-d.goal)>1e-6)return null;
+  return sim
+ }
+ // Changing the table view never changes the recommendation.
+ let scenario='plan',expanded='';
+ const $56=k=>$('b56'+k);
+ const viewLabels={plan:'최적안',uniform:'일괄안',ref:'2번 인상안'};
+ function showStatistics(){
+  const basis=grid('S56',['계약종','판매수입','추정 기본요금','기후환경·연료비조정','추정 전력량요금','전력량요금 비중'],'2025년 한전 계약종별 판매실적을 이용한 전력량요금 비중 추정');
+  for(const x of statistics){
+   if(st.Scope!=='all'&&!x.name.startsWith(cats[st.Scope]))continue;
+   const money=n=>Math.abs(n)>=1e12?num(n/1e12,3)+'조 원':amt(n,false);
+   basis([x.name,money(x.revenue),money(x.base),money(x.other),money(x.energy),percent(x.fraction*100)])
+  }
+ }
+ function contractDeltas(d){
+  const changes=new Map(d.plan.blocks.map(b=>[b.key,b.pct]));
+  for(const r of d.leaf)for(const x of r.contracts.values()){x.add=0;x.ref=d.ref?0:null}
+  for(const p of d.v.pieces){
+   const x=d.index.get(p.division||p.code)?.contracts.get(p.contract);
+   if(x)x.add+=p.cost*changes.get(bucket(p,d.plan.axis))/100
+  }
+  if(d.ref)for(const p of d.ref.pieces){
+   const x=d.index.get(p.division||p.code)?.contracts.get(p.contract);
+   if(x)x.ref+=p.extra
+  }
+ }
+ function changeIn(r,d,view){
+  const rate=view==='ref'?rowOf(d.ref,r.code).pct:view==='uniform'?d.goal:r.rate;
+  return {rate,billRate:billChange(r,rate),impact:costChange(r,rate),added:r.base*rate/100}
+ }
+ function breakdown(r,d,m){
+  const box=el('div',undefined,'b56Detail'),head=el('div',undefined,'b56Line b56Legend');
+  box.id='b56Detail-'+r.code;
+  const put=(node,cells)=>{for(const t of cells)node.append(el('span',t));box.append(node)};
+  put(head,['계약종','전력량요금 비중','기준 전력량요금','추정 전체 전력비',viewLabels[scenario]+' 추가액']);
+  for(const c of [...r.contracts.values()].sort((a,b)=>b.base-a.base)){
+   const extra=scenario==='uniform'?c.base*d.goal/100:scenario==='ref'?c.ref:c.add;
+   put(el('div',undefined,'b56Line'),[c.name,percent(c.fraction*100),amt(c.base,false),amt(c.bill,false),amt(extra)])
+  }
+  put(el('div',undefined,'b56Line b56Total'),['업종 합계',percent(r.portion),amt(r.base,false),amt(r.bill,false),amt(m.added)]);
+  box.append(el('div','계약종별 기준 전력량요금을 각 비중으로 나눈 뒤 합산했습니다. 추가액을 이 합계로 나누면 전체 전력비 상승률은 '+percent(m.billRate)+'입니다.','b56Explain'));
+  return box
+ }
+ function overview(d){
+  if(!d.ref&&scenario==='ref')scenario='plan';
+  for(const b of $56('Compare').querySelectorAll('button')){
+   b.hidden=b.dataset.scenario==='ref'&&!d.ref;
+   b.setAttribute('aria-pressed',b.dataset.scenario===scenario)
+  }
+  const focus=$56('Focus').checked,sort=$56('Sort').value;
+  const all=[...d.plan.targets,...d.plan.others].filter(r=>r.share!==null&&(!focus||r.target));
+  const rows=all.map(r=>({r,m:changeIn(r,d,scenario)}));
+  rows.sort((a,b)=>(sort==='impact'?b.m.impact-a.m.impact:sort==='code'?0:b.r[sort]-a.r[sort])||a.r.code.localeCompare(b.r.code));
+  const peak=Math.max(0,...rows.map(x=>x.m.impact));
+  const title=viewLabels[scenario]+' · 제조업 중분류 '+rows.length+'개';
+  $56('Caption').textContent=title+'  |  업종명을 누르면 계약종별 산출 내역이 열립니다.';
+  $56('Read').textContent='전체 전력비 상승률은 추가 전력량요금을 인상 전 추정 전력비로 나눈 값입니다. 제조원가 상승률에 2025년 계약종별 비중을 반영했습니다.'+
+   (scenario==='ref'?' 2번 인상안에는 3번의 업종별 상한을 적용하지 않았습니다.':'');
+  const add=grid('I56',['제조업 중분류','제조원가 대비\n전력비 비중','전력비 중\n전력량요금 비중','전력량요금\n인상률','전체 전력비\n상승률','제조원가\n상승률','제조원가 상승률\n일괄안 대비'],title);
+  if(!rows.some(({r})=>r.code===expanded))expanded='';
+  for(const {r,m} of rows){
+   const btn=button('',()=>{
+    expanded=expanded===r.code?'':r.code;
+    overview(d);
+    get('I56').querySelector('tr[data-industry="'+r.code+'"] button')?.focus({preventScroll:true})
+   },'b56Name');
+   btn.setAttribute('aria-expanded',expanded===r.code);
+   btn.append(el('span',label(r.code)));
+   if(r.target)btn.append(el('small','대상'));
+   const diff=m.impact-r.before;
+   const row=tag(add([btn,percent(r.share,3),percent(r.portion),pct(m.rate),pct(m.billRate),
+     bar(m.impact,peak,effect(m.impact)),gap(diff)],r.target?'b47Chosen':''),r);
+   fmtGap(row,6,diff);
+   if(expanded===r.code){
+    const line=el('tr',undefined,'b56Break'),cell=el('td'),box=breakdown(r,d,m);
+    btn.setAttribute('aria-controls',box.id);
+    cell.colSpan=row.cells.length;cell.append(box);line.append(cell);row.after(line)
+   }
+  }
+ }
+ function resetOverview(){
+  scenario='plan';expanded='';$56('Focus').checked=false;$56('Sort').value='share';$56('Source').open=false
+ }
+ function setupOverview(){
+  for(const b of $56('Compare').querySelectorAll('button'))b.onclick=()=>{
+   if(!result?.plan||result.issue)return;
+   scenario=b.dataset.scenario;overview(result)
+  };
+  $56('Focus').onchange=$56('Sort').onchange=()=>{if(result?.plan&&!result.issue)overview(result)}
+ }
+ function showTables(d){
+  const {targets,others}=d.plan,ref=d.ref,goal=d.goal;
+  const n=targets.filter(r=>negative(r.rate-goal)).length;
+  set('Balance','일괄안 대비 완화 '+n+'개 · 동일 '+(targets.length-n)+'개');
+  const refMsg=ref?' 2번은 같은 전체 인상률의 최근 시뮬레이션 결과로, 3번의 업종별 상한은 적용되지 않을 수 있습니다.':sim&&!sim.error&&!sim.invalid&&sim.y===d.v.y&&sim.i===d.v.i?' 2번 안의 전체 인상률이 달라 직접 비교에서 제외했습니다.':'';
+  set('Formula','제조원가 상승률(%) = 제조원가 대비 전력비 비중(%) × 전체 전력비 상승률(%) ÷ 100.'+refMsg);
+  const add=grid('T55',['제조업 중분류','전력비 비중','전체 전력비 상승률','일괄 원가 상승률',...(ref?['2번 원가 상승률']:[]),'최적 원가 상승률','원가 상승률 차이','추가 요금 차이'],'일괄안 대비 대상 업종별 제조원가 상승률 추정');
+  const baseRef=r=>costChange(r,rowOf(ref,r.code).pct);
+  for(const r of targets){
+   const row=tag(add([label(r.code),percent(r.share),pct(r.billRate),effect(r.before),...(ref?[effect(baseRef(r))]:[]),effect(r.after),gap(r.change),amt(r.diff)]),r);
+   fmtGap(row,row.cells.length-2,r.change);fmtGap(row,row.cells.length-1,r.diff)
+  }
+  add(['업종 평균 / 금액 합계',percent(avg(targets,r=>r.share)),pct(avg(targets,r=>r.billRate)),effect(d.plan.first),...(ref?[effect(avg(targets,baseRef))]:[]),effect(d.plan.final),gap(-d.plan.relief),amt(d.plan.diff)],'b47All');
+  const count=others.filter(r=>positive(r.rate-goal)).length;
+  set('Other',others.length+'개 중 '+count+'개 업종 추가 부담');
+  set('Shift',others.length?'일괄안 대비 다른 업종의 추가 요금 차이는 합계 '+amt(total(others,r=>r.diff))+'입니다. 전력량요금 인상률이 높은 순입니다. 원가자료가 없는 업종은 제조원가 대비 전력비 비중과 제조원가 상승률에 ‘—’를 표시합니다.':'현재 분석 범위의 모든 업종이 대상입니다.');
+  if(!others.length){get('O55').replaceChildren();return}
+  const other=grid('O55',['업종','전력비 비중','전력량요금 비중','전력량요금 인상률','일괄안 대비','전체 전력비 상승률','제조원가 상승률','일괄 추가 요금','최적안 추가 요금','추가 요금 차이'],'그 외 업종별 추가 요금 변화');
+  for(const r of others){
+   const row=tag(other([label(r.code),percent(r.share),percent(r.portion),pct(r.rate),gap(r.rate-goal,2),pct(r.billRate),effect(r.after),amt(r.base*goal/100),amt(r.add),amt(r.diff)]),r);
+   fmtGap(row,4,r.rate-goal);fmtGap(row,9,r.diff)
+  }
+ }
+ function draw(){
+  const v=price(+st.Year,+st.Base,true);
+  coverage(v);const d=prepare(v,status());
+  controls(d);
+  if(!d.issue){
+   d.plans=Object.fromEntries(axes.map(axis=>[axis,solve(d,axis)]));d.plan=d.plans[d.s.Axis];
+   if(!d.plan)d.issue='이 조정 단위에서 인상 목표·업종별 상한과 부하별 단가 순서를 함께 검증하지 못했습니다. 다른 조정 단위나 낮은 목표를 선택하세요.'
+  }
+  result=d;
+  $p('Results').hidden=!!d.issue;get('Export').disabled=!!d.issue;$p('Send').disabled=!!d.issue;
+  set('Error',d.issue);$p('Error').hidden=!d.issue;
+  if(d.issue){
+   for(const k of ['P55','T55','O55','A55','I56','S56'])get(k).replaceChildren();
+   $p('Cards').replaceChildren();set('Summary','');return
+  }
+  d.ref=reference(d);contractDeltas(d);showPlans(d);showStatistics();overview(d);showTables(d)
+ }
+ function csv(){
+  const d=result;if(!d?.plan||d.issue)return;
+  const a=d.plan,s=d.s,ref=d.ref;
+  const lines=[
+   ['전력비 비중 높은 업종 대상 분석',source(),sample?'사용량과 인상 영향은 가상 예시':'사용량 고정 · 전력량요금만 인상'],
+   ['계약종 범위',get('Scope').selectedOptions[0].textContent,'사용량 연도',d.v.y,'기준 요금표',revDates[d.v.i],'선택요금 미기재',get('Choice').selectedOptions[0].textContent,'갑 구분 미기재',get('Kind').selectedOptions[0].textContent],
+   ['한국은행 제조원가명세서',periodLabel(s),'종합 · 전력비 ÷ 당기제품제조원가','제조업 전체 비중(%)',d.whole,'대상 선정',s.chosen===null?d.rule:'직접 선정','대상 수',d.members.length],
+   ['전체 목표(%)',d.goal,'구간별 상한(%)',d.cap,'다른 업종 추가 허용폭(%p)',d.spread,'다른 업종 상한(%)',d.limit,'조정 단위',axisName(a.axis)],
+   ['전체 기준 전력량요금(원)',d.v.total.base,'전체 제안 인상률(%)',a.achieved,'일괄 추가 요금(원)',d.v.total.base*d.goal/100,'제안 추가 요금(원)',a.delta],
+   ['대상 평균 원가 상승률(%) · 일괄',a.first,'제안',a.final,'일괄안 대비(%p)',-a.relief,'대상 추가 요금 차이(원)',a.diff],
+   ['계약종별 기준 전력량요금 ÷ 2025년 계약종별 전력량요금 비중을 업종별로 합산해 전체 전력비를 추정. 제조원가 상승률(%) = 제조원가 대비 전력비 비중(%) × 추가액 ÷ 추정 전체 전력비. 제10차·제11차 동일 제조업 중분류 연계.'],
+   [],['조정 구간','기준 요금(원)','전체 요금 구성비(%)','대상 요금 구성비(%)','제안 인상률(%)','일괄안 대비(%p)','평균 인상폭(원/kWh)','추가 요금(원)']
+  ];
+  for(const b of a.blocks)lines.push([b.key,b.base,b.weight,b.targetWeight,b.pct,b.pct-d.goal,b.delta/b.e,b.delta]);
+  lines.push([],['구분','업종 코드','업종','제조원가 대비 전력비 비중(%)','전력비 중 전력량요금 비중(%)','전력량요금 인상률(%)','전체 전력비 상승률(%)','제조원가 상승률(%)','제조원가 상승률 차이(%p)','사용량(kWh)','기준 전력량요금(원)','추정 전체 전력비(원)','전력량요금 인상률 차이(%p)','일괄 추가액(원)','최적안 추가액(원)','추가액 차이(원)','일괄 전력비 상승률(%)','일괄 제조원가 상승률(%)',...(ref?['2번 전력량요금 인상률(%)','2번 전체 전력비 상승률(%)','2번 제조원가 상승률(%)']:[])]);
+  const rows=[...a.targets,...a.others];
+  for(const r of rows){
+   const other=ref?changeIn(r,d,'ref'):null;
+   lines.push([r.target?'대상':'그 외',r.code,short(r.code),r.share,r.portion,r.rate,r.billRate,r.after,r.change,r.q,r.base,r.bill,r.rate-d.goal,r.base*d.goal/100,r.add,r.diff,billChange(r,d.goal),r.before,...(other?[other.rate,other.billRate,other.impact]:[])])
+  }
+  lines.push([],['업종 코드','업종','계약종','판매통계 분류','전력량요금 비중(%)','사용량(kWh)','기준 전력량요금(원)','추정 전체 전력비(원)','일괄 추가액(원)','최적안 추가액(원)',...(ref?['2번 추가액(원)']:[])]);
+  for(const r of rows)for(const c of r.contracts.values())lines.push([r.code,short(r.code),c.name,c.group,100*c.fraction,c.q,c.base,c.bill,c.base*d.goal/100,c.add,...(ref?[c.ref]:[])]);
+  lines.push([],['2025년 한전 계약종별 월별 판매실적 · 기본요금 선택Ⅱ 또는 단일 단가 · 갑은 용도별 합산 · 임시전력 제외 · 역률 및 할인·할증 미분리'],
+   ['계약종','월별 요금적용전력 합(kW·월)','판매량(kWh)','판매수입(원)','추정 기본요금(원)','기후환경요금(원)','연료비조정요금(원)','추정 전력량요금(원)','전력량요금 비중(%)']);
+  for(const x of statistics)if(st.Scope==='all'||x.name.startsWith(cats[st.Scope]))lines.push([x.name,x.kw,x.kwh,x.revenue,x.base,x.kwh*9,x.kwh*5,x.energy,100*x.fraction]);
+  lines.push([],['조정 단위','대상 평균 원가 상승률(%)','일괄안 대비(%p)','대상 추가 요금 차이(원)','다른 업종 최고 인상률(%)']);
+  for(const axis of axes){const x=d.plans[axis];lines.push(x?[axisName(axis),x.final,-x.relief,x.diff,x.others[0]?.rate]:[axisName(axis),'검증 불가'])}
+  lines.push([],['원가자료 코드','원자료 명칭','전력비 비중(%)','선정','사용량 연결']);
+  for(const m of d.list)lines.push([m.code,m.name,m.share,(s.chosen===null?d.autoKeys.has(m.code):s.chosen.includes(m.code))?'대상':'그 외',d.index.has(m.code)?'연결':'사용량 없음']);
+  const txt='\uFEFF'+lines.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const link=el('a'),url=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+  link.href=url;link.download=(sample?'가상예시_':'')+'전력비비중_업종별_인상영향_'+d.v.y+'.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ function send(){
+  const d=result;if(!d?.plan||d.issue)return;
+  undo={Goal:st.Goal,Cap:st.Cap,Axis:st.Axis,mode:st.mode,one:st.one,targets:st.targets?.slice()??null,
+   equal:st.equal,expandC:st.expandC,manual:{...st.manual},fixed:{...st.fixed},objective:st.objective,Strength:st.Strength,OneType:st.OneType,
+   Scope:st.Scope,Choice:st.Choice,Kind:st.Kind,Year:st.Year,Base:st.Base};
+  st.Goal=d.s.Goal;st.Cap=d.s.Cap;st.Axis=d.plan.axis;st.targets=d.members.map(r=>r.code);
+  st.manual=Object.fromEntries(d.plan.blocks.map(b=>[b.key,b.pct]));st.fixed={};
+  st.expandC=true;st.mode='manual';st.one=-1;st.equal=false;
+  st.notice='3번에서 가져온 인상안입니다. 직접 수정한 값에는 3번의 업종별 상한이 자동 적용되지 않습니다. 3번으로 이동하면 같은 전체 인상률에서 원가 영향을 비교할 수 있습니다.';
+  writeState();resetPicker();navigate('next',true);get('PlanSection').scrollIntoView?.({block:'start'})
+ }
+ function load(){
+  const s=status();s.Goal=st.Goal;s.Cap=st.Cap;s.Axis=st.mode==='one'&&!st.equal?'band':st.Axis
+ }
+ function reset(){
+  resetOverview();result=null;undo=null;$p('Undo').hidden=true;
+  $p('Editor').hidden=true;$p('Select').setAttribute('aria-expanded','false');set('Select','대상 업종 변경');
+  $p('Coverage').open=false;$p('Alternatives').open=false
+ }
+ function setup(){
+  setupOverview();
+  for(const t of costYears())option($p('Period'),t,t+'년');
+  option($p('Period'),'recent','2023~2025년 합산');
+  for(const id of axes)option($p('Axis'),id,axisName(id));
+  for(const k of fields){
+   const input=$p(k);
+   const change=()=>{
+    const s=status();if(s[k]===input.value)return;
+    s[k]=input.value;if(['Period','Cut','Rule'].includes(k))s.chosen=null;
+    draw()
+   };
+   input.onchange=change;if(input.tagName==='INPUT')input.oninput=change
+  }
+  $p('Open').onclick=()=>navigate('protect');
+  $p('Inspect').onclick=()=>{
+   load();
+   if(sim&&!sim.error&&!sim.invalid&&Math.abs(sim.total.pct-sim.goal)>1e-6)status().Goal=String(Math.min(sim.cap,Number(sim.total.pct.toFixed(8))));
+   resetOverview();navigate('protect');$p('Open').scrollIntoView?.({block:'start'})
+  };
+  $p('Load').onclick=()=>{load();draw()};
+  $p('Auto').onclick=()=>{status().chosen=null;draw()};
+  $p('Reset').onclick=()=>{st.protect=fresh();resetOverview();draw()};
+  $p('Send').onclick=send;
+  $p('Undo').onclick=()=>{
+   if(!undo)return;
+   Object.assign(st,undo);delete st.notice;undo=null;$p('Undo').hidden=true;
+   writeState();resetPicker();open()
+  };
+  $p('Select').onclick=()=>{
+   const pane=$p('Editor');pane.hidden=!pane.hidden;$p('Select').setAttribute('aria-expanded',!pane.hidden);
+   set('Select',pane.hidden?'대상 업종 변경':'대상 변경 닫기')
+  }
+ }
+ return {setup,reset,copy,csv,draw,read:()=>result,undoable:()=>!!undo}
+})();
+
  function saveCsv(){
+  if(st.view==='protect')return protect55.csv();
   const past=st.view==='past',rows=[['자료',source(),'계약종 범위',get('Scope').selectedOptions[0].textContent,'선택 가정',get('Choice').selectedOptions[0].textContent,get('Kind').selectedOptions[0].textContent],['동일 사용량 고정 · 전력량요금만 반영 · 실제 청구액 아님']];
   if(past){
    rows.push(['개정일','직전표','사용량 연도','업종','사용량(kWh)','개정 전(원)','개정 후(원)','증감(원)','단가 증감(원/kWh)','증감률(%)','요금지수(2021-01-01 개정 후=100)','요금제 가정 집단·월 수(전체)','요일 추정 집단·월 수(전체)','제외 집단·월 수(전체)','분류 수준']);
@@ -8132,10 +8882,10 @@ const burden47=(()=>{
  }
  function open(){
   sync();
-  if(st.view==='next')simulate();else past()
+  if(st.view==='protect')protect55.draw();else if(st.view==='next')simulate();else past()
  }
  function navigate(next,move=false){
-  if(next==='next'&&st.Year==='change'){st.returnBy=true;st.Year=String(yearOf(+st.Event))}
+  if(next!=='past'&&st.Year==='change'){st.returnBy=true;st.Year=String(yearOf(+st.Event))}
   else if(next==='past'&&st.returnBy){st.Year='change';delete st.returnBy}
   if(next==='next'&&st.view==='past'&&move){
    st.mode='auto';st.one=-1;st.equal=false;st.targets=st.Sector?[st.Sector]:null;
@@ -8155,10 +8905,10 @@ const burden47=(()=>{
  function reset(keep=false){
   loaded=null;hist=new Map();full21.clear();sim=null;modelByYear.clear();
   if(!keep){
-   st=initial();resetPicker();
+   st=initial();resetPicker();protect55.reset();
    if(pending){
     for(const k of Object.keys(defaults))if(typeof pending[k]==='string')st[k]=pending[k];
-    if(pending.view==='next')st.view='next';if(['manual','one'].includes(pending.mode))st.mode=pending.mode;
+    if(['next','protect'].includes(pending.view))st.view=pending.view;st.protect=protect55.copy(pending.protect);if(['manual','one'].includes(pending.mode))st.mode=pending.mode;
     if(Number.isInteger(pending.one))st.one=pending.one;
     st.returnBy=!!pending.returnBy;st.expandC=pending.expandC!==false;
     st.equal=pending.equal===true;
@@ -8189,7 +8939,7 @@ const burden47=(()=>{
    delete st.notice;for(const k of ['Base','Axis','Goal','Cap','Strength','OneType'])st[k]=defaults[k];
    st.objective='total';st.mode='auto';st.manual={};st.fixed={};st.one=-1;writeState();open()
   };
-  get('Export').onclick=saveCsv;
+  get('Export').onclick=saveCsv;protect55.setup();
   $('b50Targeted').onclick=()=>switchDesign(false);
   $('b50Equal').onclick=()=>switchDesign(true);
   $('b51Objective').onchange=()=>{
@@ -8214,7 +8964,7 @@ const burden47=(()=>{
   }
   word('Timing','사용량 기준 연도의 달력을 고정하고 요금표별 시간대를 적용합니다. 육지 경부하는 2022년까지 23~09시, 2023년부터 22~08시입니다. 제주 본부는 2022년 4월 표부터 별도 시간대를 적용합니다. 2026년 4월 16일 표는 산업용(을) 4월 16일, 그 외 분석 대상 6월 1일 시간대 개편이 모두 적용된 상태로 비교합니다.')
  }
- return {setup,open,reset,read,state:()=>({...st,targets:st.targets?.slice()??null,manual:{...st.manual},fixed:{...st.fixed}})}
+ return {setup,open,reset,read,state:()=>({...st,protect:protect55.copy(st.protect),targets:st.targets?.slice()??null,manual:{...st.manual},fixed:{...st.fixed}})}
 })();
 
 function renderFactors(){if(!$('costPane').hidden)costShare54.render();else if(!$('gapPane').hidden)seasonGaps.open();else if(!$('rnPane').hidden)rnRender();else{renderFxRates();renderFxReference()}}
