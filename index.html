@@ -430,7 +430,11 @@
 #impactPanel .b47Cards small{font-weight:600}
 #impactPanel .b47Key{color:var(--sub);font-size:.86rem;gap:.3rem}
 #impactPanel .b47Key i{display:inline-block;width:.85rem;height:.85rem;vertical-align:-.09rem;margin:0 .26rem 0 .4rem;border-radius:.18rem;background:#bce0e3}
-#impactPanel .b47Key i+i{background:#f9cead}
+#b47Legend{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .75rem}
+#b47Legend>span{white-space:nowrap}
+#impactPanel #b47Neutral i{background:white;border:1px solid #b7c9c1}
+#impactPanel #b47Legend>span:last-child i{background:#f9cead}
+@media(max-width:600px){#b47Legend{font-size:.78rem;gap:.25rem .46rem}#impactPanel #b47Legend i{margin-left:0}}
 #impactPanel .b47Scroll{overflow:auto;max-height:37rem;border:1px solid #d5e4d9;border-radius:.65rem;margin-top:.68rem;overscroll-behavior-inline:contain}
 #impactPanel .b47Scroll:empty{display:none}
 #impactPanel table{font-size:.89rem;border-spacing:0;border-collapse:separate}
@@ -1488,7 +1492,7 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
    <div class="b47Head"><h2>요금 개정 때마다 어느 업종의 부담이 컸을까?</h2><label>상세 비교할 개정<select id="b47Event"></select></label></div>
    <p id="b47Guide" class="caption"></p>
    <div id="b47Cards" class="b47Cards" aria-live="polite"></div>
-   <div class="b47Head b47Key"><span id="b47Key"></span><span><i></i>상대적으로 낮음 <i></i>상대적으로 높음</span></div>
+   <div class="b47Head b47Key"><span id="b47Key"></span><span id="b47Legend"><span><i aria-hidden="true"></i><span id="b47Low">전체 평균 미만</span></span><span id="b47Neutral"><i aria-hidden="true"></i>전체 평균과 동일</span><span><i aria-hidden="true"></i><span id="b47High">전체 평균 초과</span></span></span></div>
    <div id="b48Guide" hidden><strong>2021.01.01 = 100</strong><span>괄호 안은 개정 후 요금지수입니다. 예를 들어 115는 기준일보다 전력량요금이 15% 높은 수준입니다.</span></div>
    <div id="b57Tools" hidden>
     <p class="caption" id="b47DivNote"></p>
@@ -8077,24 +8081,36 @@ const burden47=(()=>{
   const scale=max>=1e8?1e8:max>=1e6?1e6:1,scaleUnit=scale===1e8?'억 원':scale===1e6?'백만 원':'원';
   const fmtVal=x=>x==null?'—':isMoney?num(x/scale,scale===1?0:2,true):k==='pct'?pct(x):unit(x);
   word('Key',headings[k]+' ('+(isMoney?scaleUnit:k==='pct'?'%':'원/kWh')+') · 선택한 개정 기준 대분류 내림차순');
-  word('MatrixNote',(allSubs.length?'같은 개정에서 대분류끼리 색을 비교합니다. 중분류는 같은 대분류 안에서 비교하며 미상은 색을 표시하지 않습니다.':'색은 개정별로 대분류 간 상대적인 크기를 나타냅니다.')+' 차이가 없으면 흰색으로 표시합니다. — 는 비교 자료가 없는 경우입니다.'+(events.includes(16)?' 2026년은 단가와 시간대가 함께 바뀐 개편입니다.':''));
+  word('Low',indexed?'전체 평균 미만':'상대적으로 낮음');
+  word('High',indexed?'전체 평균 초과':'상대적으로 높음');
+  show('Neutral',indexed);
+  const colorNote=indexed?
+   '각 개정의 전체 평균 증감률을 기준으로 대분류와 중분류에 같은 색상 기준을 적용합니다. 전체 평균은 선택 범위의 전력량요금 증감액 합계를 개정 전 요금 합계로 나눈 값입니다. 같은 열에서 평균과의 차이가 클수록 색이 진합니다.':
+   (allSubs.length?'같은 개정에서 대분류끼리 색을 비교합니다. 중분류는 같은 대분류 안에서 비교합니다.':'색은 개정별로 대분류 간 상대적인 크기를 나타냅니다.')+' 차이가 없으면 흰색으로 표시합니다.';
+  word('MatrixNote',colorNote+(allSubs.some(residual)?' 중분류 미상은 색을 표시하지 않습니다.':'')+' — 는 비교 자료가 없는 경우입니다.'+(events.includes(16)?' 2026년은 단가와 시간대가 함께 바뀐 개편입니다.':''));
   if(indexed&&events.some(e=>e>ref21&&[...hist.get(e).rows.values(),...hist.get(e).divisions.values(),hist.get(e).total].some(v=>v.q&&v.index21==null))){
    get('MatrixNote').append(' (—)는 중간 개정의 증감률이 없어 지수를 계산할 수 없는 경우입니다.')
   }
   if(!others)empty('Matrix',message(r.y));
   else{
    const pick=(e,c)=>{st.Event=String(e);st.Sector=c||'';get('Event').value=st.Event;past()};
-   // Use a separate scale for each sibling set. A parent total and a
-   // residual must not change the scale of its actual divisions.
+   // A revision has one rate of change for the whole scope. Its total is
+   // calculated once from tariff blocks, so parent and child rows never duplicate it.
    const limits=events.map(e=>{
-    const m=hist.get(e),ranges=new Map();
-    for(const row of [...m.rows.values(),...m.divisions.values()]){
-     if(residual(row.code))continue;
+    const m=hist.get(e),rows=[...m.rows.values(),...m.divisions.values()].filter(x=>!residual(x.code)&&Number.isFinite(x[k]));
+    if(indexed){
+     const mean=m.total.pct;
+     const span=Number.isFinite(mean)?Math.max(0,...rows.map(x=>Math.abs(x.pct-mean))):0;
+     return {mean,span}
+    }
+    // Amount and unit-price views retain their original min/max comparisons.
+    const ranges=new Map();
+    for(const row of rows){
      const parent=isDivision(row.code)?row.code[0]:'',v=row[k];
      if(!ranges.has(parent))ranges.set(parent,[v,v]);
      const range=ranges.get(parent);range[0]=Math.min(range[0],v);range[1]=Math.max(range[1],v)
     }
-    return ranges
+    return {ranges}
    });
    const add=grid('Matrix',[allSubs.length?'산업 대분류 / 중분류':'산업 대분류',...events.map(e=>{
     const b=button(dateName(e),()=>pick(e),e===ref21&&indexed?'b47Date b48Ref':'b47Date');b.setAttribute('aria-pressed',e===i);b.title=(e===ref21&&indexed?'개정 후 요금지수 100 · ':'')+revNotes[e];return b
@@ -8113,14 +8129,31 @@ const burden47=(()=>{
      const title=(c?short(c):'전체')+' · '+dateName(e)+' · '+hist.get(e).y+'년 사용량 · '+pct(x.pct)+desc+' · '+unit(x.unit)+'원/kWh · '+amt(x.delta);
      const btn=button(fmtVal(x[k]),()=>pick(e,c),'b47Cell');
      if(indexed&&e>=ref21)btn.append(el('span',suffix21(x,e),'b48Index'));
-     btn.title=title;btn.setAttribute('aria-label',title);return btn
+     let tip=title;
+     if(indexed&&c&&!residual(c)&&Number.isFinite(x.pct)&&Number.isFinite(limits[j].mean)){
+      const mean=limits[j].mean,delta=x.pct-mean;
+      const diff=close(x.pct,mean)?'평균과 동일':(Math.abs(delta)<.00005?'0.0001%p 미만':num(Math.abs(delta),4)+'%p')+(delta>0?' 높음':' 낮음');
+      tip+=' · 전체 평균 '+num(mean,4,true)+'% 대비 '+diff
+     }
+     btn.title=tip;btn.setAttribute('aria-label',tip);return btn
     })],!c?'b47All':c===st.Sector?'b47Chosen':'');
     annotate(row,c);
     data.forEach((x,j)=>{
-     const cell=row.cells[j+1],[lo,hi]=limits[j].get(isDivision(c)?c[0]:'')||[0,0];if(events[j]===i)cell.classList.add('b47Column');
-     if(!c||!x||residual(c)||close(lo,hi))return;
-     const z=2*(x[k]-lo)/(hi-lo)-1;
-     cell.style.backgroundColor='rgba('+(z>0?'234,132,59':'67,160,174')+','+Math.abs(z)*.36+')'
+     const cell=row.cells[j+1];
+     if(events[j]===i)cell.classList.add('b47Column');
+     if(!c||!x||residual(c)||!Number.isFinite(x[k]))return;
+     let z;
+     if(indexed){
+      const {mean,span}=limits[j];
+      if(!span||close(x.pct,mean))return;
+      z=(x.pct-mean)/span
+     }else{
+      const [lo,hi]=limits[j].ranges.get(isDivision(c)?c[0]:'')||[0,0];
+      if(close(lo,hi))return;
+      z=2*(x[k]-lo)/(hi-lo)-1
+     }
+     const opacity=indexed ? .065+.295*Math.abs(z) : .36*Math.abs(z);
+     cell.style.backgroundColor='rgba('+(z>0?'234,132,59':'67,160,174')+','+opacity+')'
     })
    }
   }
