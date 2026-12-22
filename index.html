@@ -54,6 +54,112 @@
 #clusterNotes p{border-left:3px solid var(--cluster);padding:3px 0 3px 10px;margin:8px 0;line-height:1.6}
 #clusterNotes strong{margin-right:8px}
 #clusterNotes .clusterDetail{display:block;margin-top:3px;font-size:.9rem;color:var(--sub);font-variant-numeric:tabular-nums}
+#yearPanel .yearJumps{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#yearPanel .yearJumps a{color:#246749;font-size:.9rem;font-weight:650;text-underline-offset:3px}
+#yearPanel :is(.cp,#yoyPanel,#patternClusters,#annualScores){scroll-margin-block-start:12px}
+#yearPanel .cp{word-break:keep-all;font-variant-numeric:tabular-nums}
+#yearPanel .cp [hidden]{display:none!important}
+.cp .cpKicker{color:var(--sub);font-size:.9rem;font-weight:650}
+.cp .cpControls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:15px 0}
+.cp .cpControls label{gap:5px}
+.cp .cpPickers label{flex-wrap:wrap}
+.cp .vread{padding:9px 12px}
+.cp .cpLegend{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;font-size:.9rem;color:var(--sub);margin:15px 0 3px}
+.cp .cpLegend span{display:inline-flex;align-items:center;gap:7px}
+.cp .cpLegend i{display:inline-block;width:23px;border-top:3px solid #285aab}
+.cp .cpLegend .cpObserved{border-color:#4975a3}
+.cp .cpLegend .cpStep{border-color:#14704b}
+.cp .cpLegend .cpTrend{border-top:2px dashed #8a56a2}
+.cp .cpLegend .cpFlag{width:0;height:14px;border-left:3px dotted #b45309}
+.cp .cpLegend .cpAfter{border-top:3px dashed #b75119}
+.cp .cpPlot{overflow-x:auto}
+.cp .cpPlot svg{width:100%;display:block;min-width:0;max-height:340px}
+.cp .cpPlot svg text{font-size:13px;fill:#446358}
+.cp .cpPlot svg .chosenDate{font-weight:750;fill:#964517}
+.cp .cpPlot .cpHit{cursor:help}
+.cp .cpPlot .cpHit:hover{fill:#347b5812}
+.cp #cpLinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px}
+.cp #cpLinks:empty{display:none}
+.cp #cpLinks button{padding:5px 9px;font-size:.9rem}
+.cp #cpLinks button[aria-pressed=true]{color:#fff;background:#266a49;border-color:#266a49}
+.cp details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:11px}
+.cp :is(.cpGuide,.cpCols){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:12px}
+.cp .cpGuide{line-height:1.65;color:var(--sub);font-size:.91rem}
+.cp .cpGuide p,.cp .cpForm p{margin:.5rem 0 0}
+.cp .cpGuide h3{color:var(--navy)}
+.cp table{font-size:.91rem;margin-top:8px}
+.cp thead th{position:sticky;top:0}
+.cp tbody th{background:none;color:inherit}
+.cp .cpChosen{background:#e8f5ed;font-weight:650}
+.cp #cpSensitivity :is(th,td):last-child{text-align:left;white-space:normal}
+.cp #cpSensitivity :is(td,th):nth-child(-n+2){width:15%;text-align:center}
+.cp :is(#cpMonths,#cpHours){max-height:22rem;margin-top:5px}
+.cp .cpForm{padding:13px 16px;background:#f3f8f4;border-radius:8px;border:1px solid #d7e7dd;font-size:.95rem}
+.cp .cpForm .hint{font-size:.86rem}
+.cp #cpErrors{display:flex;gap:6px 22px;margin:8px 0;flex-wrap:wrap;color:#3b5349;font-size:.9rem}
+.cp #cpErrors b{margin-left:6px;font-size:1rem;color:#174f34}
+.cp .cpBreakdown .cpBand{display:block;font-weight:450;font-size:.8rem;color:var(--sub)}
+.cp .cpUp{color:#9c4517;font-weight:650}
+.cp .cpDown{color:#1a5c9f;font-weight:650}
+@media(max-width:960px){
+ .cp .cpControls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cp :is(.cpGuide,.cpCols){grid-template-columns:minmax(0,1fr);gap:13px}
+}
+@media(max-width:600px){
+ .cp .cpControls select{font-size:.84rem;padding:8px 17px 8px 6px;background-position:right 4px center}
+ .cp .cpLegend{font-size:.81rem;gap:7px 12px}
+ .cp .cpLegend i{width:15px}
+ .cp .cpPickers{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:9px}
+ .cp .cpPickers label{display:grid;width:100%;gap:4px}
+ .cp .cpPickers select{font-size:.85rem;width:100%}
+ .cp table :is(td,th){font-size:.83rem;padding:7px 4px}
+ .cp .cpForm{padding:10px}
+ .cp .cpBreakdown .cpBand{font-size:.75rem}
+ .cp .cpBreakdown td:last-child{white-space:normal;overflow-wrap:anywhere}
+ .cp #cpSummary{font-size:.85rem}
+}
+@media(max-width:365px){
+ .cp .cpControls,.cp .cpPickers{grid-template-columns:minmax(0,1fr)}
+ .cp .cpBreakdown :is(th,td){font-size:.78rem;padding:7px 2px}
+}
+
+#annualWardLabel{font-size:.9rem;font-weight:650;color:var(--sub)}
+#yearPanel .wardChoice{justify-content:start}
+#yoyPanel{word-break:keep-all;font-variant-numeric:tabular-nums}
+#yoyPanel details{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+#yoyTable{margin-top:.8rem;table-layout:fixed;font-size:.94rem}
+#yoyTable :is(td,th){text-align:center;padding:8px;white-space:normal}
+#yoyTable thead th:first-child{width:16%}
+#yoyTable thead th:nth-child(2){width:46%}
+#yoyTable tbody th{background:none;color:inherit}
+#yoyTable .yoyMax{background:#edf7ef;box-shadow:inset 3px 0 #26714b}
+#yoyTable .yoyMax .yoyValue{font-weight:750;color:#175536}
+#yoyTable .yoyMeter{display:flex;align-items:center;gap:12px}
+#yoyTable .yoyValue{flex:0 0 6rem;text-align:right}
+#yoyTable .yoyTrack{flex:1;background:#e2eee5;height:10px;border-radius:2px}
+#yoyTable .yoyTrack i{display:block;height:100%;background:#7ba98d;border-radius:2px}
+#yoyTable .yoyMax i{background:#26714b}
+#yoyTable .yoyUp{color:#9a4417}
+#yoyTable .yoyDown{color:#22588d}
+#yoyTable .yoyTime{display:inline-block;color:var(--navy);font-size:.89em;margin-right:.42rem}
+#yoyTable .yoyNum{display:inline-block;white-space:normal}
+@media(max-width:850px){
+ #yoyTable :is(td,th){padding:7px 3px;font-size:.84rem}
+ #yoyTable thead th:first-child{width:16%}
+ #yoyTable thead th:nth-child(2){width:38%}
+ #yoyTable .yoyTime{display:block;margin:0}
+ #yoyTable .yoyMeter{gap:3px;flex-direction:column-reverse}
+ #yoyTable .yoyValue{flex:auto;text-align:center}
+ #yoyTable .yoyTrack{flex:none;width:90%;height:5px}
+}
+@media(max-width:540px){
+ #yearPanel .wardChoice{width:100%;gap:.5rem}
+ #yearPanel .wardChoice label{justify-content:space-between;width:100%}
+ #yoyTable thead th:first-child{width:21%}
+ #yoyTable thead th:nth-child(2){width:28%}
+ #yoyTable .yoyYear{display:block}
+ #yoyTable :is(td,th){font-size:clamp(.7rem,3.3vw,.83rem);padding:6px 1px}
+}
 #annualScores{word-break:keep-all}
 #annualScores strong{color:#1d5c40}
 #annualScoreTable{margin-top:.85rem;table-layout:fixed;font-size:.95rem;--value:7.6rem}
@@ -1289,20 +1395,26 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
 <div id="yearPanel" role="tabpanel" aria-labelledby="yearTab" hidden="">
 <section class="box"><h2>비교 대상과 기간</h2><p class="caption">산업종(대)은 모든 연도에 한국표준산업분류 제10차 기준을 적용해 합산합니다. 선택 조건은 모든 연도에 적용됩니다.</p>
 <div class="yearFields"><label>계약종<select id="yc"></select></label><label>본부<select id="yr"></select></label><label>산업종(대)<select id="yMajor"></select></label><label>산업종(중)<select id="yi"></select></label><label>비교 월<select id="ym"></select></label><label>비교 계절<select id="ysn"></select></label><label>일자 구분<select id="yDay"></select></label></div>
-<p class="hint">월·계절과 일자 구분은 아래 그래프와 군집분석에 함께 적용됩니다. 평일은 공휴일을 제외한 월~금, 휴일 및 공휴일은 토·일과 전국 공휴일입니다(2016~2026년). 겨울은 각 연도의 1·2·11·12월입니다.</p>
+<p class="hint">비교 월·계절은 연도별 그래프와 군집, 전년 대비 변화량에 적용합니다. 월별 변화점은 선택 연도의 전체 월을 사용하며 일자 구분은 모든 분석에 적용합니다. 평일은 공휴일을 제외한 월~금, 휴일 및 공휴일은 토·일과 전국 공휴일입니다(2016~2026년). 겨울은 각 연도의 1·2·11·12월입니다.</p>
 <div class="controls"><strong>표시 연도</strong><div class="yearList" id="yearList"></div></div>
 <label class="yearCheck"><input id="fairYears" type="checkbox"> 공통 분류·완전한 달만 비교</label>
-<p class="caption">체크하면 모든 선택 연도에 존재하는 분류 조합만 남기고, 선택한 일자 구분에 해당하는 날마다 H01~H24가 모두 있는 달만 비교합니다.</p></section>
+<p class="caption">체크하면 모든 선택 연도에 존재하는 분류 조합만 남기고, 선택한 일자 구분에 해당하는 날마다 H01~H24가 모두 있는 달만 비교합니다.</p>
+<nav aria-label="연도별 패턴 분석 바로가기" class="yearJumps"><a href="#patternClusters">연도별 군집</a><a href="#annualScores">실루엣 계수</a><a href="#yoyPanel">전년 대비 변화량</a><a href="#cpPanel">월별 변화점</a><a href="#cpCompare">전후 패턴 비교</a></nav></section>
 <div role="status" id="yearNote" class="notice"></div>
 <section class="box"><div class="row"><h2>연도별 24시간 사용 패턴</h2><label>표시 기준<select id="yearMode"><option value="pct">사용 비중 (%)</option><option value="sum">시간대별 합계 (kWh)</option></select></label><label>세로축<select id="overlayScale" aria-label="연도별 사용 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div>
 <p class="caption" id="yearCaption"></p><div class="yearList" id="yearLegend"></div><div class="chart" id="yearChart"></div><details><summary>시간대별 수치 보기</summary><div class="scroll" id="yearHours"></div></details></section>
 <section class="box"><div class="row"><h2>연도별 24시간 사용량 (<span id="yearProfileUnit">kWh</span>)</h2><label>세로축<select id="profileScale" aria-label="연도별 사용량 카드 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대 (공통 축)</option><option value="each">연도별 개별 확대</option></select></label></div><p class="caption">선택한 분석 기준의 사용량을 H01~H24별로 합산했습니다. 관측일 수나 분류 구성이 다르면 기간 합계도 달라질 수 있습니다.</p><p class="caption" id="profileScaleNote"></p><div id="yearProfiles"></div></section>
-<section class="box" aria-labelledby="patternClusters"><div class="row"><h2 id="patternClusters">연도별 패턴 군집</h2><label>세로축<select id="clusterScale" aria-label="군집 대표 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div><p class="caption">Ward 계층적 군집분석 · 연도별 24시간 사용 비중 기준<span id="clusterScaleNote"></span></p>
+<section class="box" aria-labelledby="patternClusters"><div class="row"><h2 id="patternClusters">연도별 패턴 군집</h2>
+<div class="row wardChoice"><label>군집 방식<select id="annualWardMode">
+ <option value="chron" selected>시간 순서 제약 Ward</option>
+ <option value="free">일반 Ward</option>
+</select></label><label>세로축<select id="clusterScale" aria-label="군집 대표 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div></div>
+<p class="caption"><span id="annualWardHelp"></span><span id="clusterScaleNote"></span></p>
 <p class="vread" id="clusterStatus" role="status"></p><div id="clusterTimeline" aria-label="연도순 군집 배정"></div><div class="yearList" id="clusterLegend"></div><div class="chart" id="clusterChart"></div><p class="hint" id="clusterQuality"></p>
 <div id="clusterNotes" hidden=""><h3>군집별 특징</h3><div id="clusterDescriptions"></div><details><summary>시간대와 비교 기준</summary><div class="caption">하루를 새벽(H01~H06), 오전(H07~H12), 낮(H13~H18), 저녁(H19~H24)으로 나눕니다. 각 비중은 군집에 속한 연도들의 시간대별 사용 비중을 평균한 값입니다. 새벽과 낮의 차이가 2%p 미만이면 ‘비슷하다’, 5%p 이상이면 ‘뚜렷하다’고 표현합니다. 그 사이는 차이만 표시합니다. 이는 설명을 위한 기준이지 통계적 유의성 기준은 아닙니다. 비중과 차이는 각각 원값에서 반올림하므로 표시된 비중의 뺄셈과 다를 수 있습니다.</div></details></div>
 </section>
 <section class="box" id="annualScores" aria-labelledby="annualScoreTitle">
- <h2 id="annualScoreTitle">군집 수별 실루엣 계수</h2>
+ <div class="row"><h2 id="annualScoreTitle">군집 수별 실루엣 계수</h2><span id="annualWardLabel"></span></div>
  <p class="caption" id="annualDecision" role="status"></p>
  <table id="annualScoreTable" aria-labelledby="annualScoreTitle" aria-describedby="annualDecision" hidden>
   <thead><tr><th scope="col">군집 수</th><th scope="col"><span class="asHead">평균 실루엣 계수<span class="asAxis" id="annualAxis" aria-hidden="true"></span></span></th><th scope="col">패턴 차이</th><th scope="col">선정 결과</th></tr></thead>
@@ -1327,6 +1439,83 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
    </div>
   </div>
  </details>
+</section>
+<section class="box" id="yoyPanel" aria-labelledby="yoyHeading">
+ <h2 id="yoyHeading">전년 대비 패턴 변화량</h2>
+ <p class="vread" id="yoyReadout" role="status"></p>
+ <table id="yoyTable" aria-labelledby="yoyHeading" hidden>
+  <thead><tr><th scope="col">비교 연도</th><th scope="col">패턴 변화량</th><th scope="col">최대 증가</th><th scope="col">최대 감소</th></tr></thead>
+  <tbody id="yoyRows"></tbody>
+ </table>
+ <p class="hint" id="yoyNote" hidden></p>
+ <details><summary>변화량 계산과 해석</summary>
+  <p class="caption">전년과 올해의 시간대별 사용 비중 차이를 절댓값으로 더한 뒤 2로 나눕니다. 증가분과 감소분이 같은 크기여서 한쪽만 집계하는 방식입니다.</p>
+  <p class="caption">예를 들어 H01에서 1%p 줄고 H14에서 1%p 늘면 변화량은 1%p입니다. 이 값은 사용 비중의 분포 차이를 나타냅니다. 실제로 옮겨 쓴 전력량은 따로 확인해야 합니다.</p>
+ </details>
+</section>
+<section class="box cp" id="cpPanel" aria-labelledby="cpTitle">
+ <div class="row"><h2 id="cpTitle">월별 변화점 탐지</h2><span class="cpKicker">다변량 PELT · 24시간 사용 비중</span></div>
+ <p class="caption">선택한 연도의 전체 월을 시간순으로 분석합니다. 상단의 비교 월·계절과 Ward 분류는 적용하지 않습니다.</p>
+ <div class="cpControls">
+  <label>계절성 처리<select id="cpAdjust"><option value="season" selected>계절성 제거</option><option value="raw">계절성 유지</option></select></label>
+  <label>최소 구간 길이<select id="cpMin"><option value="6">6개월</option><option value="12" selected>12개월</option><option value="18">18개월</option><option value="24">24개월</option></select></label>
+  <label>민감도 · 페널티 배수<select id="cpScale"><option value="0.25">매우 높음 · 0.25배</option><option value="0.5">높음 · 0.5배</option><option value="1" selected>기본 · 1배</option><option value="2">낮음 · 2배</option><option value="4">매우 낮음 · 4배</option></select></label>
+  <label>그래프 표시 지표<select id="cpMetric"><option value="gap">새벽 − 낮 비중 차이</option><option value="0">새벽 비중</option><option value="1">오전 비중</option><option value="2">낮 비중</option><option value="3">저녁 비중</option></select></label>
+ </div>
+ <p class="vread" id="cpSummary" role="status"></p>
+ <p class="hint" id="cpQuality" hidden></p>
+ <div id="cpResults" hidden>
+  <div class="cpLegend"><span><i class="cpObserved"></i>월별 값</span><span><i class="cpStep"></i>구간 평균</span><span><i class="cpTrend"></i>직선 추세</span><span><i class="cpFlag"></i>변화점 후보</span></div>
+  <div class="cpPlot" id="cpTimeline"></div>
+  <p class="hint" id="cpPlotNote"></p>
+  <div id="cpLinks" aria-label="변화점 선택"></div>
+  <details><summary>페널티별 탐지 결과 비교</summary>
+   <p class="caption">배수가 작을수록 작은 변화에도 민감하게 반응합니다. 여러 배수에서 반복해서 나타나는 시점을 확인하세요.</p>
+   <div class="scroll"><table id="cpSensitivity"><thead><tr><th scope="col">페널티</th><th scope="col">후보 수</th><th scope="col">새 구간이 시작되는 달</th></tr></thead><tbody id="cpPenRows"></tbody></table></div>
+   <p class="hint" id="cpPenNote"></p>
+  </details>
+  <details id="cpMonthlyDetails"><summary>월별 지표와 분석 구간 확인</summary><div id="cpMonths" class="scroll"></div></details>
+ </div>
+ <details><summary>분석 방법과 해석 시 유의점</summary>
+  <div class="cpGuide">
+   <div><h3>어떤 달을 비교하나요?</h3>
+    <p>상단에서 선택한 계약종·본부·산업종·연도·일자 구분과 보정 기준을 사용합니다. 각 달의 H01~H24 사용량 합계를 비중으로 환산해 한 달마다 같은 가중치를 둡니다.</p>
+    <p>누락된 달과 선택하지 않은 연도에서 시계열을 끊습니다. ‘공통 분류·완전한 달만 비교’를 켜면 모든 선택 연도에서 자료가 완전한 달만 남깁니다.</p>
+    <p>계절성 제거 시 각 시간대의 비중에서 같은 달의 여러 해 평균을 뺀 뒤 전체 기간 평균을 더합니다. 연속 구간마다 따로 계산하며 최소 두 번의 계절 주기가 필요합니다.</p>
+   </div>
+   <div><h3>어떻게 변화점을 찾나요?</h3>
+    <p>각 달과 구간 평균의 24시간 비중 차이를 제곱해 합산하고, 변화점마다 페널티를 더합니다. PELT는 최소 구간 길이를 지키면서 총비용이 가장 작은 구간 조합을 찾습니다.</p>
+    <p>기본 페널티는 연속 구간을 한 묶음으로 보았을 때의 월평균 제곱오차 합에 개월 수의 자연로그를 곱한 값입니다. 이 시뮬레이터의 탐색용 설정이며 통계적 유의성 기준으로 쓸 수 없습니다.</p>
+    <p>완만한 추세, 기온, 요일 구성, 관측 대상 변화도 후보를 만들 수 있습니다. 요금 개정의 영향은 별도 검토가 필요합니다.</p>
+   </div>
+  </div>
+ </details>
+</section>
+<section class="box cp" id="cpCompare" aria-labelledby="cpCompareTitle">
+ <div class="row"><h2 id="cpCompareTitle">변화점 전후 패턴 비교</h2>
+  <div class="row cpPickers" id="cpPickers" hidden>
+   <label>변화 시점<select id="cpPoint"></select></label>
+   <label>비교 기준<select id="cpBasis"><option value="fit">탐지와 동일</option><option value="raw">계절성 유지</option></select></label>
+  </div>
+ </div>
+ <p class="caption" id="cpEmpty"></p>
+ <div id="cpCompared" hidden>
+  <p class="vread" id="cpFinding" role="status"></p>
+  <div class="cpLegend" id="cpPair"></div>
+  <div class="cpPlot" id="cpShape"></div>
+  <div class="cpCols">
+   <div><h3>시간대별 평균 비중</h3>
+    <table class="cpBreakdown"><thead><tr><th scope="col">시간대</th><th scope="col">이전</th><th scope="col">이후</th><th scope="col">증감</th></tr></thead><tbody id="cpBlocks"></tbody></table>
+   </div>
+   <div class="cpForm"><h3>급격한 변화와 점진적 추세 비교</h3>
+    <p id="cpTrendText"></p>
+    <div id="cpErrors"></div>
+    <p class="hint">선택한 변화점 양옆의 두 구간에서 시간대별로 전후 평균과 하나의 직선을 각각 맞춥니다. 24시간 전체의 평균제곱근오차(RMSE)가 작을수록 관측 패턴에 가깝습니다. 탐지에 쓴 자료로 비교합니다.</p>
+   </div>
+  </div>
+  <p class="hint" id="cpPairNote"></p>
+  <details><summary>H01~H24 비중과 증감 확인</summary><div id="cpHours" class="scroll"></div></details>
+ </div>
 </section>
 </div>
 <div id="seasonPanel" role="tabpanel" aria-labelledby="seasonTab" hidden>
@@ -6736,19 +6925,331 @@ function yearFilters(reset=false,preset=null,major=null){
   if(s.value)pool=pool.filter(g=>selectedField(g,i,s.value))
  })
 }
-function yearSync(reset){if(reset){excludedYears=new Set();restorePeriod($('ym'),$('ysn'),0,'');$('yDay').value='all';$('yearMode').value='pct';$('fairYears').checked=false;for(const id of yearScales)$(id).value='zero'}
+// PELT for unrestricted break counts and complete calendar runs. A cut is
+// the zero-based index of the first observation in the following segment.
+function cpPelt(xs,minLen,beta){
+ const n=xs.length;if(n<2*minLen)return [];
+ const d=xs[0].length;
+ // Subtract the first vector before accumulating for numerical stability.
+ const sums=[new Float64Array(d)],sq=new Float64Array(n+1);
+ for(let t=1;t<=n;t++){
+  const p=new Float64Array(d);let q=0;
+  for(let j=0;j<d;j++){const z=xs[t-1][j]-xs[0][j];p[j]=sums[t-1][j]+z;q+=z*z}
+  sums.push(p);sq[t]=sq[t-1]+q
+ }
+ const loss=(a,b)=>{
+  let u=0;for(let j=0;j<d;j++){const v=sums[b][j]-sums[a][j];u+=v*v}
+  return Math.max(0,sq[b]-sq[a]-u/(b-a))
+ };
+ const opt=new Float64Array(n+1).fill(Infinity),prev=new Int32Array(n+1);
+ opt[0]=-beta;
+ let pool=[];
+ for(let end=minLen;end<=n;end++){
+  const start=end-minLen;
+  if(Number.isFinite(opt[start]))pool.push({start,until:Infinity});
+  pool=pool.filter(p=>p.until>end);
+  for(const p of pool){
+   p.cost=opt[p.start]+loss(p.start,end);
+   if(p.cost+beta<opt[end]){opt[end]=p.cost+beta;prev[end]=p.start}
+  }
+  // A new boundary at end cannot dominate earlier boundaries until its
+  // following segment is long enough. Keep them through end+minLen-1.
+  for(const p of pool)if(p.cost>opt[end])p.until=Math.min(p.until,end+minLen)
+ }
+ const cuts=[];for(let t=n;prev[t]>0;t=prev[t])cuts.push(prev[t]);
+ return cuts.reverse()
+}
+function cpMean(xs){
+ const a=Array(24).fill(0);
+ for(const x of xs)for(let h=0;h<24;h++)a[h]+=x[h]/xs.length;
+ return a
+}
+function cpSq(u,v){let s=0;for(let h=0;h<24;h++)s+=(u[h]-v[h])**2;return s}
+function cpDiff(v,u){return v.map((x,h)=>x-u[h])}
+function cpTV(v,u){return v.reduce((s,x,h)=>s+Math.abs(x-u[h]),0)*.5}
+function cpPrepare(rows,season){
+ const orig=rows.map(r=>r.p),overall=cpMean(orig);
+ let xs=orig;
+ if(season){
+  // Standardize out the average effect of each calendar month, by hour.
+  const refs=Array.from({length:12},(_,m)=>cpMean(rows.filter(r=>r.t%12===m).map(r=>r.p)));
+  xs=orig.map((p,i)=>p.map((v,h)=>v-refs[rows[i].t%12][h]+overall[h]))
+ }
+ const n=xs.length,mu=cpMean(xs);
+ const sse=xs.reduce((s,x)=>s+cpSq(x,mu),0);
+ // Data-scaled exploratory penalty. Never fit roundoff in a flat signal.
+ const unit=sse/n<1e-20?0:sse/n*Math.log(n);
+ return {rows,n,xs,unit}
+}
+function cpFit(xs){
+ const mean=cpMean(xs),n=xs.length,mid=(n-1)/2;
+ const slope=Array(24).fill(0);let denom=0;
+ for(let i=0;i<n;i++){
+  const t=i-mid;denom+=t*t;
+  for(let j=0;j<24;j++)slope[j]+=t*(xs[i][j]-mean[j])
+ }
+ const trend=xs.map((_,i)=>mean.map((x,h)=>x+(i-mid)*slope[h]/(denom||1)));
+ const mse=xs.reduce((s,x,i)=>s+cpSq(x,trend[i]),0)/(n*24);
+ return {trend,rmse:Math.sqrt(mse)}
+}
+function cpPartition(run,minLen,scale){
+ const {rows,xs,unit,n}=run,beta=unit*scale;
+ const cuts=unit?cpPelt(xs,minLen,beta):[];
+ const bounds=[0,...cuts,n],segments=[];
+ for(let j=0;j<bounds.length-1;j++){
+  const a=bounds[j],b=bounds[j+1],list=xs.slice(a,b),mu=cpMean(list);
+  segments.push({a,b,start:rows[a].t,last:rows[b-1].t,mu,raw:cpMean(rows.slice(a,b).map(r=>r.p)),
+    loss:list.reduce((s,x)=>s+cpSq(x,mu),0)})
+ }
+ const changes=cuts.map((cut,i)=>{
+  const before=segments[i],after=segments[i+1];
+  const step=Math.sqrt((before.loss+after.loss)/((after.b-before.a)*24));
+  const fit=cpFit(xs.slice(before.a,after.b));
+  return {t:rows[cut].t,before,after,step,linear:fit.rmse,trend:fit.trend,delta:cpTV(after.mu,before.mu)}
+ });
+ return {...run,beta,segments,changes}
+}
+
+const cpUI=(()=>{
+ const defaults={annualWardMode:'chron',cpAdjust:'season',cpMin:'12',cpScale:'1',cpMetric:'gap',cpBasis:'fit'};
+ const key=t=>Math.floor(t/12)+'.'+String(1+t%12).padStart(2,'0');
+ const date=t=>Math.floor(t/12)+'년 '+(t%12+1)+'월';
+ const range=p=>key(p.start)+'~'+key(p.last);
+ const band=(p,i)=>p.slice(6*i,6*i+6).reduce((s,x)=>s+x,0);
+ const gap=p=>band(p,0)-band(p,2);
+ const format=(v,d=2)=>(Math.abs(v)<.5*10**(-d)?0:v).toFixed(d);
+ const deltaText=v=>Math.abs(v)<1e-9?'0.00%p':Math.abs(v)<.005?(v<0?'↓':'↑')+' 0.005%p 미만':(v<0?'−':'+')+format(Math.abs(v))+'%p';
+ const sizeText=v=>v>1e-9&&v<.005?'0.005%p 미만':format(v)+'%p';
+ const basis=()=>$('cpAdjust').value==='season';
+ let input=null,runs=[],points=[],want='';
+ function setup(){
+  for(const h of hours)option($('cpMetric'),h,h+' 비중');
+  for(const id of ['cpAdjust','cpScale','cpMin'])$(id).onchange=analyse;
+  $('cpMetric').onchange=()=>{if(runs.length)plotMonthly()};
+  $('cpPoint').onchange=()=>{want=$('cpPoint').value;draw()};
+  $('cpBasis').onchange=showComparison;
+  let resize;
+  window.addEventListener('resize',()=>{
+   cancelAnimationFrame(resize);
+   resize=requestAnimationFrame(()=>{if(runs.length&&!$('yearPanel').hidden)draw()})
+  });
+ }
+ function state(){return {...Object.fromEntries(Object.keys(defaults).map(id=>[id,$(id).value])),point:want}}
+ function restore(v){
+  for(const [id,def] of Object.entries(defaults)){
+   const field=$(id);
+   field.value=[...field.options].some(o=>o.value===v?.[id])?v[id]:def
+  }
+  want=v?.point||'';input=null;runs=[];points=[];
+  $('cpPoint').replaceChildren()
+ }
+ // Use the same monthly aggregates and calibration as the year tab, never
+ // the annual Ward assignments. Missing observations break calendar runs.
+ function update(groups,fair,same){
+  const chunks=[];let prior=-2,partial=0,valid=0,blocked=0,skipped=0;
+  const common=ms.map(m=>!fair||groups.every(g=>g.months[m-1].full));
+  for(const g of groups)for(let j=0;j<12;j++){
+   const month=g.months[j],t=12*Number(g.y)+j;
+   if(month.blocked)blocked++;
+   if(!common[j]||month.blocked||!(month.total>0)||!month.n.every(v=>v>0)||month.h.some(v=>!Number.isFinite(v)||v<0)){skipped++;continue}
+   if(!month.full)partial++;
+   if(t!==prior+1)chunks.push([]);
+   chunks[chunks.length-1].push({t,p:month.h.map(x=>x/month.total*100),full:month.full});
+   prior=t;valid++
+  }
+  input={chunks,valid,partial,blocked,skipped,unequal:!fair&&!same};
+  analyse()
+ }
+ function analyse(){
+  if(!input)return;
+  const {chunks,valid,partial,blocked,skipped,unequal}=input,minLen=+$('cpMin').value;
+  const season=basis(),needed=Math.max(minLen*2,season?24:0),scale=+$('cpScale').value;
+  const usable=chunks.filter(c=>c.length>=needed).map(c=>cpPrepare(c,season));
+  runs=usable.map(u=>cpPartition(u,minLen,scale));
+  points=runs.flatMap(r=>r.changes);
+  const n=runs.reduce((a,r)=>a+r.n,0),info=[];
+  const longest=chunks.reduce((a,c)=>Math.max(a,c.length),0);
+  if(!n){
+   $('cpSummary').textContent='연속 자료가 최소 '+needed+'개월 필요합니다. 현재 가장 긴 구간은 '+longest+'개월입니다.'+
+     (longest>=12&&longest<24?' 계절성 유지와 최소 6개월을 선택하면 비교할 수 있습니다.':'')
+  }else{
+   const gradual=points.filter(c=>c.linear+1e-10<c.step).length;
+   const statement=points.length?'변화점 후보 '+points.length+'개'+(gradual?' · '+gradual+'개 시점에서는 직선 추세의 오차가 더 작습니다.':''):'현재 설정에서 변화점 후보가 없습니다.';
+   $('cpSummary').textContent=key(runs[0].rows[0].t)+'~'+key(runs[runs.length-1].rows.at(-1).t)+' · 분석 '+n+'개월'+(runs.length>1?' ('+runs.length+'개 연속 구간)':'')+' · '+statement;
+  }
+  if(blocked)info.push('일자 구분 자료가 없는 '+blocked+'개월이 있습니다.');
+  if(skipped)info.push('미관측·불완전 또는 분석 조건을 충족하지 못한 '+skipped+'개월을 제외했습니다.');
+  if(chunks.length>1)info.push('빠진 달이나 연도 양쪽은 따로 분석하며 공백에 변화점을 표시하지 않습니다.');
+  if(valid>n&&n)info.push('연속 '+needed+'개월 미만인 구간에서 '+(valid-n)+'개월을 제외했습니다.');
+  if(partial||unequal)info.push((partial?'관측이 일부인 달 '+partial+'개가 있습니다. ':'')+(unequal?'연도별 분류 구성이 다릅니다. ':'')+'상단의 ‘공통 분류·완전한 달만 비교’로 결과를 확인하세요.');
+  $('cpQuality').hidden=!info.length;$('cpQuality').textContent=info.join(' ');
+  $('cpResults').hidden=!n;
+  const select=$('cpPoint');select.replaceChildren();
+  $('cpBasis').disabled=!season;
+  for(const c of points)option(select,key(c.t),date(c.t));
+  if(points.length){
+   const initial=points.find(c=>key(c.t)===want)||points[0];
+   select.value=want=key(initial.t)
+  }else want='';
+  $('cpPickers').hidden=$('cpCompared').hidden=!points.length;
+  $('cpEmpty').hidden=!!points.length;
+  $('cpEmpty').textContent=points.length?'':n?'현재 설정에서 확인된 변화점이 없어 전후 구간을 나눌 수 없습니다.':'분석할 수 있는 연속 월 자료가 필요합니다.';
+  for(const id of ['cpPenRows','cpLinks','cpTimeline','cpMonths','cpShape','cpPair','cpBlocks','cpHours','cpErrors','cpFinding','cpTrendText','cpPairNote','cpPlotNote','cpPenNote'])$(id).replaceChildren();
+  if(!n)return;
+  const panel=$('cpPenRows');
+  for(const o of $('cpScale').options){
+   const mult=+o.value;
+   const dates=scale===mult?points.map(c=>key(c.t)):usable.flatMap(u=>u.unit?cpPelt(u.xs,minLen,u.unit*mult).map(i=>key(u.rows[i].t)):[]);
+   const row=el('tr'),th=el('th',mult+'배'+(mult===scale?' · 선택':''));th.scope='row';
+   if(mult===scale)row.className='cpChosen';
+   row.append(th,el('td',dates.length+'개'),el('td',dates.join('  ·  ')||'—'));panel.append(row)
+  }
+  const fmtBeta=x=>x>0&&x<.001?x.toExponential(2):format(x,3);
+  $('cpPenNote').textContent='선택한 배수의 구간별 페널티 · '+runs.map(r=>key(r.rows[0].t)+'~'+key(r.rows.at(-1).t)+'  '+fmtBeta(r.beta)).join(' / ');
+  if(points.length){
+   $('cpLinks').append(el('span','전후 비교','cpKicker'));
+   for(const c of points){
+    const btn=el('button',key(c.t));btn.type='button';btn.dataset.date=key(c.t);btn.setAttribute('aria-controls','cpCompared');
+    btn.onclick=()=>{select.value=want=key(c.t);draw();$('cpCompare').scrollIntoView({block:'start'})};
+    $('cpLinks').append(btn)
+   }
+  }
+  draw()
+ }
+ function draw(){
+  for(const b of $('cpLinks').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.date===want));
+  plotMonthly();if(points.length)showComparison()
+ }
+ function metric(p){
+  const x=$('cpMetric').value;
+  return x==='gap'?gap(p):x[0]==='H'?p[+x.slice(1)-1]:band(p,+x)
+ }
+ function canvas(lo,hi,lab,desc,shape=false){
+  const W=Math.max(310,Math.min(1040,$(shape?'cpShape':'cpTimeline').clientWidth||1000));
+  const narrow=W<580,H=narrow?229:247,L=narrow?48:68,R=22,T=30,B=H-36;
+  const span=hi-lo,fit=span>1e-7?.12*span:Math.max(.05,.04*Math.abs(hi));
+  const low=lo-fit,high=hi+fit;
+  const Y=v=>B-(v-low)*(B-T)/(high-low),svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':desc});
+  function add(tag,attrs,s){const e=svgEl(tag,attrs,s);svg.append(e);return e}
+  function path(data,color,dash,width=2.3){
+   if(!data.length)return;
+   add('path',{d:data.map(([x,y],j)=>(j?'L':'M')+x.toFixed(2)+' '+Y(y).toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-dasharray':dash||'none','stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})
+  }
+  const tick=(x,y,v,anchor='middle')=>add('text',{x,y,'text-anchor':anchor,style:'font-size:'+(narrow?11:13)+'px'},v);
+  const prec=Math.min(narrow?4:6,Math.max(1,Math.ceil(-Math.log10((high-low)/4))+1));
+  for(let i=0;i<5;i++){
+   const val=low+i*(high-low)/4,y=Y(val);
+   add('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#dbe8de'});
+   tick(L-8,y+5,format(val,prec),'end')
+  }
+  tick(L-8,17,lab,'end');
+  return {svg,add,path,tick,W,L,R,T,B,Y}
+ }
+ function plotMonthly(){
+  let vals=[];
+  for(const r of runs){
+   r.line=r.xs.map(metric);
+   r.linear=cpFit(r.xs).trend.map(metric);
+   vals.push(...r.line,...r.linear)
+  }
+  const unit=$('cpMetric').value==='gap'?'%p':'%',caption=$('cpMetric').selectedOptions[0].textContent;
+  const {svg,add,path,tick,W,L,R,T,B,Y}=canvas(Math.min(...vals),Math.max(...vals),unit,'월별 '+caption+' · 관측값, 구간 평균, 직선 추세, 변화점 후보');
+  svg.id='cpMainSvg';
+  const first=runs[0].rows[0].t,last=runs.at(-1).rows.at(-1).t,step=(W-R-L)/(last-first+1),X=t=>L+(t-first)*step;
+  const stride=Math.max(1,Math.ceil((last-first+1)/12/Math.max(2,Math.floor((W-L-R)/65))));
+  const months=[];
+  let labelX=-100;
+  for(let t=first;t<=last;t++){
+   if(t!==first&&(t%12||Math.floor(t/12)%stride))continue;
+   const x=X(t);if(x<labelX+(W<580?48:64)||x>W-R-12)continue;
+   add('line',{x1:x,x2:x,y1:T,y2:B,stroke:'#e7efe9'});
+   tick(x,B+22,t===first&&t%12?key(t):String(Math.floor(t/12)));labelX=x
+  }
+  for(const r of runs){
+   const start=r.rows[0].t;
+   path(r.line.map((v,i)=>[X(start+i+.5),v]),'#4975a3','',1.8);
+   const steps=[];
+   for(const seg of r.segments){
+    const value=metric(seg.mu);
+    steps.push([X(seg.start),value],[X(seg.last+1),value]);
+    for(let i=seg.a;i<seg.b;i++)months.push([key(start+i),format(r.line[i],3),format(value,3),format(r.linear[i],3),range(seg),r.rows[i].full?'완전':'일부'])
+   }
+   path(steps,'#14704b','',2.8);
+   path([[X(start+.5),r.linear[0]],[X(start+r.n-.5),r.linear.at(-1)]],'#8a56a2','6 4',2);
+   r.rows.forEach((row,i)=>{
+    const x=X(row.t),v=r.line[i];
+    const hit=add('rect',{x,y:T,width:step,height:B-T,fill:'transparent','class':'cpHit'});
+    hit.append(svgEl('title',{},key(row.t)+' · '+caption+' '+format(v,3)+unit))
+   })
+  }
+  for(const p of points){
+   const x=X(p.t),is=key(p.t)===want;
+   add('line',{x1:x,x2:x,y1:T-6,y2:B,stroke:'#b45309','stroke-width':is?2.8:1.8,'stroke-dasharray':'4 4','pointer-events':'none'});
+   if(is)tick(Math.max(L+32,Math.min(x,W-R-32)),16,key(p.t)).setAttribute('class','chosenDate')
+  }
+  $('cpTimeline').replaceChildren(svg);
+  $('cpPlotNote').textContent=(basis()?'계절성 제거':'계절성 유지')+' · '+caption+' 표시 · 변화점은 24시간 전체 비중으로 찾습니다. 표시 지표를 바꿔도 결과는 같습니다.'+(runs.length>1?' 선이 끊긴 구간은 분석에서 제외했습니다.':'')+(points.length>1?' 그래프의 직선은 연속 기간 전체에, 아래의 오차 비교는 선택한 변화점 양옆 두 구간에 맞춥니다.':'');
+  table('cpMonths',['연월',caption+' ('+unit+')','구간 평균 ('+unit+')','직선 추세 ('+unit+')','분석 구간','관측'],months)
+ }
+ function plotPair(u,v,left,right){
+  const vals=[...u,...v],{svg,add,path,tick,W,L,R,B,Y}=canvas(Math.min(...vals),Math.max(...vals),'%',left+' 및 '+right+' 시간대별 사용 비중',true);
+  const X=i=>L+(W-R-L)*i/23;
+  for(let i=0;i<24;i++)if(!i||i===23||(i+1)%(W<545?6:W<850?4:2)===0)tick(X(i),B+21,hours[i]);
+  path(u.map((x,i)=>[X(i),x]),'#285aab','',2.8);
+  path(v.map((x,i)=>[X(i),x]),'#b75119','7 4',2.8);
+  for(let i=0;i<24;i++){
+   const w=(W-R-L)/23;
+   const hit=add('rect',{x:X(i)-w/2,y:23,width:w,height:B-23,fill:'transparent','class':'cpHit'});
+   hit.append(svgEl('title',{},hours[i]+' · 이전 '+format(u[i],3)+'% · 이후 '+format(v[i],3)+'% · '+deltaText(v[i]-u[i])))
+  }
+  $('cpShape').replaceChildren(svg)
+ }
+ function showComparison(){
+  const point=points.find(p=>key(p.t)===want);if(!point)return;
+  const {t,before,after,step,linear}=point,adjusted=basis()&&$('cpBasis').value==='fit';
+  const u=adjusted?before.mu:before.raw,v=adjusted?after.mu:after.raw;
+  const a=range(before),b=range(after);
+  $('cpFinding').textContent=date(t)+' 전후 · 24시간 패턴 변화량 '+sizeText(cpTV(v,u))+' · 새벽과 낮의 비중 격차(절댓값) '+format(Math.abs(gap(u)))+'%p → '+format(Math.abs(gap(v)))+'%p';
+  const legend=$('cpPair');legend.replaceChildren();
+  for(const [name,seg,cls] of [['이전',before,'cpBefore'],['이후',after,'cpAfter']]){
+   const row=el('span');row.append(el('i',undefined,cls),document.createTextNode(name+' '+range(seg)+' ('+(seg.b-seg.a)+'개월)'));legend.append(row)
+  }
+  plotPair(u,v,a,b);
+  const tbody=$('cpBlocks');tbody.replaceChildren();
+  clusterBlocks.forEach((title,j)=>{
+   const tr=el('tr'),th=el('th',title);th.scope='row';
+   th.append(el('span',hours[j*6]+'~'+hours[j*6+5],'cpBand'));
+   const x=band(u,j),y=band(v,j),d=y-x;
+   tr.append(th,el('td',format(x)+'%'),el('td',format(y)+'%'),el('td',deltaText(d),Math.abs(d)<1e-9?'':d>0?'cpUp':'cpDown'));
+   tbody.append(tr)
+  });
+  const result=Math.abs(step-linear)<1e-10?'두 방식의 오차가 같습니다.':step<linear?
+    '선택한 달에 평균이 바뀌는 모형의 오차가 더 작습니다.':'점진적인 직선 추세의 오차가 더 작습니다. 변화 시점 해석에 주의하세요.';
+  $('cpTrendText').textContent=result;
+  const errors=$('cpErrors');errors.replaceChildren();
+  for(const [name,x] of [['전후 평균',step],['직선 추세',linear]]){
+   const row=el('span',name);row.append(el('b',x>1e-9&&x<.0005?'0.0005%p 미만':format(x,3)+'%p'));errors.append(row)
+  }
+  $('cpPairNote').textContent=(adjusted?'계절성 제거':'계절성 유지')+' · 앞뒤 구간에서 월별 비중을 단순 평균했습니다. 변화량은 시간대별 비중 차이의 절댓값 합을 2로 나눈 값입니다. 증감은 반올림 전 값으로 계산합니다.'+(adjusted&&Math.min(...u,...v)<0?' 계절 효과를 빼면 일부 보정값이 0보다 작아질 수 있습니다.':'');
+  table('cpHours',['시간대','이전 비중','이후 비중','증감'],hours.map((h,i)=>[h,format(u[i],3)+'%',format(v[i],3)+'%',deltaText(v[i]-u[i])]))
+ }
+ return {setup,update,state,restore}
+})();
+
+function yearSync(reset){if(reset){cpUI.restore();excludedYears=new Set();restorePeriod($('ym'),$('ysn'),0,'');$('yDay').value='all';$('yearMode').value='pct';$('fairYears').checked=false;for(const id of yearScales)$(id).value='zero'}
  yearFilters(reset);const years=sorted(analysisData.groups.map(g=>g.y));$('yearList').replaceChildren();
  for(const y of years){const l=el('label'),i=el('input');i.type='checkbox';i.checked=!excludedYears.has(y);i.value=String(y);l.append(i,document.createTextNode(y+'년'));$('yearList').append(l);i.onchange=()=>{if(i.checked)excludedYears.delete(y);else excludedYears.add(y);renderYears()}}
  if(activeTab==='year')renderYears()
 }
-function yearState(){return {major:$('yMajor').value,tab:activeTab,open:activeTab==='year',k:yearFields.map(id=>$(id).value),excluded:[...excludedYears],day:$('yDay').value,month:$('ym').value,season:$('ysn').value,mode:$('yearMode').value,fair:$('fairYears').checked,scales:Object.fromEntries(yearScales.map(id=>[id,$(id).value]))}}
-function restoreYear(s){if(!s)return;excludedYears=new Set(s.excluded||[]);yearSync(false);$('yDay').value=Object.hasOwn(dayNames,s.day)?s.day:'all';yearFilters(false,s.k,s.major||'');restorePeriod($('ym'),$('ysn'),s.month,s.season);$('yearMode').value=s.mode;$('fairYears').checked=s.fair;for(const id of yearScales){const value=s.scales?.[id];$(id).value=[...$(id).options].some(o=>o.value===value)?value:'zero'}switchAnalysis(analysisTabs.includes(s.tab)?s.tab:s.open?'year':'sales')}
+function yearState(){return {change:cpUI.state(),major:$('yMajor').value,tab:activeTab,open:activeTab==='year',k:yearFields.map(id=>$(id).value),excluded:[...excludedYears],day:$('yDay').value,month:$('ym').value,season:$('ysn').value,mode:$('yearMode').value,fair:$('fairYears').checked,scales:Object.fromEntries(yearScales.map(id=>[id,$(id).value]))}}
+function restoreYear(s){if(!s)return;cpUI.restore(s.change);excludedYears=new Set(s.excluded||[]);yearSync(false);$('yDay').value=Object.hasOwn(dayNames,s.day)?s.day:'all';yearFilters(false,s.k,s.major||'');restorePeriod($('ym'),$('ysn'),s.month,s.season);$('yearMode').value=s.mode;$('fairYears').checked=s.fair;for(const id of yearScales){const value=s.scales?.[id];$(id).value=[...$(id).options].some(o=>o.value===value)?value:'zero'}switchAnalysis(analysisTabs.includes(s.tab)?s.tab:s.open?'year':'sales')}
 function setupYearTabs(){
+ cpUI.setup();
  bindDay($('yDay'),renderYears);
  $('amiOverviewJump').onclick=()=>{switchAnalysis('sales');$('salesTab').focus()};
  for(const [idx,key] of analysisTabs.entries()){const t=$(key+'Tab');t.onclick=()=>switchAnalysis(key);t.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const n=analysisTabs.length,next=analysisTabs[e.key==='Home'?0:e.key==='End'?n-1:(idx+(e.key==='ArrowRight'?1:n-1))%n];switchAnalysis(next);$(next+'Tab').focus()}}
  bindPeriod($('ym'),$('ysn'),renderYears);for(const id of [...yearFields,'yMajor'])$(id).onchange=()=>{yearFilters();renderYears()};
- for(const id of ['fairYears','yearMode',...yearScales])$(id).onchange=renderYears
+ for(const id of ['annualWardMode','fairYears','yearMode',...yearScales])$(id).onchange=renderYears
 }
 function renderYears(){
  const ys=sorted(analysisData.groups.map(g=>g.y)).filter(y=>!excludedYears.has(y)),ks=yearFields.map(id=>$(id).value),fair=$('fairYears').checked,pct=$('yearMode').value==='pct';
@@ -6782,11 +7283,12 @@ function renderYears(){
   if(i&&matched&&ys[i]===ys[i-1]+1&&s.total!==null&&sums[i-1].total!==null){const d=s.total-sums[i-1].total;info.append(el('small','전년 대비 '+energy(d,true)+' '+unitName()))}
   row.append(info,plot);profiles.append(row);chart(plot.id,hours,[s.h],'kWh',labels[i]+(calOn?' 시간대별 보정 사용량':' 시간대별 AMI 사용량'),[labels[i]],profileMode==='each'?(chartRange(s.h)||[0,0]):range,profileMode!=='zero');
  });
- renderPatternClusters(ys,sums,matched)
+ renderPatternClusters(ys,sums,matched);
+ cpUI.update(groups,fair,same)
 }
 
 // Ward works in 24-dimensional percentage-point space, not year or volume space.
-function clusterAnnualShapes(xs){
+function clusterAnnualShapes(xs,chron=false){
  const n=xs.length,sq=(a,b)=>a.reduce((s,x,j)=>s+(x-b[j])**2,0);
  const dist=xs.map(x=>xs.map(y=>{const d=Math.sqrt(sq(x,y));return d<1e-10?0:d}));
  const candidates=[];
@@ -6794,11 +7296,14 @@ function clusterAnnualShapes(xs){
  while(groups.length>1){
   let pair,least=Infinity;
   for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
+   if(chron&&j!==i+1)break;
    const a=groups[i],b=groups[j],na=a.idx.length,nb=b.idx.length,c=sq(a.mu,b.mu)*na*nb/(na+nb);
    if(c<least){least=c;pair=[i,j]}
   }
   const [i,j]=pair,a=groups[i],b=groups[j],idx=[...a.idx,...b.idx];
-  groups=groups.filter((_,k)=>k!==i&&k!==j).concat({idx,mu:a.mu.map((v,h)=>(v*a.idx.length+b.mu[h]*b.idx.length)/idx.length)});
+  const merged={idx,mu:a.mu.map((v,h)=>(v*a.idx.length+b.mu[h]*b.idx.length)/idx.length)};
+  // Keep chronological groups in place and the previously scored partitions intact.
+  groups=chron?[...groups.slice(0,i),merged,...groups.slice(j+1)]:groups.filter((_,k)=>k!==i&&k!==j).concat(merged);
   if(groups.length<2||groups.length>5)continue;
   let sum=0;
   for(const g of groups)for(const k of g.idx){
@@ -6875,7 +7380,63 @@ function renderAnnualScores(n,result){
  note.textContent=info.join(' ');note.hidden=false
 }
 
+// Adjacent calendar-year change in percent-share space, independent of Ward selection.
+function annualChangePairs(rows){
+ const pairs=[];
+ for(let i=1;i<rows.length;i++){
+  const a=rows[i-1],b=rows[i];
+  if(b.year-a.year!==1)continue;
+  const diff=b.p.map((v,k)=>v-a.p[k]);
+  const size=diff.reduce((sum,v)=>sum+Math.abs(v),0)/2;
+  pairs.push({from:a.year,to:b.year,diff,size:size<1e-10?0:size})
+ }
+ return pairs
+}
+function renderAnnualChanges(rows,matched,excluded){
+ const pairs=annualChangePairs(rows),body=$('yoyRows'),notes=[],note=$('yoyNote'),read=$('yoyReadout');
+ body.replaceChildren();$('yoyTable').hidden=!pairs.length;
+ note.hidden=true;note.textContent='';
+ if(!pairs.length){
+  read.textContent='비교할 수 있는 연도 쌍이 없습니다. H01~H24 비중을 계산할 수 있는 연속된 두 해 이상을 선택하세요.';
+  return
+ }
+ const fmtChange=d=>d>0&&d<.005?'0.005%p 미만':d.toFixed(2)+'%p';
+ const peak=Math.max(...pairs.map(p=>p.size)),isPeak=p=>peak>0&&Math.abs(p.size-peak)<1e-10;
+ const winners=pairs.filter(isPeak),allEqual=winners.length===pairs.length;
+ read.textContent=pairs.length+'쌍 비교 · '+(!peak?'시간대별 사용 비중이 전년과 같습니다.':
+   (allEqual&&pairs.length>1?'모든 연도 쌍의 변화량 ':pairs.length===1?winners[0].from+' → '+winners[0].to+'년 변화량 ':
+   '변화량 최대 '+winners.map(p=>p.to+'년').join('·')+' ')+fmtChange(peak));
+ const hourCell=(p,up)=>{
+  if(!p.size)return el('td','—');
+  const best=(up?Math.max:Math.min)(...p.diff);
+  const names=hours.filter((h,k)=>Math.abs(p.diff[k]-best)<1e-10);
+  const td=el('td',undefined,up?'yoyUp':'yoyDown');
+  const time=el('span',names[0]+(names.length>1?' 외 '+(names.length-1)+'개':''),'yoyTime');
+  time.title=names.join(', ');
+  const value=Math.abs(best)<.005?'0.005%p 미만':(up?'+':'−')+fmtChange(Math.abs(best));
+  td.append(time,el('span',value,'yoyNum'));
+  td.title=names.join(', ')+' · '+(best>0?'+':'')+best.toFixed(5)+'%p';
+  return td
+ };
+ for(const p of pairs){
+  const tr=el('tr'),year=el('th');year.scope='row';
+  year.append(el('span',p.from+' → ','yoyYear'),el('span',p.to+'년'));
+  const cell=el('td'),wrap=el('div',undefined,'yoyMeter'),track=el('span',undefined,'yoyTrack'),bar=el('i');
+  track.setAttribute('aria-hidden','true');
+  bar.style.width=(peak?100*p.size/peak:0)+'%';track.append(bar);
+  wrap.append(track,el('span',fmtChange(p.size),'yoyValue'));cell.append(wrap);
+  cell.title=p.size.toFixed(5)+'%p';
+  if(isPeak(p)&&(!allEqual||pairs.length===1))tr.className='yoyMax';
+  tr.append(year,cell,hourCell(p,true),hourCell(p,false));body.append(tr)
+ }
+ if(pairs.length<rows.length-1||excluded.length)notes.push('빠진 연도가 있으면 그 앞뒤 연도는 서로 비교하지 않습니다.');
+ if(!matched)notes.push('관측 기간이나 분류 구성이 다를 수 있습니다. 상단의 ‘공통 분류·완전한 달만 비교’로 확인하세요.');
+ note.textContent=notes.join(' ');note.hidden=!notes.length
+}
 function renderPatternClusters(ys,sums,matched){
+ const mode=$('annualWardMode'),chron=mode.value==='chron';
+ $('annualWardHelp').textContent=chron?'24시간 사용 비중을 비교해 연도순으로 이웃한 구간만 합칩니다.':'24시간 사용 비중이 비슷하면 떨어진 연도도 같은 군집으로 묶습니다.';
+ $('annualWardLabel').textContent=mode.selectedOptions[0].textContent;
  const status=$('clusterStatus'),timeline=$('clusterTimeline'),legend=$('clusterLegend'),plot=$('clusterChart');
  const zoom=$('clusterScale').value==='zoom';$('clusterScaleNote').textContent='';
  $('clusterNotes').hidden=true;$('clusterDescriptions').replaceChildren();
@@ -6884,9 +7445,11 @@ function renderPatternClusters(ys,sums,matched){
  sums.forEach((s,i)=>{if(s.total>0&&s.pct.every(x=>Number.isFinite(x)&&x>=0))rows.push({year:ys[i],p:s.pct});else excluded.push(ys[i])});
  const hints=[];if(excluded.length)hints.push('분석 제외: '+excluded.join(', ')+'년 (양의 합계와 24개 유효 비중 필요).');
  if(!matched&&rows.length>1)hints.push('연도별 관측 기간·결측·분류가 다를 수 있습니다. 위의 공통 비교 옵션으로 결과를 다시 확인하세요.');
+ renderAnnualChanges(rows,matched,excluded);
+ if(chron&&rows.some((r,i)=>i&&r.year-rows[i-1].year>1))hints.push('선택하지 않았거나 자료가 없는 연도를 건너뛰어 유효 연도끼리 순서대로 묶습니다.');
  $('clusterQuality').textContent=hints.join(' ');
  if(rows.length<4){renderAnnualScores(rows.length,null);status.textContent='유효 연도 '+rows.length+'개 · 군집 비교에는 최소 4개 연도가 필요합니다. 연도 파일 또는 기존 누적본을 추가하거나 선택 조건을 변경하세요.';return}
- const comparison=clusterAnnualShapes(rows.map(r=>r.p)),{groups,level}=comparison;
+ const comparison=clusterAnnualShapes(rows.map(r=>r.p),chron),{groups,level}=comparison;
  const names=groups.map((_,i)=>'군집 '+String.fromCharCode(65+i));
  renderAnnualScores(rows.length,comparison);
  status.textContent='분석 '+rows.length+'개 연도 · '+(level?groups.length+'개 군집'+(level===1?' (참고용)':'')+' · 패턴 차이 '+annualLevels[level]:'단일 군집 · 패턴 차이를 뚜렷하게 구분하기 어렵습니다.');
