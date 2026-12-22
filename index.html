@@ -54,6 +54,50 @@
 #clusterNotes p{border-left:3px solid var(--cluster);padding:3px 0 3px 10px;margin:8px 0;line-height:1.6}
 #clusterNotes strong{margin-right:8px}
 #clusterNotes .clusterDetail{display:block;margin-top:3px;font-size:.9rem;color:var(--sub);font-variant-numeric:tabular-nums}
+#annualScores{word-break:keep-all}
+#annualScores strong{color:#1d5c40}
+#annualScoreTable{margin-top:.85rem;table-layout:fixed;font-size:.95rem;--value:7.6rem}
+#annualScoreTable :is(th,td){padding:10px 14px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#annualScoreTable th:first-child{width:12%}
+#annualScoreTable th:nth-child(3){width:22%}
+#annualScoreTable th:last-child{width:15%}
+#annualScoreTable tbody th{background:transparent;color:inherit}
+#annualScoreTable .asBest{background:#eaf6ee;font-weight:700;box-shadow:inset 3px 0 #26714b}
+#annualScoreTable .asWeak{background:#fff6e5;font-weight:700;box-shadow:inset 3px 0 #b77917}
+#annualScoreTable .asWeak strong{color:#82500c}
+#annualScores :is(.asHead,.asMeasure){display:grid;grid-template-columns:var(--value) 1fr;align-items:center;gap:1.5rem}
+#annualScores :is(.asAxis,.asTrack){display:block;position:relative;margin-right:6px}
+#annualScores .asAxis{height:1.25rem;font-size:.8rem;font-weight:500;color:var(--sub)}
+#annualScores .asAxis span{position:absolute;transform:translateX(-50%)}
+#annualScores .asAxis span:first-child{transform:none}
+#annualScores .asAxis span:last-child{transform:translateX(-100%)}
+#annualScores .asTrack{height:10px;background:#e1eae5;border-radius:3px}
+#annualScores .asTrack:before{content:'';position:absolute;left:var(--zero);top:-2px;bottom:-2px;border-left:1px solid #728e80}
+#annualScores .asTrack i{position:absolute;top:0;bottom:0;background:#85ad96;border-radius:2px}
+#annualScores .asBest i{background:#247047}
+#annualScores .asWeak i{background:#b57818}
+#annualScores .asTrack .asNegative{background:#a15b48}
+#annualScores details{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+#annualScores .asGuide{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;line-height:1.65}
+#annualScores :is(.asGuide p,.asGuide dl){margin:.45rem 0 0}
+#annualScores .asGuide h3{color:var(--navy);font-size:.94rem}
+#annualScores .asGuide dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;font-variant-numeric:tabular-nums}
+#annualScores dd{margin:0}
+@media(max-width:850px){
+ #annualScoreTable{--value:6.9rem}
+ #annualScoreTable :is(th,td){padding:8px 5px}
+ #annualScores .asGuide{grid-template-columns:1fr;gap:1rem}
+}
+@media(max-width:700px){
+ #annualScores :is(.asAxis,.asTrack){display:none}
+ #annualScores :is(.asHead,.asMeasure){display:block}
+ #annualScoreTable th:first-child{width:19%}
+ #annualScoreTable th:nth-child(3){width:28%}
+ #annualScoreTable th:last-child{width:21%}
+ #annualScoreTable :is(th,td){font-size:.83rem;padding:9px 3px}
+ #annualScores .asGuide dl{grid-template-columns:1fr 1fr;gap:.35rem}
+}
+
 .page-heading h1{margin:0;font-size:clamp(2rem,4vw,3rem);line-height:1.18;font-weight:800;letter-spacing:-.045em;word-break:keep-all}
 .page-heading h2{margin:0;border:1px solid #71a381;border-radius:4px;background:#f4fbf4;color:#245637;padding:4px 12px;font-size:clamp(1rem,1.3vw,1.15rem);font-weight:700;line-height:1.45;letter-spacing:-.02em}
 @media print{.page-heading h2{background:white;color:#203e2c;border-color:currentColor}}
@@ -1253,10 +1297,38 @@ body:has(#factorPanel:not([hidden]) #costPane:not([hidden])) :is(.unitPicker,.ca
 <section class="box"><div class="row"><h2>연도별 24시간 사용 패턴</h2><label>표시 기준<select id="yearMode"><option value="pct">사용 비중 (%)</option><option value="sum">시간대별 합계 (kWh)</option></select></label><label>세로축<select id="overlayScale" aria-label="연도별 사용 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div>
 <p class="caption" id="yearCaption"></p><div class="yearList" id="yearLegend"></div><div class="chart" id="yearChart"></div><details><summary>시간대별 수치 보기</summary><div class="scroll" id="yearHours"></div></details></section>
 <section class="box"><div class="row"><h2>연도별 24시간 사용량 (<span id="yearProfileUnit">kWh</span>)</h2><label>세로축<select id="profileScale" aria-label="연도별 사용량 카드 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대 (공통 축)</option><option value="each">연도별 개별 확대</option></select></label></div><p class="caption">선택한 분석 기준의 사용량을 H01~H24별로 합산했습니다. 관측일 수나 분류 구성이 다르면 기간 합계도 달라질 수 있습니다.</p><p class="caption" id="profileScaleNote"></p><div id="yearProfiles"></div></section>
-<section class="box" aria-labelledby="patternClusters"><div class="row"><h2 id="patternClusters">연도별 패턴 군집</h2><label>세로축<select id="clusterScale" aria-label="군집 대표 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div><p class="caption">분석 방법: Ward 계층적 군집분석<span id="clusterScaleNote"></span></p>
+<section class="box" aria-labelledby="patternClusters"><div class="row"><h2 id="patternClusters">연도별 패턴 군집</h2><label>세로축<select id="clusterScale" aria-label="군집 대표 패턴 세로축"><option value="zero">0부터 보기</option><option value="zoom">차이 확대</option></select></label></div><p class="caption">Ward 계층적 군집분석 · 연도별 24시간 사용 비중 기준<span id="clusterScaleNote"></span></p>
 <p class="vread" id="clusterStatus" role="status"></p><div id="clusterTimeline" aria-label="연도순 군집 배정"></div><div class="yearList" id="clusterLegend"></div><div class="chart" id="clusterChart"></div><p class="hint" id="clusterQuality"></p>
 <div id="clusterNotes" hidden=""><h3>군집별 특징</h3><div id="clusterDescriptions"></div><details><summary>시간대와 비교 기준</summary><div class="caption">하루를 새벽(H01~H06), 오전(H07~H12), 낮(H13~H18), 저녁(H19~H24)으로 나눕니다. 각 비중은 군집에 속한 연도들의 시간대별 사용 비중을 평균한 값입니다. 새벽과 낮의 차이가 2%p 미만이면 ‘비슷하다’, 5%p 이상이면 ‘뚜렷하다’고 표현합니다. 그 사이는 차이만 표시합니다. 이는 설명을 위한 기준이지 통계적 유의성 기준은 아닙니다. 비중과 차이는 각각 원값에서 반올림하므로 표시된 비중의 뺄셈과 다를 수 있습니다.</div></details></div>
-</section></div>
+</section>
+<section class="box" id="annualScores" aria-labelledby="annualScoreTitle">
+ <h2 id="annualScoreTitle">군집 수별 실루엣 계수</h2>
+ <p class="caption" id="annualDecision" role="status"></p>
+ <table id="annualScoreTable" aria-labelledby="annualScoreTitle" aria-describedby="annualDecision" hidden>
+  <thead><tr><th scope="col">군집 수</th><th scope="col"><span class="asHead">평균 실루엣 계수<span class="asAxis" id="annualAxis" aria-hidden="true"></span></span></th><th scope="col">패턴 차이</th><th scope="col">선정 결과</th></tr></thead>
+  <tbody id="annualScoreRows"></tbody>
+ </table>
+ <p class="hint" id="annualScoreNote" hidden></p>
+ <details><summary>계산 방법과 군집 선정 기준</summary>
+  <div class="caption asGuide">
+   <div><h3>연도별 점수 계산</h3>
+    <p>24시간 사용 비중으로 연도 간 유클리드 거리를 구합니다. 같은 군집의 연도들과 가깝고 다른 군집의 연도들과 멀수록 점수가 높습니다.</p>
+    <p>실루엣 계수 = (b − a) ÷ max(a, b)</p>
+    <p>a는 같은 군집의 다른 연도들과의 평균 거리이고, b는 다른 군집별 평균 거리 중 가장 작은 값입니다. 군집에 한 연도만 있거나 두 거리가 모두 0이면 해당 연도의 점수는 0입니다.</p>
+   </div>
+   <div><h3>평균 실루엣 계수 해석</h3>
+    <dl>
+     <dt>0.70 초과</dt><dd>뚜렷함</dd>
+     <dt>0.50 초과 ~ 0.70 이하</dt><dd>비교적 뚜렷함</dd>
+     <dt>0.25 초과 ~ 0.50 이하</dt><dd>약함 · 참고용으로 분류</dd>
+     <dt>0.25 이하</dt><dd>구분 어려움 · 단일 군집 표시</dd>
+    </dl>
+    <p>군집을 2~5개로 나눠 보고, 연도별 점수의 평균이 가장 높은 군집 수를 찾습니다. 최고점이 같으면 군집 수가 적은 쪽을 우선합니다. 이 기준은 군집의 분리 정도를 해석하는 데 쓰이며 통계적 유의성을 뜻하지 않습니다.</p>
+   </div>
+  </div>
+ </details>
+</section>
+</div>
 <div id="seasonPanel" role="tabpanel" aria-labelledby="seasonTab" hidden>
 <div id="seasonSwitch" role="tablist" aria-label="계절 구분 검토 세부 분석">
  <button type="button" id="season-patterns-tab" role="tab" aria-controls="season-patterns-panel" aria-selected="true">1. 계절별 패턴변화 분석</button>
@@ -6717,6 +6789,7 @@ function renderYears(){
 function clusterAnnualShapes(xs){
  const n=xs.length,sq=(a,b)=>a.reduce((s,x,j)=>s+(x-b[j])**2,0);
  const dist=xs.map(x=>xs.map(y=>{const d=Math.sqrt(sq(x,y));return d<1e-10?0:d}));
+ const candidates=[];
  let groups=xs.map((mu,i)=>({mu,idx:[i]})),best=null;
  while(groups.length>1){
   let pair,least=Infinity;
@@ -6734,10 +6807,74 @@ function clusterAnnualShapes(xs){
    const inner=meanDist(g)*g.idx.length/(g.idx.length-1),outer=Math.min(...groups.filter(t=>t!==g).map(meanDist));
    sum+=(outer-inner)/(Math.max(inner,outer)||1);
   }
-  const score=sum/n;if(!best||score>=best.score-1e-10)best={score,groups};
+  const score=sum/n,k=groups.length;
+  candidates.push({k,score});
+  // Ward visits larger partitions first. An exact tie goes to the smaller k.
+  if(!best||score>=best.score)best={score,k,groups};
  }
- return {score:best?.score??0,groups:(best&&best.score>=0.5?best.groups:groups).slice().sort((a,b)=>Math.min(...a.idx)-Math.min(...b.idx))}
+ const score=best?.score??0,level=annualSeparation(score);
+ const selected=level&&best?best.groups:groups;
+ return {score,level,bestK:best?.k,candidates:candidates.reverse(),
+  groups:selected.slice().sort((a,b)=>Math.min(...a.idx)-Math.min(...b.idx))}
 }
+// Annual Ward only. Use the original scores for decisions and format only at display time.
+const annualLevels=['구분 어려움','약함','비교적 뚜렷함','뚜렷함'];
+function annualSeparation(score){
+ return score>0.70?3:score>0.50?2:score>0.25?1:0
+}
+function annualNumber(score){
+ const value=score.toFixed(3);
+ // Do not display a rounded boundary on the wrong side of a decision.
+ if(annualSeparation(+value)!==annualSeparation(score))return '> '+value;
+ return value==='-0.000'?'0.000':value
+}
+function renderAnnualScores(n,result){
+ const table=$('annualScoreTable'),body=$('annualScoreRows'),axis=$('annualAxis');
+ const decision=$('annualDecision'),note=$('annualScoreNote');
+ body.replaceChildren();axis.replaceChildren();table.hidden=!result;
+ note.textContent='';note.hidden=true;
+ if(!result){
+  decision.textContent='유효 연도 '+n+'개 · 4개 연도부터 군집 수별 평균 실루엣 계수를 비교할 수 있습니다.';
+  return
+ }
+ const {score,candidates,bestK,level}=result,top=candidates.filter(c=>c.score===score);
+ const same=top.length===candidates.length;
+ const winners=same?'모든 후보':top.map(c=>c.k).join('·')+'개 군집';
+ const lead='최고 평균 실루엣 계수 '+annualNumber(score)+(level&&top.length===1?'':' ('+winners+(top.length>1?' 공동 최고':'')+')');
+ const reason=level===0?'최고점이 0.25 이하이므로 분석한 연도를 한 군집으로 표시합니다.':
+   level===1?'패턴 차이가 약해 '+bestK+'개 군집을 참고용으로 표시합니다.':
+   bestK+'개 군집을 선정했습니다.';
+ decision.replaceChildren(document.createTextNode(lead+' · '),el('strong',reason));
+ const signed=candidates.some(c=>c.score<0);
+ const pos=v=>signed?(1+v)*50:v*100;
+ for(const tick of (signed?[-1,-0.5,0,0.5,1]:[0,0.25,0.50,0.70,1])){
+  const mark=el('span',String(tick));mark.style.left=pos(tick)+'%';axis.append(mark)
+ }
+ const info=[];
+ for(const c of candidates){
+  const row=el('tr'),th=el('th',c.k+'개');th.scope='row';
+  const selected=c.k===bestK&&level>0,highest=c.score===score;
+  if(selected)row.className=level===1?'asWeak':'asBest';
+  const cell=el('td'),wrap=el('div',undefined,'asMeasure'),value=el('span',annualNumber(c.score),'asNumber');
+  value.title=String(c.score);
+  const track=el('span',undefined,'asTrack'),bar=el('i');
+  track.setAttribute('aria-hidden','true');
+  track.style.setProperty('--zero',pos(0)+'%');
+  bar.style.left=pos(Math.min(0,c.score))+'%';bar.style.width=Math.abs(pos(c.score)-pos(0))+'%';
+  if(c.score<0)bar.className='asNegative';
+  track.append(bar);wrap.append(value,track);cell.append(wrap);
+  const verdict=el('td');
+  if(selected)verdict.append(el('strong',level===1?'참고용':'선정'));
+  else verdict.textContent=highest?(top.length>1?'공동 최고':'최고점'):'—';
+  row.append(th,cell,el('td',annualLevels[annualSeparation(c.score)]),verdict);body.append(row)
+ }
+ if(n<6)info.push('유효 연도가 '+n+'개이므로 군집 수가 연도 수보다 적은 2~'+(n-1)+'개 군집만 비교합니다.');
+ if(!level)info.push('단일 군집은 실루엣 계수를 계산할 수 없습니다.');
+ if(top.length>1&&level)info.push('최고점이 같아 군집 수가 더 적은 쪽을 선택했습니다.');
+ info.push('계수는 소수점 셋째 자리까지 표시하며, 군집 선정에는 반올림 전 값을 사용합니다.');
+ note.textContent=info.join(' ');note.hidden=false
+}
+
 function renderPatternClusters(ys,sums,matched){
  const status=$('clusterStatus'),timeline=$('clusterTimeline'),legend=$('clusterLegend'),plot=$('clusterChart');
  const zoom=$('clusterScale').value==='zoom';$('clusterScaleNote').textContent='';
@@ -6748,9 +6885,11 @@ function renderPatternClusters(ys,sums,matched){
  const hints=[];if(excluded.length)hints.push('분석 제외: '+excluded.join(', ')+'년 (양의 합계와 24개 유효 비중 필요).');
  if(!matched&&rows.length>1)hints.push('연도별 관측 기간·결측·분류가 다를 수 있습니다. 위의 공통 비교 옵션으로 결과를 다시 확인하세요.');
  $('clusterQuality').textContent=hints.join(' ');
- if(rows.length<4){status.textContent='유효 연도 '+rows.length+'개 · 군집 비교에는 최소 4개 연도가 필요합니다. 연도 파일 또는 기존 누적본을 추가하거나 선택 조건을 변경하세요.';return}
- const {groups}=clusterAnnualShapes(rows.map(r=>r.p)),names=groups.map((_,i)=>'군집 '+String.fromCharCode(65+i));
- status.textContent='분석 '+rows.length+'개 연도 · '+(groups.length===1?'뚜렷한 분리를 찾지 못해 한 묶음으로 표시합니다.':groups.length+'개 군집');
+ if(rows.length<4){renderAnnualScores(rows.length,null);status.textContent='유효 연도 '+rows.length+'개 · 군집 비교에는 최소 4개 연도가 필요합니다. 연도 파일 또는 기존 누적본을 추가하거나 선택 조건을 변경하세요.';return}
+ const comparison=clusterAnnualShapes(rows.map(r=>r.p)),{groups,level}=comparison;
+ const names=groups.map((_,i)=>'군집 '+String.fromCharCode(65+i));
+ renderAnnualScores(rows.length,comparison);
+ status.textContent='분석 '+rows.length+'개 연도 · '+(level?groups.length+'개 군집'+(level===1?' (참고용)':'')+' · 패턴 차이 '+annualLevels[level]:'단일 군집 · 패턴 차이를 뚜렷하게 구분하기 어렵습니다.');
  const ids=[];groups.forEach((g,i)=>{for(const j of g.idx)ids[j]=i});
  rows.forEach((r,j)=>{const i=ids[j],tag=el('span',r.year+' · '+names[i].slice(-1));tag.style.setProperty('--cluster',lineColor(i));timeline.append(tag)});
  groups.forEach((g,i)=>{const tag=el('span'),line=el('i');line.style.borderColor=lineColor(i);line.style.borderTopStyle=i%2?'dashed':'solid';tag.append(line,document.createTextNode(names[i]+' · '+g.idx.map(j=>rows[j].year).sort((a,b)=>a-b).join(', ')+'년'));legend.append(tag)});
